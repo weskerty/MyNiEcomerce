@@ -1,4 +1,4 @@
-const V='v236';
+const V='v237';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -12,6 +12,7 @@ const PRE=[
 'web/blogs.html',
 'web/paginas/centralPage.html',
 'web/paginas/apps.html',
+'web/paginas/shareSW.html',
 'web/paginas/Grupos.html',
 'web/js/plugins/Galerias.js',
 'web/js/plugins/navbar.js',
@@ -19,7 +20,7 @@ FRASES_HTML
 ];
 
 
-const PERM_C='16';
+const PERM_C='17';
 const PRE_PERM=[
 'web/recursos/libros/cuentos.json',
 'web/js/lib/MarkDownIT/markdown-it.min.js',
@@ -64,7 +65,7 @@ const DJ=/\/(data|time)\.json(\?|$)/;
 const TEMP_C=V+'-tmp';
 const SHARE_C='share-pending';
 const SHARE_KEY='__share_data';
-const APPS_URL='web/paginas/apps.html';
+const APPS_URL='web/paginas/shareSW.html';
 const OPFS_DIR='notify';
 const DLA_C='dla-fetch';
 const DLA_TTL=600000;

@@ -16,7 +16,7 @@
 "handle_links": "preferred",
 "icons": [
 {"src": "web/recursos/favicon.ico", "sizes": "48x48", "type": "image/x-icon"},
-{"src": "web/recursos/iconos/ICON-APP.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any"}
+{"src": "web/recursos/iconos/AC-APP.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable any"}
 ],
 "screenshots": [
 {"src": "web/recursos/capturas/wide-1.png", "sizes": "1280x720", "type": "image/png", "form_factor": "wide", "label": "Tienda Che Agana en escritorio"},
