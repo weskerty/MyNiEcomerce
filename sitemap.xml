@@ -316,6 +316,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cheagana.com/A/Reactores_Nucleares</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cheagana.com/A/T90E7EOM</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
