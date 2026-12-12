@@ -55,7 +55,7 @@ async function fromPixabay(key,q,pg,ori){
     return{
       items:(d.hits||[]).map(h=>({
         id:'pb'+h.id,alt:h.tags||'',
-        thumb:h.webformatURL,full:h.largeImageURL||h.webformatURL,
+        thumb:ori==='v'?h.webformatURL:h.webformatURL.replace('_640.','_340.'),full:h.largeImageURL||h.webformatURL,
         user:h.user,userUrl:h.pageURL,src:'Pixabay'
       })),
       tp:Math.ceil((d.totalHits||0)/PPG)
