@@ -79,6 +79,7 @@ async function fetchT(input,init){
 }
 
 async function tryMirrors(pathname,init){
+  if(!/(\.\w+|\/)$/.test(pathname))pathname+='.html';
   for(const base of MIRRORS){
     try{
       const mirrorUrl=base.replace(/\/$/,'')+pathname;
