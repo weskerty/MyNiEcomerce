@@ -200,10 +200,23 @@ const f=localStorage.getItem('FAV');
 document.querySelector('.FV1').dataset.jsonPath=URL.createObjectURL(new Blob([f||'{}']));
 if(JSON.parse(f).galleries['⭐ Favoritos'].length){document.querySelector('.pc-wrap').classList.add('FV_ON');document.querySelector('.FV2').hidden=false;}
 }catch(e){}
-const i=document.getElementById('INS');
+const i=document.getElementById('INS'),u=navigator.userAgent;
 function show(){i.style.display='';}
-if(window._PWA)show();
+if(window._PWA||/Android|iP(hone|od|ad)/.test(u)&&!/CheAgana\//.test(u)&&!matchMedia('(display-mode:standalone)').matches)show();
 window.addEventListener('beforeinstallprompt',show);
+const K=window.__CFG.apk,A=JSON.parse(window.__APP?.cfg()||'{}');
+if(/CheAgana\//.test(u)&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:true})<0){
+  window.AV1=1;
+  const d=document.createElement('dialog');
+  d.className='DX1 AV_D';
+  d.innerHTML='<style>.AV_D{text-align:center}.AV_D p{margin:4px 0 14px}</style><p></p><a class="RD_B1 GL_C">⬇️ Descargar</a> <button class="RD_B1">Despues</button>';
+  d.querySelector('p').textContent='✨ Nueva version '+K.v+' de la app Che😻Agana';
+  d.querySelector('a').href=K.u;
+  d.querySelector('button').onclick=()=>d.close();
+  d.onclose=()=>d.remove();
+  document.body.append(d);
+  d.showModal();
+}
 window.addEventListener('appinstalled',()=>{i.style.display='none';});
 })();
 </script>

@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <base href="/">
   <script>try{new Function('a?.b')}catch(e){location.replace('web/lite/index.html')}</script>
+  <script>if(/CheAgana\//.test(navigator.userAgent))window.__AP1=new Promise(function(ok){(function f(){var s=document.createElement('script');s.src='web/js/lib/App.js';s.onload=ok;s.onerror=function(){s.remove();setTimeout(f,2000)};document.head.appendChild(s)})()});</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 
   <title>Che Agana 😻 Tienda Facil</title>
@@ -58,6 +59,7 @@
     "exit": "web/paginas/centralPage.html",
     "404": "web/404.html",
     "historyDepth": 2,
+    "apk": {"v": "2.5", "u": "https://github.com/weskerty/InfoWeb/releases/latest/download/CheAgana.apk"},
     "cacheSize": 3,
     "videoTimeout": 2000,
     "loadingDelay": 1000,

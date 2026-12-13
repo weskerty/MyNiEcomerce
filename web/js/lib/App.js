@@ -1,5 +1,4 @@
 (()=>{
-  if(window.FF2)return;
   const Z=3<<20,M=new Map(),H=new WeakSet();
   let I=0;
   const B6=async b=>!b.size?'':new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result.slice(r.result.indexOf(',')+1));r.onerror=()=>no(r.error);r.readAsDataURL(b);});
@@ -19,6 +18,15 @@
       p.postMessage('F:'+[i,d,o,n,v].join('\t'));
     });
   };
+  window.CA1=(p,b,q,l)=>{
+    const d=Date.now()+String(++I);
+    return {
+      fin:TX(d,'y','',[p,b,JSON.stringify(q)].join('\n'),s=>l?.(JSON.parse(s))).finally(()=>TX(d,'k')),
+      parar:()=>TX(d,'q'),
+      cortar:()=>TX(d,'k')
+    };
+  };
+  window.IN1=u=>TX('0','i','',u);
   window.FF2=()=>{
     const d=Date.now()+String(++I),A={log:new Set(),progress:new Set()},N=new Map();
     const up=async(n,b)=>{for(let o=0;!o||o<b.size;o+=Z)await TX(d,o?'a':'w',n,await B6(b.slice(o,o+Z)));};
@@ -34,6 +42,7 @@
       async unmount(r){for(const [k,n] of N)if(k.startsWith(r+'/')){N.delete(k);await TX(d,'d',n);}},
       async writeFile(n,b){N.set(n,nm(n));await up(nm(n),new Blob([b]));},
       async readFile(n){const s=atob(await TX(d,'r',nm(n))),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},
+      async save(n,t){await TX(d,'g',nm(n),t);},
       async deleteFile(n){await TX(d,'d',nm(n));N.delete(n);},
       async listDir(){return (await TX(d,'l')).split('\n').map(name=>({name}));},
       async exec(a){
@@ -46,4 +55,37 @@
       terminate(){for(const [i,q] of M)if(q.d===d){M.delete(i);q.no(new Error('terminado'));}TX(d,'k');}
     };
   };
+  const SV=async(r,n)=>{
+    const f=window.FF2();
+    try{await f.writeFile('g.bin',await(await r).blob());await f.save('g.bin',n||'archivo');}catch(e){alert('Error Guardar '+e.message);}
+    f.terminate();
+  };
+  const SC='web/paginas/shareSW.html';
+  const RS=async s=>{
+    const w=document.getElementById('WA1').classList,sw=navigator.serviceWorker;
+    w.add('on');
+    try{
+      const f=new FormData();
+      f.append('title',s.title);f.append('text',s.text);
+      for(const [i,x] of s.files.entries()){
+        const r=await fetch('https://appassets.androidplatform.net/'+s.id+'/'+i);
+        if(!r.ok)throw new Error(x.n);
+        f.append('files',new File([await r.blob()],x.n,{type:x.t}));
+      }
+      if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
+      await fetch('/_share',{method:'POST',body:f});
+      if(window.__RUTA!==SC)location.hash='#'+SC;
+    }catch(e){alert('Error Compartir '+e.message);}
+    w.remove('on');
+  };
+  (async()=>{
+    while(!window.__CS)await new Promise(r=>setTimeout(r,100));
+    const p=window.__CS;
+    p.addEventListener('message',e=>{if(String(e.data).startsWith('C:'))RS(JSON.parse(e.data.slice(2)));});
+    p.start();p.postMessage('C:');
+  })();
+  const DW=a=>a.hasAttribute('download')&&/^(blob|data):/.test(a.href);
+  const C=HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click=function(){if(DW(this)&&!this.isConnected)SV(fetch(this.href),this.download);else C.call(this);};
+  document.addEventListener('click',e=>{const a=e.target.closest?.('a[download]');if(a&&DW(a)){e.preventDefault();SV(fetch(a.href),a.download);}},true);
 })();

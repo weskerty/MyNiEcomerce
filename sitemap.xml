@@ -6,11 +6,6 @@
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://cheagana.com/A/GameVisorAtlantis</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://cheagana.com/A/RE_outbreak_Web_Online</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -152,6 +147,11 @@
   </url>
   <url>
     <loc>https://cheagana.com/A/Comprimir_Fotos_a_JPG</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cheagana.com/A/DLA</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
