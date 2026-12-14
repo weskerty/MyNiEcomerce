@@ -37,7 +37,7 @@ function getRouteWA(){
 
 const css=document.createElement("style");
 css.textContent=`
-.NB1,.NB_HD{position:fixed;z-index:9999;display:flex;align-items:center;box-sizing:border-box;font-family:var(--font);color:var(--RD_F);text-shadow:0 1px 3px rgba(0,0,0,.35);border:1px solid var(--RD_L);background:var(--RD_C);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .3s ease-out,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
+.NB1,.NB_HD{position:fixed;z-index:9999;display:flex;align-items:center;box-sizing:border-box;font-family:var(--font);color:var(--RD_F);text-shadow:0 1px 3px rgba(0,0,0,.35);border:1px solid var(--RD_L);background:var(--RD_NB);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .3s ease-out,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .NB_HD{top:0;left:0;right:0;height:64px;padding:0 var(--RD_W);border-width:0 0 1px}
 .NB_HD .NB_CX{margin-left:auto;padding:0}
 body.NB_V{padding-top:64px}
@@ -177,7 +177,7 @@ body.low-perf .cb-d[open]{animation:none}
 #compartir-bloque{margin:30px 0;padding:10px 0;display:flex;align-items:center;justify-content:center}
 #compartir-bloque .share-btn{margin:0;padding:11px 28px}
 .share-btn::before{content:'↗';margin-right:6px;font-size:1.15em;line-height:1}
-.cb-bl{position:fixed;right:10px;width:48px;height:48px;box-sizing:border-box;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;z-index:9999;color:var(--RD_F);border:1px solid var(--RD_L);background:var(--RD_C);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .4s ease-in,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
+.cb-bl{position:fixed;right:10px;width:48px;height:48px;box-sizing:border-box;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;z-index:9999;color:var(--RD_F);border:1px solid var(--RD_L);background:var(--RD_NB);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .4s ease-in,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .cb-bl.cb-bh{opacity:0;transform:scale(.4);pointer-events:none;visibility:hidden;transition:opacity .25s ease-out,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .cb-bl img{width:32px;height:32px}
 .cb-fv{font-size:24px}

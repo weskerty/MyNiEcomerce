@@ -1,7 +1,7 @@
 <style>
 #ST_W{padding:8px 12px}
 #ST_D[hidden]{display:none}
-body.DK1 #FD_W1{display:none}
+body.low-perf.DK1 #FD_W1{display:none}
 .ST_INFO{font-size:.78em;color:rgba(255,255,255,.5);margin-bottom:10px}
 .ST_CACHES{display:flex;flex-direction:column;gap:8px}
 .ST_CI{display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.06);border:1px solid var(--rdm-border);border-radius:var(--r-sm);padding:12px 14px}
@@ -14,7 +14,8 @@ label.ST_CI{cursor:pointer}
 </style>
 
 <div id="ST_W">
-<label class="ST_CI"><span class="nm">🌗 Tema</span><select id="ST_TM"><option value="high">Vidrio</option><option value="low">Liviano (sin animaciones)</option><option value="dark">Oscuro</option></select></label>
+<label class="ST_CI"><span class="nm">🌗 Tema</span><select id="ST_TM"><option value="">Vidrio</option><option value="DK1">Negro</option></select></label>
+<label class="ST_CI"><span class="nm">🪶 Modo liviano (sin animaciones ni desenfoque)</span><input type="checkbox" id="ST_PF"></label>
 <label class="ST_CI"><span class="nm">☰ Modo lista (galerias y blog)</span><input type="checkbox" id="ST_LS"></label>
 <label class="ST_CI"><span class="nm">💬 Abrir comentarios automaticamente</span><input type="checkbox" id="ST_DQ"></label>
 <label class="ST_CI"><span class="nm">📅 Agenda Predeterminada</span><select id="ST_CA"><option value="">Google Calendar</option><option value="o">Outlook</option><option value="i">Archivo .ics (cualquier app)</option></select></label>
@@ -92,9 +93,9 @@ label.ST_CI{cursor:pointer}
     navigator.storage.estimate().then(upd).catch(()=>{});
   }
 
-  const tmEl=$('ST_TM');
-  tmEl.value=localStorage.getItem('perf')||'high';
-  tmEl.onchange=()=>{localStorage.setItem('perf',tmEl.value);window.__PF1(tmEl.value)};
+  const pfEl=$('ST_PF');
+  pfEl.checked=localStorage.getItem('perf')==='low';
+  pfEl.onchange=()=>{localStorage.setItem('perf',pfEl.checked?'low':'high');window.__PF1()};
 
   const lsEl=$('ST_LS');
   lsEl.checked=!!localStorage.getItem('GL1');
@@ -104,9 +105,9 @@ label.ST_CI{cursor:pointer}
   dqEl.checked=!!localStorage.getItem('DQ1');
   dqEl.onchange=()=>dqEl.checked?localStorage.setItem('DQ1','1'):localStorage.removeItem('DQ1');
 
-  [['ST_CA','CA1'],['ST_MA','MA1']].forEach(([i,k])=>{
+  [['ST_TM','TM1'],['ST_CA','CA1'],['ST_MA','MA1']].forEach(([i,k])=>{
     const s=$(i);s.value=localStorage.getItem(k)||'';
-    s.onchange=()=>s.value?localStorage.setItem(k,s.value):localStorage.removeItem(k);
+    s.onchange=()=>{s.value?localStorage.setItem(k,s.value):localStorage.removeItem(k);window.__PF1()};
   });
 
   const FD_U=['web/recursos/fondos/wallpaper.webp','web/recursos/fondos/wallpaper-low.webp'];
