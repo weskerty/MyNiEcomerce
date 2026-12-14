@@ -1,49 +1,37 @@
 !function(){
-  const SK='perf';
-  if(localStorage.getItem(SK))return;
+  if(localStorage.getItem('perf'))return;
+  const R=requestAnimationFrame;
+  let A=0,on=0,l=0,n=0,T=0,K=0;
 
-  const DL=5000;
-  const DUR=8000;
-  const INTERVAL=100;
-  const THRESHOLD=48;
+  function S(){
+    A=performance.now();
+    if(!on){on=1;R(t=>{l=t;R(F)})}
+  }
 
-  setTimeout(()=>{
-    const el=document.createElement('div');
-    el.style.cssText='position:fixed;inset:0;pointer-events:none;opacity:0;z-index:-9999;will-change:transform,opacity,filter;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)';
-    document.body.appendChild(el);
+  function F(t){
+    if(t-A>150)return on=0;
+    if(A>l){n++;T+=Math.min(t-l,100)}
+    l=t;
+    if(T<3000)return R(F);
+    const v=n*1000/T;
+    n=T=0;
+    if(v>=45)return removeEventListener('scroll',S);
+    ++K<4?R(F):Q();
+  }
 
-    const frames=[];
-    let last=performance.now();
-    let rafId;
-    let running=true;
+  function Q(){
+    const a=A;
+    let b,c=0;
+    setTimeout(()=>R(function g(t){
+      if(A!==a)return Q();
+      if(!c++)b=t;
+      if(c<=20)return R(g);
+      removeEventListener('scroll',S);
+      if(Math.abs(20000/(t-b)-30)<3||localStorage.getItem('perf'))return;
+      localStorage.setItem('perf','low');
+      window.__PF1();
+    }),600);
+  }
 
-    function tick(ts){
-      if(!running)return;
-      const delta=ts-last;
-      if(delta>0)frames.push(1000/delta);
-      last=ts;
-      rafId=requestAnimationFrame(tick);
-    }
-
-    let phase=0;
-    const anim=el.animate([
-      {transform:'translateZ(0) scale(1)',opacity:0.01},
-      {transform:'translateZ(0) scale(1.02)',opacity:0.02},
-      {transform:'translateZ(0) scale(1)',opacity:0.01}
-    ],{duration:800,iterations:Infinity,easing:'ease-in-out'});
-
-    rafId=requestAnimationFrame(tick);
-
-    setTimeout(()=>{
-      running=false;
-      cancelAnimationFrame(rafId);
-      anim.cancel();
-      document.body.removeChild(el);
-
-      if(!frames.length)return;
-      const avg=frames.reduce((a,b)=>a+b,0)/frames.length;
-      localStorage.setItem(SK,avg<THRESHOLD?'low':'high');
-    },DUR);
-
-  },DL);
+  addEventListener('scroll',S,{passive:true});
 }();

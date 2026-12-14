@@ -1,3 +1,4 @@
+window.MUP2=/https:\/\/files\.evogb\.win\/[\w.-]+/;
 window.MUP1=async(b,n,h)=>{
   const f=new FormData();
   f.append('file',b,n);

@@ -201,11 +201,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cheagana.com/A/TorrentOFF</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://cheagana.com/A/Transcribir_Notas_de_Voz</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
