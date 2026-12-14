@@ -10,14 +10,33 @@ export const WT_C=()=>{
   return !(CN.saveData||CN.type==='cellular'||BT&&!BT.charging&&BT.level<=.5);
 };
 export const WT_L=()=>Promise.all([import('https://cdn.jsdelivr.net/npm/webtorrent@3.0.21/dist/webtorrent.min.js'),import('https://cdn.jsdelivr.net/npm/@thaunknown/simple-peer@10.1.2/lite.js/+esm')]).then(([w,p])=>({W:w.default,P:p.default}));
-export const WT_F=(b,L)=>({
-  get(i,q,f){
-    if(typeof q==='function'){f=q;q=null;}
-    const l=L(),s=i*l+(q&&q.offset||0);
-    b.slice(s,q&&q.length?s+q.length:(i+1)*l).arrayBuffer().then(x=>f(null,new Uint8Array(x)),f);
-  },
-  put(i,x,f){if(f)f();},close(f){if(f)f();},destroy(f){if(f)f();}
-});
+export const WT_F=(b,L)=>{
+  const Z=2097152,M=new Map();
+  const R=k=>{
+    let p=M.get(k);
+    if(p)M.delete(k);else{p=b.slice(k*Z,(k+1)*Z).arrayBuffer();p.catch(()=>M.delete(k));}
+    M.set(k,p);
+    if(M.size>8)M.delete(M.keys().next().value);
+    return p;
+  };
+  const G=async(s,n)=>{
+    const o=new Uint8Array(n);
+    for(let x=0;x<n;){
+      const k=Math.floor((s+x)/Z),y=s+x-k*Z,c=new Uint8Array(await R(k)).subarray(y,y+n-x);
+      if(!c.length)throw new Error('corto');
+      o.set(c,x);x+=c.length;
+    }
+    return o;
+  };
+  return{
+    get(i,q,f){
+      if(typeof q==='function'){f=q;q=null;}
+      const l=L(),s=i*l+(q&&q.offset||0);
+      G(s,q&&q.length||Math.min(b.size,(i+1)*l)-s).then(x=>f(null,x),f);
+    },
+    put(i,x,f){if(f)f();},close(f){if(f)f();},destroy(f){if(f)f();}
+  };
+};
 const WK=()=>{
   let h,b,B,L,t=0,d=0,E='',q=Promise.resolve();
   const F=()=>{clearTimeout(t);t=0;if(!d)return;d=0;h.flush();b.write(B,{at:0});b.flush();};
