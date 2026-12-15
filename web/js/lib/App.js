@@ -22,7 +22,7 @@
     const d=Date.now()+String(++I);
     return {
       fin:TX(d,'y','',[p,b,JSON.stringify(q)].join('\n'),s=>l?.(JSON.parse(s))).finally(()=>TX(d,'k')),
-      parar:()=>TX(d,'q'),
+      parar:o=>TX(d,'q','',o?JSON.stringify(o):''),
       cortar:()=>TX(d,'k')
     };
   };
@@ -84,6 +84,28 @@
     p.addEventListener('message',e=>{if(String(e.data).startsWith('C:'))RS(JSON.parse(e.data.slice(2)));});
     p.start();p.postMessage('C:');
   })();
+  if(JSON.parse(window.__APP.cfg()).tv){
+    const st=document.createElement('style'),Q='a[href],button,input,select,textarea,video[controls],[tabindex]:not([tabindex="-1"])';
+    st.textContent=':focus{outline:3px solid #fff!important;outline-offset:2px}';
+    document.head.appendChild(st);
+    document.addEventListener('keydown',e=>{
+      const d={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key],a=document.activeElement;
+      if(e.key==='Enter'&&a&&a.matches('[tabindex]:not(button,a,input,select,textarea)')){e.preventDefault();a.click();return;}
+      if(!d||e.defaultPrevented||a&&(/^(INPUT|TEXTAREA|VIDEO)$/.test(a.tagName)&&!d[1]||a.tagName==='SELECT'&&d[1]))return;
+      const r=a&&a!==document.body?a.getBoundingClientRect():{left:innerWidth/2,top:-1,width:0,height:0},x=r.left+r.width/2,y=r.top+r.height/2;
+      let b=null,s=1e9;
+      for(const n of document.querySelectorAll(Q)){
+        if(n===a||n.disabled||n.closest('[hidden],[inert]'))continue;
+        const q=n.getBoundingClientRect();
+        if(!q.width||!q.height)continue;
+        const dx=q.left+q.width/2-x,dy=q.top+q.height/2-y,p=dx*d[0]+dy*d[1];
+        if(p<=1)continue;
+        const v=p+2*Math.abs(dx*d[1]+dy*d[0]);
+        if(v<s){s=v;b=n;}
+      }
+      if(b){e.preventDefault();b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'});}
+    },true);
+  }
   const DW=a=>a.hasAttribute('download')&&/^(blob|data):/.test(a.href);
   const C=HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click=function(){if(DW(this)&&!this.isConnected)SV(fetch(this.href),this.download);else C.call(this);};
