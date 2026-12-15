@@ -27,7 +27,7 @@ st.textContent=`.AG1:not([hidden]){display:grid;gap:16px}.AG1 [hidden]{display:n
 .AG_TS{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:9999;max-width:88vw;padding:10px 22px;border:1px solid var(--ok);border-radius:12px;background:var(--RD_DG);color:var(--ok);box-shadow:var(--GL_E);backdrop-filter:var(--RD_GF);pointer-events:none;text-align:center}
 .AG_DG{width:auto;max-width:min(420px,calc(100vw - 40px));text-align:center}.AG_DG p.err{color:var(--err)}.AG_DG p.warn{color:var(--warn)}
 .AG_DG div{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}.AG_DG .view-all-button{margin:0}
-#AG_CR{width:fit-content;padding:12px}.AG_CR{max-width:min(90vw,420px);max-height:60vh;overflow:hidden}.AG_CR img{display:block;max-width:100%;max-height:60vh}
+#AG_CR,#AG_WT{width:fit-content;padding:12px}.AG_CR{max-width:min(90vw,420px);max-height:60vh;overflow:hidden}.AG_CR img{display:block;max-width:100%;max-height:60vh}
 @keyframes AG_SH{20%,60%{translate:-6px}40%,80%{translate:6px}}.AG_SH{animation:AG_SH .4s 3;border-color:var(--err)!important}
 body.low-perf .AG_SH{animation:none}@media(prefers-reduced-motion:reduce){.AG_SH{animation:none}}`;
 document.head.append(st);
@@ -58,6 +58,12 @@ function T(t,tp='ok',d=3000){
     return;
   }
   TS?.remove();const m=TS=E('div','AG_TS',t);document.body.append(m);setTimeout(()=>m.remove(),d);
+}
+async function WT(p){
+  let g=Q('#AG_WT');
+  if(!g){g=E('dialog','AG_DG');g.id='AG_WT';g.innerHTML='<img class="wait-anim" alt="Cargando">';g.querySelector('img').src=window.__CFG?.waitAnim||'';g.oncancel=e=>e.preventDefault();S.r.append(g)}
+  g.showModal();
+  try{return await p}finally{g.close()}
 }
 async function A(a,b={}){
   let r,d={};
@@ -275,7 +281,7 @@ function UI(){
   fi.onsubmit=async e=>{
     e.preventDefault();
     const m=fi.dataset.m,tel=fs.t.value.replace(/\D/g,''),p=fs.p.value;
-    if(m==='in'){const{ok,d}=await A('login',{telefono:tel,password:p});if(!ok)return T(d.error||'Error','err');fi.reset();return IN(tel,d)}
+    if(m==='in'){const{ok,d}=await WT(A('login',{telefono:tel,password:p}));if(!ok)return T(d.error||'Error','err');fi.reset();return IN(tel,d)}
     if(p!==fs.p2.value)return T('Las contrasenas no coinciden','warn');
     const r=await VF({tipo:m==='reg'?'alta':'clave',telefono:tel,password:p});
     if(r){fi.reset();IN(tel,r)}
@@ -284,7 +290,7 @@ function UI(){
   fp.onsubmit=async e=>{
     e.preventDefault();const f=fp.elements;
     if(f.n.value!==f.n2.value)return T('Las contrasenas nuevas no coinciden','warn');
-    const{ok,d}=await A('cambiarPass',{password:f.p.value,passwordNuevo:f.n.value});
+    const{ok,d}=await WT(A('cambiarPass',{password:f.p.value,passwordNuevo:f.n.value}));
     if(!ok)return T(d.error||'Error','err');
     SK('ap_tk',U.tk=d.token);fp.reset();T('Contrasena actualizada');
   };

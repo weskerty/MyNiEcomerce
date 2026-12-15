@@ -1,4 +1,4 @@
-const V='v242';
+const V='v243';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -317,7 +317,7 @@ self.addEventListener('fetch',e=>{
     return;
   }
 
-  if(url.origin!==self.location.origin)return;
+  if(url.origin!==self.location.origin||url.pathname.startsWith('/cdn-cgi/'))return;
 
   if(url.pathname.endsWith('.md')||url.pathname.endsWith('.html')||DJ.test(url.pathname)||e.request.mode==='navigate'){
     e.respondWith((async()=>{
