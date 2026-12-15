@@ -1,4 +1,4 @@
-const V='v249';
+const V='v250';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -361,7 +361,7 @@ self.addEventListener('fetch',e=>{
   e.respondWith(
     caches.match(e.request).then(h=>{
       if(h)return h;
-      return fetchWithMirrors(e.request).then(r=>{
+      return fetchWithMirrors(e.request,/\.(m?js|css)$/.test(url.pathname)?{cache:'no-cache'}:{}).then(r=>{
         if(r?.status===200){const rc=r.clone();caches.open(V).then(c=>c.put(e.request,rc));}
         return r;
       }).catch(()=>caches.match('web/404.html'));
