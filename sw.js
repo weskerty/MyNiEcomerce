@@ -1,4 +1,4 @@
-const V='v245';
+const V='v246';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
@@ -187,7 +187,8 @@ async function cleanDLA(){
   }catch{}
 }
 
-async function runOPFS(){
+const NT_1=(p,t,o)=>p?p.postMessage([t,o]):self.registration.showNotification(t,o);
+async function runOPFS(p){
   let shown=0;
   try{
     const root=await self.navigator.storage.getDirectory();
@@ -202,7 +203,7 @@ async function runOPFS(){
       const nFn=opts=>{
         if(!opts)return;
         shown++;
-        return self.registration.showNotification(opts.title||'Che Agana',{
+        return NT_1(p,opts.title||'Che Agana',{
           body:opts.body||'',
           icon:opts.icon||N_ICON,
           badge:N_ICO,
@@ -368,12 +369,12 @@ self.addEventListener('fetch',e=>{
   );
 });
 
-async function notifyCycle(){
-  const shown=await runOPFS();
+async function notifyCycle(p){
+  const shown=await runOPFS(p);
   await cleanDLA();
   await cleanShare();
   if(shown>0)return;
-  await self.registration.showNotification('Che Agana',{
+  await NT_1(p,'Che Agana',{
     body:'Ven a ver la frase del dia',icon:N_ICON,badge:N_ICO,image:N_BANNER,
     tag:'fallback',data:{url:self.location.origin+'/#'+FRASES_HTML}
   });
@@ -439,5 +440,5 @@ self.addEventListener('backgroundfetchfail',e=>{
 });
 
 self.addEventListener('message',e=>{
-  if(e.data==='RUN_OPFS')e.waitUntil(notifyCycle());
+  if(e.data==='RUN_OPFS')e.waitUntil(notifyCycle(e.ports[0]).finally(()=>e.ports[0]?.postMessage(0)));
 });

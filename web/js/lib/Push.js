@@ -5,8 +5,28 @@ const u8=s=>Uint8Array.from(atob(s.replace(/-/g,'+').replace(/_/g,'/')),c=>c.cha
 const P1=(p,b)=>fetch(W+p,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)}).catch(()=>{});
 const SB1=async sw=>P1('/subscribe',(await sw.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:u8(VP)})).toJSON());
 const RF1=s=>{try{if(Date.now()-(+localStorage.PS_T||0)<6048e5)return;localStorage.PS_T=Date.now();P1('/subscribe',s.toJSON())}catch{}};
+const AP1=btn=>{
+const a=JSON.parse(window.__APP?.cfg()||'{}');
+if(!('nt' in a))return false;
+let s=a.nt;
+const P=()=>{btn.textContent=s?'🔕 Desactivar Notificaciones':'🔔 Activar Notificaciones';btn.style.display='block'};
+P();
+btn.addEventListener('click',async()=>{
+btn.disabled=true;
+try{
+await window.__AP1;
+const r=+await window.NT1(s?'0':'1');
+if(r<0)await window.IN1('intent:#Intent;action=android.settings.APP_NOTIFICATION_SETTINGS;S.android.provider.extra.APP_PACKAGE=com.cheagana;end');
+s=r>0;
+}catch{}
+P();
+btn.disabled=false;
+});
+return true;
+};
 let CC1=0;
 window.PS1=btn=>{
+if(/CheAgana\//.test(navigator.userAgent))return AP1(btn);
 if(!('serviceWorker' in navigator)||!('PushManager' in window)||Notification.permission==='denied')return false;
 const upd=async sw=>{try{const s=await sw.pushManager.getSubscription();if(s)RF1(s);btn.textContent=s?'🔕 Desactivar Notificaciones':'🔔 Activar Notificaciones';btn.style.display='block'}catch{}};
 const tog=async sw=>{

@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="robots" content="noindex"><title>Che Agana</title></head><body>
+<script>
+(async()=>{
+const A=window.__NT;
+if(!A)return location.replace('/');
+const D=new Date();
+D.setHours(10,0,0,0);
+if(D<=Date.now())D.setDate(D.getDate()+1);
+const IM=async(u,w,t)=>{
+  try{
+    const b=await createImageBitmap(await(await fetch(new URL(u,location.origin+'/'))).blob()),k=Math.min(1,w/b.width),c=document.createElement('canvas');
+    c.width=b.width*k;c.height=b.height*k;
+    c.getContext('2d').drawImage(b,0,0,c.width,c.height);
+    return c.toDataURL(t,.85).split(',')[1];
+  }catch{return ''}
+};
+const SH=async([t,o])=>{
+  const [s,i,m]=await Promise.all([IM(o.badge,96,'image/png'),IM(o.icon,192,'image/png'),IM(o.image,900,'image/jpeg')]);
+  A.n(JSON.stringify({t,b:o.body,g:o.tag,u:new URL(o.data.url).hash.slice(1),s,i,m}));
+};
+const Q=[],C=new MessageChannel();
+await Promise.race([
+  new Promise(r=>setTimeout(r,40000)),
+  new Promise(r=>{
+    C.port1.onmessage=e=>e.data?Q.push(SH(e.data)):r();
+    navigator.serviceWorker.register('/sw.js');
+    navigator.serviceWorker.ready.then(g=>g.active.postMessage('RUN_OPFS',[C.port2]));
+  })
+]);
+await Promise.all(Q);
+A.fin(String(+D));
+})();
+</script>
+</body></html>
