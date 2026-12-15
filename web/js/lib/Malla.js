@@ -151,7 +151,7 @@ export const ML_A=(n,k,g,c,x)=>T1([1,TE(n)],[2,k],[3,g],...(c?[[5,c]]:[]),...(x?
 export function ML1(o){
   const sd=s=>sha256(CC(TE('cheagana:'+s),UH(o.k))),nk=sd('noise'),nP=x25519.getPublicKey(nk),sk=sd('firma'),sP=ed25519.getPublicKey(sk),KX=HX(nP),ID=ML_I(KX);
   const P=new Map(),L=new Map(),S=new Map(),V=new Map(),G=new Map(),U=new Set();
-  const I=new Map(),A=new Map(),RQ=new Map(),Y=[],TG=new Map(),LT={m:o.c||1000,c:o.c||400,t:o.c||400},WC=new Map();let DG=0,DT=0,SV=0,TD0=[0,new Set()];
+  const I=new Map(),A=new Map(),NS=new Set(),RQ=new Map(),Y=[],TG=new Map(),LT={m:o.c||1000,c:o.c||400,t:o.c||400,e:o.c||400},WC=new Map();let DG=0,DT=0,SV=0,TD0=[0,new Set()];
   const LM=()=>Math.min(512,...[...L.values()].map(l=>l.m).filter(m=>m>99)),CP=[0,1];
   let Q=Promise.resolve(),TQ=Promise.resolve(),AT=0,X=0;
 
@@ -188,14 +188,15 @@ export function ML1(o){
 
   function AN(p,l){
     const t=T2(p.y,()=>1);
-    const v=Math.abs(Date.now()-p.ts)>(OK(p)?6e4:6e5);
+    const v=OK(p)||Math.abs(Date.now()-p.ts)>6e5,z=NS.has(p.s)&&!p.n;
     if(!t[1]||!t[2]||!t[3]||t[2].length!==32||t[3].length!==32||!p.g||HX(sha256(t[2]).subarray(0,8))!==p.s||v&&!OK(p))return false;
     const q=P.get(p.s),s=t[3].slice();
-    if(q&&HX(q.s)!==HX(s)||!ML_V(p,s))return false;
+    if(q&&HX(q.s)!==HX(s)&&!z||!ML_V(p,s))return false;
+    if(z)NS.delete(p.s);else if(p.n&&!q)NS.add(p.s);
     const n=TD(t[1]).trim().slice(0,24)||'anon',w=!ON(p.s);
-    if(!A.has(p.s)||UN(A.get(p.s),3,8)<p.ts)A.set(p.s,p.b.slice(0,p.e+64));
+    if(!A.has(p.s)||z||UN(A.get(p.s),3,8)<p.ts)A.set(p.s,p.b.slice(0,p.e+64));
     if(A.size>2000){const z=new Set([...I.values()].map(v=>v.s));for(const k of A.keys())if(k!==ID&&!z.has(k))A.delete(k);}
-    if(v){if(!q)P.set(p.s,{k:HX(t[2]),s,n,t:0,c:0});return true;}
+    if(v){if(!q||z)P.set(p.s,{k:HX(t[2]),s,n,t:0,c:0});return true;}
     if(!q&&P.size>1500)P.delete(P.keys().next().value);
     P.set(p.s,{k:HX(t[2]),s,n,t:Date.now(),a:Date.now(),c:!!t[202]&&t[202].length===5,d:t[202]&&t[202].length===5?UN(t[202],1,4):0});
     if(l)l.p=p.s;
@@ -261,19 +262,19 @@ export function ML1(o){
     }else if(t===32||t===9){const f=FD(b);if(f)o.ev('d',{i:HX(RB(8)),p:k.k,n:k.n,t:q.ts,f});}
   }
 
-  const OK=p=>p.l===0&&RQ.get(p.q)>Date.now();
+  const OK=p=>p.n||p.l===0&&RQ.get(p.q)>Date.now();
   const KK=l=>{l.w=15e3;if(l.n)l.n=Math.min(l.n,Date.now()+4e3);};
   const PI=p=>HX(sha256(CC([p.t],UH(p.s),U8(p.ts),p.y)).subarray(0,16));
   const SC=i=>{const s=sha256(TE('cheagana:'+i));return{s,w:HX(sha256(s).subarray(0,16))};};
   const SN=()=>{if(o.sv&&!SV&&!X)SV=setTimeout(()=>{SV=0;o.sv(EX());},3000);};
-  const EX=()=>JSON.stringify({i:[...I].map(([i,v])=>[v.k,i,v.t,v.x,BS(v.b),v.s]),a:[...new Set([...I.values()].filter(v=>v.k==='m').map(v=>v.s))].filter(s=>A.has(s)).map(s=>BS(A.get(s))),y:Y});
+  const EX=()=>JSON.stringify({i:[...I].map(([i,v])=>[v.k,i,v.t,v.x,BS(v.b),v.s,v.u]),a:[...new Set([...I.values()].filter(v=>v.k==='m').map(v=>v.s))].filter(s=>A.has(s)).map(s=>BS(A.get(s))),y:Y,w:[...NS]});
   const DL=i=>{const v=I.get(i);if(!v)return;I.delete(i);if(v.w)WC.delete(v.w);DG^=parseInt(i.slice(0,8),16);DT=Date.now();};
-  function AD(k,i,t,x,b,s,w){
+  function AD(k,i,t,x,b,s,w,u){
     const n=Date.now();
     if(I.has(i)||x<=n||x>n+D7+36e5||b.length>6000||k==='c'&&w&&(I.has(w)||WC.has(w)))return false;
     const E=[...I].filter(([,v])=>v.k===k),F=k==='m'?E.filter(([,v])=>v.s===s):[],z=F.length>=LT.m/5?F:E.length>=LT[k]?E:null;
     if(z){const a=z.reduce((a,b)=>b[1].t<a[1].t?b:a);if(a[1].t>=t)return false;DL(a[0]);}
-    I.set(i,{k,t,x,b,s,w});if(w)WC.set(w,i);
+    I.set(i,{k,t,x,b,s,w,u});if(w)WC.set(w,i);
     DG^=parseInt(i.slice(0,8),16);DT=n;SN();
     return true;
   }
@@ -288,11 +289,36 @@ export function ML1(o){
   const IT=(k,b)=>ML_E(113,ID,CC([k],b),{l:0}),CE=(p,v)=>ML_E(4,ID,v,{r:p,k:sk});
   const NB=()=>{const u=new Map();for(const[i,l]of L)if(l.p&&!u.has(l.p)&&P.has(l.p))u.set(l.p,[i,l,P.get(l.p)]);return u;};
   const PU=(k,b,x)=>{const y=L.get(x);for(const[p,[i,,q]]of NB())if(q.c&&!(y&&y.p===p))LZ(i,IT(k,b));};
-  function TS(b,x){
+  const YB=b=>{const p=22+(b[11]&1?8:0);return b.subarray(p,p+UN(b,12,2));};
+  const CA=s=>{const a=A.get(s),t=a&&T2(YB(a),()=>1);return!!t&&!!t[202]&&t[202].length===5;};
+  function EE(b,x){
+    let v;try{v=JSON.parse(TD(b));}catch(e){return false;}
+    if(!v||v.kind!==1059||typeof v.content!=='string'||!Array.isArray(v.tags)||!/^[0-9a-f]{128}$/.test(v.sig)||HX(sha256(TE(JSON.stringify([0,v.pubkey,v.created_at,v.kind,v.tags,v.content]))))!==v.id)return false;
+    const i=v.id.slice(0,32),t=v.created_at*1000;
+    if(I.has(i))return true;
+    if(!AD('e',i,t,t+D7,b,''))return false;
+    PU(3,b,x);if(x)o.ev('e',{v});
+    return true;
+  }
+  async function NT(k,b,a){
+    if(X)return;
+    if(k==='c')return EN(b,0,1);
+    if(k==='t')return TS(b,0,1);
+    const g=await ML_D(a),p=await ML_D(b),n=Date.now();
+    if(!g||!p||g.t!==1||p.t!==2||p.r&&p.r!==BR||g.s!==p.s||!p.g||!p.y.length||p.ts>n+6e5||p.ts<n-D7)return;
+    const i=PI(p),v=I.get(i);
+    if(v){if(!v.u){v.u=1;SN();}return;}
+    if(p.s===ID)return;
+    g.n=p.n=1;
+    if(!AN(g)||!ML_V(p,P.get(p.s).s))return;
+    const q=P.get(p.s),c=b.slice(0,p.e+64);c[2]=7;c[11]&=239;
+    if(AD('m',i,p.ts,p.ts+D7,c,p.s,'',1))o.ev('m',{i:p.t+p.s+p.ts+HX(sha256(p.y).subarray(0,8)),p:q.k,n:q.n,x:TD(p.y),t:p.ts,r:n-p.ts<6e5?1:0,w:1});
+  }
+  function TS(b,x,u){
     const s=b.slice(0,32),w=HX(sha256(s).subarray(0,16)),e=UN(b,32,8);
     if(I.has(w))return;
     if(WC.has(w))DL(WC.get(w));
-    if(!AD('t',w,e-D7,e,b.slice(0,40),''))return;
+    if(!AD('t',w,e-D7,e,b.slice(0,40),'','',u))return;
     for(const y of Y)if(y.me&&!y.s&&SC(y.i).w===w){y.s=1;const q=SS(ML_I(y.p)).q,j=q.findIndex(z=>z.i===y.i);if(j>=0)q.splice(j,1);o.ev('a',y.i);}
     PU(2,b,x);
   }
@@ -318,7 +344,7 @@ export function ML1(o){
     let n=0;for(const[d,[i,,z]]of NB())if(!z.c&&n++<3)LZ(i,CE(d,ML_B({...e,w:null,n:4,x:Math.min(e.x,Date.now()+D1)})));
   }
   const MT=()=>{const d=Math.floor(Date.now()/D1);if(TD0[0]!==d)TD0=[d,new Set(Array.from({length:9},(_,j)=>HX(ML_T(nP,d+1-j))))];return TD0[1];};
-  function EN(b,x){
+  function EN(b,x,u){
     const e=ML_R(b);
     if(!e||e.x<=Date.now()||e.w&&I.has(e.w))return;
     if(!e.k&&MT().has(e.g))try{
@@ -331,13 +357,17 @@ export function ML1(o){
       return;
     }catch(_){}
     const i=HX(sha256(CC(UH(e.g),U8(e.x),e.c)).subarray(0,16));
-    if(AD('c',i,e.x-D7,e.x,b.slice(),e.g,e.w)){PU(1,b,x);for(const p of P.keys())if(ON(p))HO(p);}
+    if(AD('c',i,e.x-D7,e.x,b.slice(),e.g,e.w,u)){PU(1,b,x);for(const p of P.keys())if(ON(p))HO(p);}
+  }
+  function GT(p,q){
+    const d=Math.floor(Date.now()/D1);let z=TG.get(p);
+    if(!z||z[0]!==d){if(TG.size>300)TG.clear();TG.set(p,z=[d,new Set(Array.from({length:9},(_,j)=>HX(ML_T(UH(q.k),d+1-j)))),new Map()]);}
+    return z;
   }
   function HO(p){
     const q=P.get(p);
     if(!q||q.c&&[...L.values()].some(l=>l.p===p)||![...I.values()].some(v=>v.k==='c'))return;
-    const d=Math.floor(Date.now()/D1);let z=TG.get(p);
-    if(!z||z[0]!==d){if(TG.size>300)TG.clear();TG.set(p,z=[d,new Set(Array.from({length:9},(_,j)=>HX(ML_T(UH(q.k),d+1-j)))),new Map()]);}
+    const z=GT(p,q),d=z[0];
     for(const[i,v]of I)if(v.k==='c'&&z[1].has(v.s)&&!(z[2].get(i)>Date.now()-6e5)){
       z[2].set(i,Date.now());
       const e=ML_R(v.b);
@@ -367,13 +397,13 @@ export function ML1(o){
     if(P0<1||P0>32||M<1||t[3].length>(c?8000:1024)||t[4]&&!(t[4][0]&2))return;
     l.j=1;l.r=n+4000;
     try{
-      const F=ML_H(P0,M,t[3]),g=c&&new Set(Array.from({length:9},(_,j)=>HX(ML_T(UH(q.k),Math.floor(n/D1)+1-j)))),W=v=>v.k==='c'?g.has(v.s)?0:2:v.k==='t'?1:3;
+      const F=ML_H(P0,M,t[3]),g=c&&new Set(Array.from({length:9},(_,j)=>HX(ML_T(UH(q.k),Math.floor(n/D1)+1-j)))),W=v=>v.k==='c'?g.has(v.s)?0:2:v.k==='m'?3:1;
       let E=[...I].filter(([j,v])=>(c||v.k==='m'&&v.t>=Math.max(s,n-H6))&&!F.has(G1(G0(UH(j)),M)));
       E=c?E.sort((a,b)=>W(a[1])-W(b[1])||b[1].t-a[1].t).slice(0,400):E.sort((a,b)=>a[1].t-b[1].t).slice(-100);
       const u=new Set(),Q=async b=>{await new Promise(r=>setTimeout(r,25*LZ(i,b)));},RF=b=>{const z=b.slice();z[2]=0;z[11]|=16;return z;};
       for(const[,v]of E){
         if(X||!L.has(i))break;
-        if(v.k!=='m'){await Q(IT(v.k==='c'?1:2,v.b));continue;}
+        if(v.k!=='m'){await Q(IT({c:1,t:2,e:3}[v.k],v.b));continue;}
         const a=!u.has(v.s)&&A.get(v.s);
         if(a&&(c||n-UN(a,3,8)<6e4)){u.add(v.s);await Q(RF(a));}
         await Q(RF(v.b));
@@ -388,7 +418,7 @@ export function ML1(o){
     const l=p.l===7&&(!z||z===7)&&L.get(i),h=p.t+p.s+p.ts+HX(sha256(p.y).subarray(0,8)),bc=!p.r||p.r===BR,q=P.get(p.s);
     if(V.has(h)){if(p.t===1&&l&&q&&!l.p)l.p=p.s;return;}
     const K=L.get(i);
-    if(p.t===113){if(p.l===0&&K&&K.p===p.s&&q&&q.c&&p.y.length<6002){V.set(h,Date.now());const g=DG;if(p.y[0]===1)EN(p.y.slice(1),i);else if(p.y[0]===2&&p.y.length===41)TS(p.y.slice(1),i);if(g!==DG)KK(K);if(RQ.has(i))RQ.set(i,Math.max(RQ.get(i),Date.now()+3e4));}return;}
+    if(p.t===113){if(p.l===0&&K&&K.p===p.s&&q&&q.c&&p.y.length<6002){V.set(h,Date.now());const g=DG;if(p.y[0]===1)EN(p.y.slice(1),i);else if(p.y[0]===2&&p.y.length===41)TS(p.y.slice(1),i);else if(p.y[0]===3)EE(p.y.slice(1),i);if(g!==DG)KK(K);if(RQ.has(i))RQ.set(i,Math.max(RQ.get(i),Date.now()+3e4));}return;}
     if(p.t===1){if(!AN(p,l))return;}
     else if([2,3,34,41].includes(p.t)&&(!q||!p.g||(OK(p)?p.ts>Date.now()+6e5||p.ts<Date.now()-D7:Math.abs(Date.now()-p.ts)>6e5)||!ML_V(p,q.s)))return;
     if(p.t===2&&bc&&I.has(PI(p))){V.set(h,Date.now());return;}
@@ -428,7 +458,8 @@ export function ML1(o){
       if(!t||!t[1]||!t[2]||!t[3])continue;
       A.set(p.s,b);if(p.s!==ID&&!P.has(p.s))P.set(p.s,{k:HX(t[2]),s:t[3].slice(),n:TD(t[1]).trim().slice(0,24)||'anon',t:0,c:0});
     }
-    for(const[k,i,t,x,b,s]of d.i){const y=SB(b);AD(k,i,t,x,y,s,k==='c'?ML_R(y).w:'');}
+    for(const s of d.w||[])NS.add(s);
+    for(const[k,i,t,x,b,s,u]of d.i){const y=SB(b);AD(k,i,t,x,y,s,k==='c'?ML_R(y).w:'',u);}
     for(const y of d.y)if(Date.now()-y.t<D7){Y.push(y);if(!y.me)U.add(ML_I(y.p)+y.i);}
   }).catch(()=>{});
   let TK=0;
@@ -466,13 +497,119 @@ export function ML1(o){
     },
     hist:()=>Q=Q.then(async()=>{
       for(const[,v]of[...I]){
+        if(v.k==='e')o.ev('e',{v:JSON.parse(TD(v.b)),u:v.u?0:1});
         if(v.k!=='m')continue;
         const p=await ML_D(v.b),q=v.s===ID?{k:KX,n:o.n()}:P.get(v.s);
         if(p&&q)o.ev('m',{i:p.t+p.s+p.ts+HX(sha256(p.y).subarray(0,8)),p:q.k,n:q.n,x:TD(p.y),t:p.ts,me:v.s===ID});
       }
       for(const y of Y)o.ev('d',{i:y.i,p:y.p,n:y.n||'anon',x:y.x,t:y.t,me:!!y.me,s:y.me&&!y.s?0:1});
     }).catch(()=>{}),
-    num(){const r={m:0,c:0,t:0,d:DG>>>0};for(const v of I.values())r[v.k]++;return r;},
+    it:()=>I,
+    ca:CA,
+    an:s=>A.get(s),
+    nt(k,b,a){Q=Q.then(()=>NT(k,b,a)).catch(()=>{});},
+    evt:v=>EE(TE(JSON.stringify(v))),
+    ok(i){const v=I.get(i);if(!v||v.u)return;v.u=1;SN();if(v.s===ID)o.ev('a',2+ID+v.t+HX(sha256(YB(v.b)).subarray(0,8)));},
+    tg(){
+      const r=new Set(MT());
+      for(const[p,q]of P)if(ON(p)&&r.size<153)for(const g of GT(p,q)[1])r.add(g);
+      for(const y of Y.filter(y=>y.me&&!y.s&&y.v).slice(-100))r.add(SC(y.i).w);
+      for(const v of[...I.values()].filter(v=>v.w).slice(-150))r.add(v.w);
+      return[...r].sort();
+    },
+    num(){const r={m:0,c:0,t:0,e:0,d:DG>>>0};for(const v of I.values())r[v.k]++;return r;},
     fin(){if(SV)clearTimeout(SV);if(o.sv)o.sv(EX());TL(ML_E(3,ID,Z0,{k:sk}));X=1;clearInterval(TI);}
+  };
+}
+
+export function ML2(o){
+  const{M,N,P,PV}=o,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1],S0=()=>Date.now()/1e3|0,ZZ=t=>new Promise(r=>setTimeout(r,t));
+  const W=new Map(),VT=new Set(),HI=new Map(),PN=new Map();
+  let Z=null,R=[],X=0,B=0,F='',F0=0,VS=1,PT=0,H0=0,HN=0;
+  const VV=v=>{if(X||VT.has(v.id))return false;VT.add(v.id);if(VT.size>5000)VT.clear();return true;};
+  const ZS=(k,t,c)=>N.finalizeEvent({kind:k,created_at:S0(),tags:[['r',Z.c],...t,['client','cheagana.com']],content:c},sha256(CC(TE('cheagana:zona:'+Z.c),o.sk)));
+  const IN=v=>{
+    if(v.kind!==1401||v.content.length>24000||!VV(v))return;
+    try{
+      const[a,c]=v.content.split('.');
+      if(!c){const b=SB(a);return M.nt(b.length===40?'t':'c',b);}
+      if(Date.now()-H0>36e5){H0=Date.now();HN=0;}
+      if(++HN<800)M.nt('m',SB(c),SB(a));
+    }catch(e){}
+  };
+  const EV=(i,v)=>v.k==='e'?JSON.parse(TD(v.b)):N.finalizeEvent({
+    kind:1401,created_at:Math.min(S0(),v.k==='c'&&!v.w?(S0()/21600|0)*21600:v.t/1e3|0),
+    tags:[...(v.k==='m'?[['r',Z.c]]:[]),['x',v.k==='c'?v.s:i],['expiration',String(v.x/1e3|0)]],
+    content:(v.k==='m'?BS(M.an(v.s))+'.':'')+BS(v.b)
+  },sha256(TE('cheagana:red'+i)));
+  async function UP(){
+    if(X||B||!PV.some(P.o))return;
+    B=1;
+    try{
+      const n=Date.now(),L=[],q=new Map();
+      for(const[i,v]of M.it()){
+        if(v.u||W.get(i)>n||v.k==='m'&&!Z)continue;
+        if(v.k==='m'&&!W.has(i)&&v.s!==M.ID){W.set(i,M.ca(v.s)?n+Math.random()*8e3:1/0);continue;}
+        L.push([i,v]);
+        if(v.k==='m'&&(v.s!==M.ID||n-v.t>3e4))q.set(i,BS(v.b));
+        if(L.length>39)break;
+      }
+      if(q.size){
+        P.s('red-q',PV,()=>[{kinds:[1401],'#x':[...q.keys()]}],e=>{const i=TG(e,'x');if(q.has(i)&&e.content.split('.')[1]===q.get(i))M.ok(i);});
+        await ZZ(4000);P.x('red-q');
+      }
+      for(const[i,v]of L){
+        if(X)return;
+        if(v.u||v.k==='m'&&!Z)continue;
+        W.set(i,Date.now()+6e4);
+        const e=EV(i,v);
+        if(v.k==='e'&&!N.verifyEvent(e)){v.u=1;continue;}
+        P.p(e,PV,s=>{if(s===1)M.ok(i);});
+        await ZZ(120);
+      }
+    }finally{B=0;}
+  }
+  const LI=v=>{
+    const a=Date.now()/1e3-v.created_at,x=v.content;
+    if(!Z||a>900||a<-900||!Z.n.includes(TG(v,'r'))||x.length>16000||!VV(v)||!N.verifyEvent(v)||v.pubkey===N.getPublicKey(sha256(CC(TE('cheagana:zona:'+TG(v,'r')),o.sk))))return;
+    if(PN.size<500)PN.set(v.pubkey,Date.now());
+    o.pn();
+    if(v.kind!==20000||TG(v,'client')==='cheagana.com'||!x.trim())return;
+    const m=v.tags.find(t=>t[0]==='m'),h=m&&/^[0-9a-f]{16}$/i.test(m[2])&&/^\d{13}$/.test(m[3])?2+m[2].toLowerCase()+m[3]+HX(sha256(TE(x)).subarray(0,8)):'';
+    if(h){if(o.has(h))return;HI.set(h,[...(HI.get(h)||[]),v.id]);}
+    o.m({i:v.id,p:v.pubkey,n:TG(v,'n')||'anon',x,t:v.created_at*1000,r:1,w:2});
+  };
+  const PR=()=>{if(Z&&VS&&R.length&&Date.now()-PT>24e4){PT=Date.now();P.p(ZS(20001,[],''),R,()=>{});}};
+  async function LV(){
+    const z=Z;
+    if(!z||!VS)return P.x('red-v');
+    R=await o.zr(z.c);
+    if(X||Z!==z||!VS)return;
+    P.s('red-v',R,()=>[{kinds:[20000,20001],'#r':z.n,since:S0()-900,limit:200}],LI);
+    PR();
+  }
+  const TI=()=>{
+    const k=M.tg().join();
+    if(k!==F&&Date.now()-F0>2e4){F=k;F0=Date.now();P.s('red-x',PV,()=>[{kinds:[1401],'#x':M.tg(),limit:500}],IN);}
+    PN.forEach((t,p)=>{if(Date.now()-t>6e5)PN.delete(p);});
+    PR();UP().catch(()=>{});
+  },T=setInterval(TI,3000);
+  TI();
+  return{
+    z(c,n){
+      if((Z&&Z.c)===c)return;
+      Z=c?{c,n}:null;PT=0;PN.clear();
+      if(Z)P.s('red-r',PV,()=>[{kinds:[1401],'#r':Z.n,since:S0()-604800,limit:300}],IN);else P.x('red-r');
+      LV();o.pn();
+    },
+    v(a){if(VS!==a){VS=a;LV();}},
+    n:()=>Z?PN.size:-1,
+    hi(h){const l=HI.get(h)||[];HI.delete(h);return l;},
+    async tx(x,r){
+      if(!Z)return;
+      const t=r.t,s=HX(sha256(TE(M.ID+'|'+t+'|'+x.trim())).subarray(0,16)),e=ZS(20000,[['n',o.n()],['m',s,M.ID,String(t)]],x),l=R.length?R:await o.zr(Z.c);
+      P.p(e,l,()=>{});
+    },
+    fin(){X=1;clearInterval(T);['red-x','red-r','red-v','red-q'].forEach(P.x);}
   };
 }

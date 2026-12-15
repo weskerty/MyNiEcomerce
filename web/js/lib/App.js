@@ -83,6 +83,18 @@
     }catch(e){alert('Error Compartir '+e.message);}
     w.remove('on');
   };
+  const GU=async()=>{
+    if(JSON.parse(window.__APP.cfg()).bt!==1)return;
+    const g=async u=>{const r=await caches.match(u)||await fetch(u);return r.ok?r.text():'';},h=/data-r="([^"]+)"/.exec(await g('A/Secret_Chat'));
+    if(!h)return;
+    const t=await g(h[1]);
+    for(const u of new Set(['web/js/lib/App.js','web/js/lib/Noble/noble.mjs',...t.match(/web\/js\/lib\/\w+\.js/g)||[]]))await g(u);
+  };
+  if(navigator.onLine&&navigator.serviceWorker){
+    const f=()=>setTimeout(()=>GU().catch(()=>{}),4000);
+    if(navigator.serviceWorker.controller)f();
+    navigator.serviceWorker.addEventListener('controllerchange',f);
+  }
   (async()=>{
     while(!window.__CS)await new Promise(r=>setTimeout(r,100));
     const p=window.__CS;
