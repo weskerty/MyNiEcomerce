@@ -193,7 +193,7 @@ export function ML1(o){
     const q=P.get(p.s),s=t[3].slice();
     if(q&&HX(q.s)!==HX(s)||!ML_V(p,s))return false;
     const n=TD(t[1]).trim().slice(0,24)||'anon',w=!ON(p.s);
-    if(!A.has(p.s)||UN(A.get(p.s),3,8)<p.ts)A.set(p.s,p.b.slice(0,p.e));
+    if(!A.has(p.s)||UN(A.get(p.s),3,8)<p.ts)A.set(p.s,p.b.slice(0,p.e+64));
     if(A.size>2000){const z=new Set([...I.values()].map(v=>v.s));for(const k of A.keys())if(k!==ID&&!z.has(k))A.delete(k);}
     if(v){if(!q)P.set(p.s,{k:HX(t[2]),s,n,t:0,c:0});return true;}
     if(!q&&P.size>1500)P.delete(P.keys().next().value);

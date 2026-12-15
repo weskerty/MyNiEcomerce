@@ -30,7 +30,7 @@
   window.NT1=v=>TX('0','n','',v);
   window.EM1=a=>TX('0','e','',a);
   window.HC1=a=>TX('0','h','',a);
-  window.BT1=(a,l)=>{const p=window.__CS;window.BT2=l;if(p&&!p.BT){p.BT=1;p.addEventListener('message',e=>{if(String(e.data).startsWith('B:'))window.BT2?.(e.data.slice(2));});}return TX('0','b','',a);};
+  window.BT1=async(a,l)=>{while(!window.__CS)await new Promise(r=>setTimeout(r,100));const p=window.__CS;window.BT2=l;if(!p.BT){p.BT=1;p.addEventListener('message',e=>{if(String(e.data).startsWith('B:'))window.BT2?.(e.data.slice(2));});}return TX('0','b','',a);};
   window.BT3=s=>window.__CS.postMessage('B:'+s);
   window.FF2=()=>{
     const d=Date.now()+String(++I),A={log:new Set(),progress:new Set()},N=new Map();
