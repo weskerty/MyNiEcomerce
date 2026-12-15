@@ -93,7 +93,7 @@ export const ML_A=(n,k,g,c)=>T1([1,TE(n)],[2,k],[3,g],...(c?[[5,c]]:[]));
 export function ML1(o){
   const sd=s=>sha256(CC(TE('cheagana:'+s),UH(o.k))),nk=sd('noise'),nP=x25519.getPublicKey(nk),sk=sd('firma'),sP=ed25519.getPublicKey(sk),KX=HX(nP),ID=ML_I(KX);
   const P=new Map(),L=new Map(),S=new Map(),V=new Map(),G=new Map(),U=new Set();
-  const LM=()=>Math.min(512,...[...L.values()].map(l=>l.m)),CP=[0,1];
+  const LM=()=>Math.min(512,...[...L.values()].map(l=>l.m).filter(m=>m>99)),CP=[0,1];
   let Q=Promise.resolve(),TQ=Promise.resolve(),AT=0,X=0;
 
   function TL(b,x,d){
@@ -250,7 +250,7 @@ export function ML1(o){
     },
     prv(k,x,f){
       const p=ML_I(k),i=crypto.randomUUID().toUpperCase();
-      SS(p).q.push({i,f:!!f,c:0,e:0,y:f?CC([32],ML_F(f.n,f.m,f.b)):CC([1],T1([0,TE(i)],[1,TE(x)]))});
+      SS(p).q.push({i,f:!!f,c:0,e:0,y:f?CC([32],ML_F(f.n,f.m,f.b)):CC([1],T1([0,TE(i)],TE(x).length>255?[2,TE(x),2]:[1,TE(x)]))});
       FL(p);
       return i;
     },
