@@ -305,6 +305,7 @@ _fv.addEventListener('click',()=>{
   k<0?l.push(i):l.splice(k,1);
   try{localStorage.setItem('FAV',JSON.stringify({galleries:{[FV_K]:l}}))}catch(e){}
   FV_S1(!0);
+  window.FV3?.();
 });
 document.body.appendChild(_fv);
 

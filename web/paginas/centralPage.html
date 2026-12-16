@@ -209,7 +209,7 @@ if(/CheAgana\//.test(u)&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:
   window.AV1=1;
   const d=document.createElement('dialog');
   d.className='DX1 AV_D';
-  d.innerHTML='<style>.AV_D{text-align:center}.AV_D p{margin:4px 0 14px}</style><p></p><a class="RD_B1 GL_C">⬇️ Descargar</a> <button class="RD_B1">Despues</button>';
+  d.innerHTML='<style>.AV_D{text-align:center;box-sizing:border-box}.AV_D p{margin:4px 0 14px}</style><p></p><a class="RD_B1 GL_C">⬇️ Descargar</a> <button class="RD_B1">Despues</button>';
   d.querySelector('p').textContent='✨ Nueva version '+K.v+' de la app Che😻Agana';
   d.querySelector('a').href=K.u;
   d.querySelector('button').onclick=()=>d.close();

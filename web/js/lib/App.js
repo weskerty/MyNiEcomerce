@@ -27,6 +27,7 @@
     };
   };
   window.IN1=u=>TX('0','i','',u);
+  window.TM1=o=>TX('0','t','',o?JSON.stringify(o):'').then(JSON.parse);
   window.NT1=v=>TX('0','n','',v);
   window.EM1=a=>TX('0','e','',a);
   window.HC1=a=>TX('0','h','',a);
@@ -65,7 +66,29 @@
     try{await f.writeFile('g.bin',await(await r).blob());await f.save('g.bin',n||'archivo');}catch(e){alert('Error Guardar '+e.message);}
     f.terminate();
   };
-  const SC='web/paginas/shareSW.html';
+  const SC='web/paginas/shareSW.html',AG=JSON.parse(window.__APP.cfg()),HD=document.createElement('style');
+  if(AG.sp){HD.textContent='#content{visibility:hidden}';document.head.append(HD);}
+  const AC={DLA:'t',Secret_Chat:'tivao',Stickers_para_WhatsApp:'iv',Lector_de_Barras_y_QR:'ti',Detector_de_Archivo:'ivao',Transcribir_Notas_de_Voz:'av',Botones_Sonidos:'a',Borrar_Fondo_de_Imagenes:'i',Mensaje_Oculto_en_Imagen:'ivao',Comprimir_Fotos_a_JPG:'i',Television_Online:'t'};
+  const AI=u=>/-ID=(\w+)-/.exec(u)?.[1],AF=['web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=DLA-NB=Descarga Todo.webp','web/🧩 Apps/🫂 Social/NM=u1e73ed63ed-ID=Secret_Chat-NB=Secret Chat.avif'];
+  const IC=async u=>{
+    const b=await createImageBitmap(await(await fetch(u.split('/').map(encodeURIComponent).join('/'))).blob()),c=document.createElement('canvas'),x=c.getContext('2d');
+    c.width=c.height=324;
+    for(const s of [324,216]){const k=s/Math.min(b.width,b.height),w=b.width*k,h=b.height*k,o=(324-s)/2;x.save();x.beginPath();x.rect(o,o,s,s);x.clip();x.drawImage(b,162-w/2,162-h/2,w,h);x.restore();}
+    return c.toDataURL('image/webp',.9).split(',')[1];
+  };
+  window.FV3=async()=>{
+    if(!AG.sh)return;
+    let l=[];
+    try{l=Object.values(JSON.parse(localStorage.FAV).galleries)[0].filter(u=>AC[AI(u)]&&AI(u)!=='DLA');}catch(e){}
+    l=[AF[0],...(l.length?l:[AF[1]])].slice(0,5);
+    const k=AG.v+l.join();
+    if(localStorage.SH1===k)return;
+    const a=[];
+    for(const u of l)a.push({u:u.replace(/\.\w+$/,'.html'),n:/-NB=(.+)\.\w+$/.exec(u)[1],t:AC[AI(u)],i:await IC(u)});
+    await TX('0','j','',JSON.stringify(a));
+    localStorage.SH1=k;
+  };
+  setTimeout(()=>window.FV3().catch(()=>{}),3000);
   const RS=async s=>{
     const w=document.getElementById('WA1').classList,sw=navigator.serviceWorker;
     w.add('on');
@@ -79,8 +102,12 @@
       }
       if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
       await fetch('/_share',{method:'POST',body:f});
-      if(window.__RUTA!==SC)location.hash='#'+SC;
-    }catch(e){alert('Error Compartir '+e.message);}
+      const t=s.p||SC;
+      if(window.__RUTA!==t){
+        if(HD.isConnected)document.addEventListener('contentLoaded',()=>HD.remove(),{once:true});
+        location.hash='#'+t;
+      }else if(s.p&&document.dispatchEvent(new Event('compartido',{cancelable:true})))location.reload();
+    }catch(e){HD.remove();alert('Error Compartir '+e.message);}
     w.remove('on');
   };
   const GU=async()=>{
