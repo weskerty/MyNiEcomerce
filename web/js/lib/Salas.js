@@ -1,5 +1,5 @@
 const CD='https://cdn.jsdelivr.net/npm/',TE=s=>new TextEncoder().encode(s),NW=()=>Date.now()/1e3|0,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
-export const SL_PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom'];
+export const SL_PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom','no.str.cr','relay.ditto.pub'];
 export const SL_ICE1={iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]};
 
 let NP=null;
