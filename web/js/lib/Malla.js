@@ -152,6 +152,7 @@ export function ML1(o){
   const sd=s=>sha256(CC(TE('cheagana:'+s),UH(o.k))),nk=sd('noise'),nP=x25519.getPublicKey(nk),sk=sd('firma'),sP=ed25519.getPublicKey(sk),KX=HX(nP),ID=ML_I(KX);
   const P=new Map(),L=new Map(),S=new Map(),V=new Map(),G=new Map(),U=new Set();
   const I=new Map(),A=new Map(),NS=new Set(),RQ=new Map(),Y=[],TG=new Map(),LT={m:o.c||1000,c:o.c||400,t:o.c||400,e:o.c||400},WC=new Map();let DG=0,DT=0,SV=0,TD0=[0,new Set()];
+  const VB=new Map(),VX=new Set(),FS=[];
   const LM=()=>Math.min(512,...[...L.values()].map(l=>l.m).filter(m=>m>99)),CP=[0,1];
   let Q=Promise.resolve(),TQ=Promise.resolve(),AT=0,X=0;
 
@@ -171,7 +172,9 @@ export function ML1(o){
     return TQ=TQ.catch(()=>{}).then(async()=>{
       let n=0;
       for(let j=0;j<T&&!X;j++){
-        n=TL(ML_E(32,ID,CC(i,U2(j),U2(T),[f[1]],f.subarray(j*c,j*c+c)),{r:r||BR,ts,l:f[2]}),null,d);
+        const b=ML_E(32,ID,CC(i,U2(j),U2(T),[f[1]],f.subarray(j*c,j*c+c)),{r:r||BR,ts,l:f[2]});
+        n=TL(b,null,d);
+        FS.push([Date.now(),HX(i),r||BR,b]);if(FS.length>600)FS.shift();
         if(!n)break;
         await new Promise(r=>setTimeout(r,25));
       }
@@ -259,7 +262,62 @@ export function ML1(o){
       if(j>=0)s.q.splice(j,1);
       YA(p,i);
       o.ev('a',i);
-    }else if(t===32||t===9){const f=FD(b);if(f)o.ev('d',{i:HX(RB(8)),p:k.k,n:k.n,t:q.ts,f});}
+    }else if(t===8)VF(k,b,q.ts,1);
+    else if(t===32||t===9){const f=FD(b);if(f)o.ev('d',{i:HX(RB(8)),p:k.k,n:k.n,t:q.ts,f});}
+  }
+
+  const VE=(i,g,e)=>{VB.delete(i);VX.add(i);if(VX.size>200)VX.delete(VX.values().next().value);g.f(null,e);};
+  function VD(i,g,x){
+    const l=[];
+    while(g.m.size){
+      if(!g.m.has(g.q)){if(!x&&g.m.size<5)break;g.q=Math.min(...g.m.keys());}
+      l.push(g.m.get(g.q));g.m.delete(g.q++);
+    }
+    if(l.length)g.f(CC(...l),0);
+    if(g.e!==undefined&&(x||g.q>g.e)||x>1)VE(i,g,1);
+  }
+  function VF(k,y,t,d){
+    if(y.length<11||y[10]&128)return;
+    const i='v'+k.k+HX(y.subarray(0,8)),q=UN(y,8,2),f=y[10];let g=VB.get(i);
+    if(!g){
+      if(f&6||VB.size>7||VX.has(i)||f===1&&y[11]!==1)return;
+      VB.set(i,g={q:1,m:new Map(),z:0,f:(a,e)=>o.ev('v',{i,p:k.k,n:k.n,t,d,a,e})});
+    }
+    g.a=Date.now();
+    if(f===4)return VE(i,g,2);
+    if(f===2&&y.length===17)g.e=UN(y,11,2);
+    else if(!f&&q>=g.q&&!g.m.has(q)&&(g.z+=y.length)<4e5){
+      const l=[];
+      for(let p=11;p+2<y.length;){
+        const n=UN(y,p,2),z=n+7;p+=2;
+        if(!n||n>8184||p+n>y.length)return;
+        l.push(Uint8Array.of(255,241,96,64|z>>11,z>>3&255,(z&7)<<5|31,252),y.subarray(p,p+n));p+=n;
+      }
+      if(l.length)g.m.set(q,CC(...l));
+    }
+    VD(i,g);
+  }
+  const FI=b=>sha256(CC([32],b.subarray(14,22),b.subarray(3,11),YB(b))).subarray(0,16);
+  function FP(){
+    const n=Date.now();
+    VB.forEach((g,i)=>{if(n-g.a>3000)VD(i,g,2);else if(n-g.a>500)VD(i,g,1);});
+    G.forEach((g,k)=>{
+      if(n-g.t<1500||n-g.q<3000||g.n>6)return;
+      g.q=n;
+      const P0=7+g.n++%3,f=k.slice(16),h=ML_G([...g.m].map(([j,v])=>G0(sha256(CC([32],UH(k.slice(0,16)),U8(g.s),UH(f),U2(j),U2(g.T),[g.y],v)).subarray(0,16))),P0,400);
+      for(const[p,[i]]of NB())LZ(i,ML_E(33,ID,T1([1,[P0],2],[2,U4(h.M),2],[3,h.d,2],[4,[32],2],[6,TE(f),2]),{r:p,l:0,k:sk}));
+    });
+  }
+  async function FR(i,l,s,F,M,w){
+    l.j=1;l.r=Date.now()+1500;
+    try{
+      for(const[t,f,r,b]of[...FS]){
+        if(X||!L.has(i))break;
+        if(Date.now()-t>3e5||!w.includes(f)||r!==BR&&r!==s||b.length>l.m||F.has(G1(G0(FI(b)),M)))continue;
+        const z=b.slice();z[2]=0;z[11]|=16;o.tx(i,z);
+        await new Promise(r=>setTimeout(r,25));
+      }
+    }finally{l.j=0;}
   }
 
   const OK=p=>p.n||p.l===0&&RQ.get(p.q)>Date.now();
@@ -394,7 +452,9 @@ export function ML1(o){
     const l=L.get(i),t=T2(p.y,()=>2),n=Date.now();
     if(!l||l.p!==p.s||l.j||!t[1]||!t[2]||!t[3]||t[2].length!==4||l.r>n)return;
     const P0=t[1][0],M=UN(t[2],0,4),c=q.c&&!!t[81],s=t[5]&&t[5].length===8?UN(t[5],0,8):0;
-    if(P0<1||P0>32||M<1||t[3].length>(c?8000:1024)||t[4]&&!(t[4][0]&2))return;
+    if(P0<1||P0>32||M<1||t[3].length>(c?8000:1024))return;
+    if(t[6]&&t[4]&&t[4][0]&32)return FR(i,l,p.s,ML_H(P0,M,t[3]),M,TD(t[6]).split(',').slice(0,60));
+    if(t[4]&&!(t[4][0]&2))return;
     l.j=1;l.r=n+4000;
     try{
       const F=ML_H(P0,M,t[3]),g=c&&new Set(Array.from({length:9},(_,j)=>HX(ML_T(UH(q.k),Math.floor(n/D1)+1-j)))),W=v=>v.k==='c'?g.has(v.s)?0:2:v.k==='m'?3:1;
@@ -433,15 +493,16 @@ export function ML1(o){
     }else if(p.t===33&&(bc||p.r===ID)&&p.l===0&&q&&ML_V(p,q.s))RS(i,p,q).catch(()=>{});
     else if(p.t===4&&p.r===ID)EN(p.y.slice(),i);
     else if(p.t===34&&(bc||p.r===ID)){const f=FD(p.y);if(f)o.ev(bc?'m':'d',{i:h,p:q.k,n:q.n,t:p.ts,f});}
+    else if(p.t===41&&bc)VF(q,p.y,p.ts,0);
     else if(p.t===16&&p.r===ID)HK(p.s,p.y);
     else if(p.t===17&&p.r===ID)NX(p.s,p);
     else if(p.t===32&&(bc||p.r===ID)&&p.y.length>13){
       const j=HX(p.y.subarray(0,8)),n=UN(p.y,8,2),T=UN(p.y,10,2);
       let g=G.get(p.s+j);
-      if(!g&&T&&T<=MX&&G.size<32)G.set(p.s+j,g={T,m:new Map()});
+      if(!g&&T&&T<=MX&&G.size<32)G.set(p.s+j,g={T,m:new Map(),s:p.ts,y:p.y[12],q:0,n:0});
       if(g&&g.T===T&&n<T){
         g.t=Date.now();g.m.set(n,p.y.slice(13));
-        if(g.m.size===T){G.delete(p.s+j);await RX(i,CC(...Array.from({length:T},(_,k)=>g.m.get(k))),p.l);}
+        if(g.m.size===T){G.delete(p.s+j);await RX(i,CC(...Array.from({length:T},(_,k)=>g.m.get(k))),p.l||1);}
       }
     }
     if(z||p.l<2||p.r===ID||p.t===33||p.f&16)return;
@@ -463,6 +524,7 @@ export function ML1(o){
     for(const y of d.y)if(Date.now()-y.t<D7){Y.push(y);if(!y.me)U.add(ML_I(y.p)+y.i);}
   }).catch(()=>{});
   let TK=0;
+  const TV=setInterval(FP,500);
   const TI=setInterval(()=>{
     const n=Date.now();
     V.forEach((t,k)=>{if(n-t>6e5||V.size>1e4)V.delete(k);});
@@ -518,7 +580,7 @@ export function ML1(o){
       return[...r].sort();
     },
     num(){const r={m:0,c:0,t:0,e:0,d:DG>>>0};for(const v of I.values())r[v.k]++;return r;},
-    fin(){if(SV)clearTimeout(SV);if(o.sv)o.sv(EX());TL(ML_E(3,ID,Z0,{k:sk}));X=1;clearInterval(TI);}
+    fin(){if(SV)clearTimeout(SV);if(o.sv)o.sv(EX());TL(ML_E(3,ID,Z0,{k:sk}));X=1;clearInterval(TI);clearInterval(TV);}
   };
 }
 
