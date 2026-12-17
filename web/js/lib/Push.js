@@ -26,8 +26,8 @@ return true;
 };
 let CC1=0;
 window.PS1=btn=>{
-if(/CheAgana\//.test(navigator.userAgent))return AP1(btn);
-if(/CheAganaPC\//.test(navigator.userAgent)||!('serviceWorker' in navigator)||!('PushManager' in window)||Notification.permission==='denied')return false;
+if(window.__APP||/CheAgana\//.test(navigator.userAgent))return AP1(btn);
+if(!('serviceWorker' in navigator)||!('PushManager' in window)||Notification.permission==='denied')return false;
 const upd=async sw=>{try{const s=await sw.pushManager.getSubscription();if(s)RF1(s);btn.textContent=s?'🔕 Desactivar Notificaciones':'🔔 Activar Notificaciones';btn.style.display='block'}catch{}};
 const tog=async sw=>{
 btn.disabled=true;
