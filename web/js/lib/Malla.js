@@ -6,6 +6,7 @@ const CC=(...l)=>{const r=new Uint8Array(l.reduce((n,x)=>n+x.length,0));let p=0;
 const U2=n=>[n>>8&255,n&255],U4=n=>[n>>>24,n>>>16&255,n>>>8&255,n&255],UN=(b,p,k)=>{let r=0;for(let j=0;j<k;j++)r=r*256+b[p+j];return r;};
 const BR='f'.repeat(16),Z0=new Uint8Array(0),MX=1200,D1=864e5,D7=7*D1,H6=216e5;
 const U8=n=>[...U4(Math.floor(n/4294967296)),...U4(n%4294967296)],BS=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);},SB=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+export const ML_Z=(s,t,x)=>HX(sha256(TE(s+'|'+t+'|'+x.trim())).subarray(0,16));
 export const ML_I=k=>HX(sha256(UH(k)).subarray(0,8));
 
 const PD=b=>{const p=([256,512,1024,2048].find(z=>b.length+16<=z)||0)-b.length;return p>0&&p<256?CC(b,new Uint8Array(p).fill(p)):b;};
@@ -261,7 +262,7 @@ export function ML1(o){
       const i=TD(b),j=s.q.findIndex(x=>x.i===i);
       if(j>=0)s.q.splice(j,1);
       YA(p,i);
-      o.ev('a',i);
+      o.ev(t===2?'l':'a',i);
     }else if(t===8)VF(k,b,q.ts,1);
     else if(t===32||t===9){const f=FD(b);if(f)o.ev('d',{i:HX(RB(8)),p:k.k,n:k.n,t:q.ts,f});}
   }
@@ -489,7 +490,7 @@ export function ML1(o){
     else if(p.t===2&&bc){
       const c=b.slice(0,p.e+64);c[2]=7;c[11]&=239;
       AD('m',PI(p),p.ts,p.ts+D7,c,p.s);
-      o.ev('m',{i:h,p:q.k,n:q.n,x:TD(p.y),t:p.ts,r:1});
+      const x=TD(p.y);o.ev('m',{i:h,p:q.k,n:q.n,x,t:p.ts,r:1,z:ML_Z(p.s,p.ts,x),y:p.s});
     }else if(p.t===33&&(bc||p.r===ID)&&p.l===0&&q&&ML_V(p,q.s))RS(i,p,q).catch(()=>{});
     else if(p.t===4&&p.r===ID)EN(p.y.slice(),i);
     else if(p.t===34&&(bc||p.r===ID)){const f=FD(p.y);if(f)o.ev(bc?'m':'d',{i:h,p:q.k,n:q.n,t:p.ts,f});}
@@ -547,7 +548,7 @@ export function ML1(o){
     async pub(x,f){
       const y=f?ML_F(f.n,f.m,f.b):TE(x),t=f?34:2,ts=Date.now(),b=ML_E(t,ID,y,{r:BR,k:sk,ts,v:f?2:1});
       if(!f){if(!A.has(ID))A.set(ID,ML_E(1,ID,ML_A(o.n(),nP,sP,CP,CC([1],U4(DG>>>0))),{k:sk}));AD('m',PI({t,s:ID,ts,y}),ts,ts+D7,b.slice(),ID);}
-      return{i:t+ID+ts+HX(sha256(y).subarray(0,8)),t:ts,e:TF(b,BR)};
+      return{i:t+ID+ts+HX(sha256(y).subarray(0,8)),t:ts,z:f?'':ML_Z(ID,ts,x),e:TF(b,BR)};
     },
     prv(k,x,f){
       const p=ML_I(k),i=crypto.randomUUID().toUpperCase();
@@ -557,12 +558,13 @@ export function ML1(o){
       FL(p);
       return i;
     },
+    rd(k,i){const p=ML_I(k),s=S.get(p);if(s&&s.a&&ON(p)&&L.size)TP(p,CC([2],TE(i)));},
     hist:()=>Q=Q.then(async()=>{
       for(const[,v]of[...I]){
         if(v.k==='e')o.ev('e',{v:JSON.parse(TD(v.b)),u:v.u?0:1});
         if(v.k!=='m')continue;
         const p=await ML_D(v.b),q=v.s===ID?{k:KX,n:o.n()}:P.get(v.s);
-        if(p&&q)o.ev('m',{i:p.t+p.s+p.ts+HX(sha256(p.y).subarray(0,8)),p:q.k,n:q.n,x:TD(p.y),t:p.ts,me:v.s===ID});
+        if(p&&q){const x=TD(p.y);o.ev('m',{i:p.t+p.s+p.ts+HX(sha256(p.y).subarray(0,8)),p:q.k,n:q.n,x,t:p.ts,me:v.s===ID,z:ML_Z(p.s,p.ts,x),y:p.s});}
       }
       for(const y of Y)o.ev('d',{i:y.i,p:y.p,n:y.n||'anon',x:y.x,t:y.t,me:!!y.me,s:y.me&&!y.s?0:1});
     }).catch(()=>{}),
@@ -639,7 +641,7 @@ export function ML2(o){
     if(v.kind!==20000||TG(v,'client')==='cheagana.com'||!x.trim())return;
     const m=v.tags.find(t=>t[0]==='m'),h=m&&/^[0-9a-f]{16}$/i.test(m[2])&&/^\d{13}$/.test(m[3])?2+m[2].toLowerCase()+m[3]+HX(sha256(TE(x)).subarray(0,8)):'';
     if(h){if(o.has(h))return;HI.set(h,[...(HI.get(h)||[]),v.id]);}
-    o.m({i:v.id,p:v.pubkey,n:TG(v,'n')||'anon',x,t:v.created_at*1000,r:1,w:2});
+    o.m({i:v.id,p:v.pubkey,n:TG(v,'n')||'anon',x,t:v.created_at*1000,r:1,w:2,...(h?{z:ML_Z(m[2].toLowerCase(),m[3],x),y:m[2].toLowerCase()}:{})});
   };
   const PR=()=>{if(Z&&VS&&R.length&&Date.now()-PT>24e4){PT=Date.now();P.p(ZS(20001,[],''),R,()=>{});}};
   async function LV(){
