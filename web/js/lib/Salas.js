@@ -1,10 +1,10 @@
-const CD='https://cdn.jsdelivr.net/npm/',TE=s=>new TextEncoder().encode(s),NW=()=>Date.now()/1e3|0,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
+const TE=s=>new TextEncoder().encode(s),NW=()=>Date.now()/1e3|0,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
 export const SL_PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom','no.str.cr','relay.ditto.pub'];
 export const SL_ICE1={iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]};
 
 let NP=null;
 export function SL_N1(){
-  return NP||(NP=Promise.all(['pure','nip44','nip19'].map(x=>import(CD+'nostr-tools@2.26.1/'+x+'/+esm'))).then(([p,c,b])=>({...p,enc:c.v2.encrypt,dec:c.v2.decrypt,ck:c.getConversationKey,npub:b.npubEncode,nd:b.decode})).catch(e=>{NP=null;throw e;}));
+  return NP||(NP=import('./Noble/noble.mjs').then(n=>({...n,enc:n.nip44.encrypt,dec:n.nip44.decrypt,ck:n.nip44.utils.getConversationKey,npub:n.npubEncode,nd:n.nip19})).catch(e=>{NP=null;throw e;}));
 }
 
 export function SL_R1(o){
@@ -27,11 +27,11 @@ export function SL_R1(o){
         if(o.op)o.op(u);
       };
       w.onmessage=e=>{
-        let m;try{m=JSON.parse(e.data);}catch(x){return;}
+        r.k=0;let m;try{m=JSON.parse(e.data);}catch(x){return;}
         if(m[0]==='EVENT'){const s=SU.get(m[1]);if(s&&m[2]&&Array.isArray(m[2].tags))s.c(m[2]);}
         else if(m[0]==='OK'){const f=EO.get(m[1]);if(f)f(m[2]);}
       };
-      w.onclose=()=>{
+      w.onclose=r.c=()=>{
         if(r.w!==w)return;
         r.w=null;r.o=false;if(o.cl)o.cl(u);
         if(!FI&&RN(u))r.t=setTimeout(()=>P.c(u),Math.min(60000,1000*2**r.n++)+Math.random()*500);
@@ -60,6 +60,8 @@ export function SL_R1(o){
       u.forEach(x=>{const r=f?P.c(x):RL.get(x);if(!r)return;if(r.o)r.w.send(m);else if(f)r.q.push(m);});
     },
     v(){RL.forEach((r,u)=>{r.n=0;if(!r.w&&RN(u))P.c(u);});},
+    k(){RL.forEach(r=>{if(!r.o)return;if(r.k){r.w.close();return r.c();}r.k=1;r.w.send('["REQ","vivo",{"ids":["'+'0'.repeat(64)+'"],"limit":1}]');});},
+    l:()=>[...RL].filter(([,r])=>r.o).map(([u])=>u),
     o(u){const r=RL.get(u);return !!(r&&r.o);},
     h(i){return SU.has(i);},
     fin(){FI=true;SU.clear();setTimeout(()=>RL.forEach(r=>{clearTimeout(r.t);if(r.w)r.w.close();}),300);}

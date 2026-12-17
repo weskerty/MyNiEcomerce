@@ -550,8 +550,8 @@ export function ML1(o){
       if(!f){if(!A.has(ID))A.set(ID,ML_E(1,ID,ML_A(o.n(),nP,sP,CP,CC([1],U4(DG>>>0))),{k:sk}));AD('m',PI({t,s:ID,ts,y}),ts,ts+D7,b.slice(),ID);}
       return{i:t+ID+ts+HX(sha256(y).subarray(0,8)),t:ts,z:f?'':ML_Z(ID,ts,x),e:TF(b,BR)};
     },
-    prv(k,x,f){
-      const p=ML_I(k),i=crypto.randomUUID().toUpperCase();
+    prv(k,x,f,i){
+      const p=ML_I(k);
       const q={i,f:!!f,c:0,e:0,o:Date.now(),y:f?CC([32],ML_F(f.n,f.m,f.b)):CC([1],T1([0,TE(i)],TE(x).length>255?[2,TE(x),2]:[1,TE(x)]))};
       SS(p).q.push(q);
       if(!f){YP({me:1,p:k,i,x,t:q.o,s:0});if(!ON(p)||!L.size)SE(p,q);}

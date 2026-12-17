@@ -31,8 +31,57 @@
   window.NT1=v=>TX('0','n','',v);
   window.EM1=a=>TX('0','e','',a);
   window.HC1=a=>TX('0','h','',a);
-  window.BT1=async(a,l)=>{while(!window.__CS)await new Promise(r=>setTimeout(r,100));const p=window.__CS;window.BT2=l;if(!p.BT){p.BT=1;p.addEventListener('message',e=>{if(String(e.data).startsWith('B:'))window.BT2?.(e.data.slice(2));});}return TX('0','b','',a);};
-  window.BT3=s=>window.__CS.postMessage('B:'+s);
+  const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);},U64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+  window.MO1=async o=>{
+    while(!window.__CS)await new Promise(r=>setTimeout(r,100));
+    const p=window.__CS,U=new Map(),K=new Map(),T=(...a)=>p.postMessage('N:'+JSON.stringify(a)),F=f=>f&&{n:f.n,m:f.m,b:B64(f.b)};
+    const Q=(i,f,...a)=>{K.set(i,[f,a]);T(...a);},E=(t,...a)=>new Promise(r=>{const i=''+(++I);Q(i,v=>{K.delete(i);r(v);},t,i,...a);});
+    let O=new Set(),Z=null;
+    const HI=()=>{T('h',{v:document.hidden?0:1,...o.s()});U.forEach((s,i)=>T('S',i,s.u,s.f()));},RQ=()=>{HI();K.forEach(([,a])=>a&&T(...a));};
+    const L=e=>{
+      if(!String(e.data).startsWith('N:['))return;
+      const[t,a,b]=JSON.parse(e.data.slice(2));
+      if(t==='i')RQ();
+      else if(t==='e')U.get(a)?.c(b);
+      else if(t==='k')K.get(a)?.[0](b);
+      else if(t==='o'){const q=O;O=new Set(a);o.op(a.some(u=>!q.has(u)));}
+      else if(t==='b'){Z=a;o.b(Z&&ML);}
+      else if(t==='M'){if(b.f)b.f.b=U64(b.f.b);if(b.a)b.a=U64(b.a);o.m(a,b);}
+    };
+    const ML={
+      get KX(){return Z.k;},pr:()=>Z.p,on:k=>Z.p.some(p=>p.k===k),ln:()=>Z.l,mx:()=>Z.x,n:()=>Z.n,
+      async pub(x,f){const e=new Promise((r,j)=>{const i=I+1+'e';K.set(i,[n=>{K.delete(i);n<0?j():r(n);}]);});return{...await E('pub',x,F(f)),e};},
+      prv(k,x,f){const i=crypto.randomUUID().toUpperCase();T('prv',k,x,F(f),i);return i;},
+      rd(k,i){T('rd',k,i);}
+    };
+    p.addEventListener('message',L);p.start();HI();
+    return{
+      P:{
+        s(i,u,f,c){U.set(i,{u,f,c});T('S',i,u,f());},
+        x(i){if(U.delete(i))T('X',i);},
+        p(v,u,f){if(!f)return T('P',v,u);const i=''+(++I);Q(i,s=>{if(s===1)K.delete(i);f(s);},'P',v,u,i);},
+        v(){T('R');},
+        o:u=>O.has(u),
+        h:i=>U.has(i)
+      },
+      st(){T('s',o.s());},
+      v(a){T('v',a?1:0);},
+      z(c,n){T('z',c,n);},
+      mb:()=>E('m').then(r=>{if(r)throw new Error(r);}),
+      fin(){T('x');p.removeEventListener('message',L);}
+    };
+  };
+  const SN=new Audio('web/recursos/notificaciones/cat.mp3');
+  let AE=null;
+  const AT1=({t,b,u})=>{
+    if(AE)AE.remove();
+    const e=AE=document.createElement('button');
+    e.type='button';e.textContent='💬 '+t+': '+b;e.setAttribute('role','status');
+    e.style.cssText='position:fixed;left:50%;bottom:104px;transform:translateX(-50%);z-index:9998;max-width:min(420px,calc(100vw - 32px));padding:12px 18px;background:#20201f;color:#fff;box-shadow:0 6px 24px rgba(0,0,0,.5);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block';
+    e.onclick=()=>{e.remove();location.hash='#'+u;};
+    document.body.append(e);setTimeout(()=>e.remove(),8000);
+    SN.currentTime=0;SN.play().catch(()=>{});
+  };
   window.FF2=()=>{
     const d=Date.now()+String(++I),A={log:new Set(),progress:new Set()},N=new Map();
     const up=async(n,b)=>{for(let o=0;!o||o<b.size;o+=Z)await TX(d,o?'a':'w',n,await B6(b.slice(o,o+Z)));};
@@ -144,29 +193,6 @@
     const t=await g(h[1]);
     for(const u of new Set(['web/js/lib/App.js','web/js/lib/Noble/noble.mjs',...t.match(/web\/js\/lib\/\w+\.js/g)||[]]))await g(u);
   };
-  const CW1=async()=>{
-    if(AG.tv||window.__CW||!localStorage.cw_n||!document.getElementById('content'))return;
-    const h=/data-r="([^"]+)"/.exec(await g('A/Secret_Chat')),t=h&&await g(h[1]);
-    if(!t||window.__CW)return;
-    const o=document.createElement('div');
-    o.id='CW0';o.hidden=true;o.dataset.r=h[1];
-    o.append(...new DOMParser().parseFromString(t,'text/html').body.children);
-    o.querySelectorAll('style').forEach(e=>e.remove());
-    document.body.append(o);
-    o.querySelectorAll('script:not([src]):not([type])').forEach(e=>{if(e.textContent.includes('__CF$cv'))return;const s=document.createElement('script');s.textContent=e.textContent;e.replaceWith(s);});
-  };
-  setTimeout(()=>CW1().catch(()=>{}),5000);
-  addEventListener('online',()=>CW1().catch(()=>{}));
-  let VM=null;
-  if(!AG.pc)document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden){VM?.forEach(v=>{v.muted=false;});VM=null;return;}
-    if(!window.__CW||VM)return;
-    VM=[...document.querySelectorAll('video')].filter(v=>!v.muted&&!v.srcObject);
-    VM.forEach(v=>{v.muted=true;});
-    const f=document.activeElement;
-    if(f?.tagName==='IFRAME'&&/youtube/.test(f.src))f.src+='';
-  });
-  window.CL1=()=>{document.querySelectorAll('#content video,#content audio').forEach(m=>m.pause());if(window.__CW&&!document.querySelector('#content #chatw'))location.hash='#'+window.__CFG.home;};
   if(navigator.onLine&&navigator.serviceWorker){
     const f=()=>setTimeout(()=>GU().catch(()=>{}),4000);
     if(navigator.serviceWorker.controller)f();
@@ -175,7 +201,7 @@
   (async()=>{
     while(!window.__CS)await new Promise(r=>setTimeout(r,100));
     const p=window.__CS;
-    p.addEventListener('message',e=>{if(String(e.data).startsWith('C:'))RS(JSON.parse(e.data.slice(2)));});
+    p.addEventListener('message',e=>{const d=String(e.data);if(d.startsWith('C:'))RS(JSON.parse(d.slice(2)));if(d.startsWith('N:H:'))AT1(JSON.parse(d.slice(4)));});
     p.start();p.postMessage('C:');
     if(JSON.parse(window.__APP.cfg()).am)window.EM1(/low|dark/.test(localStorage.perf)?'0':'1');
   })();
