@@ -136,13 +136,26 @@
     }catch(e){HD.remove();alert('Error Compartir '+e.message);}
     w.remove('on');
   };
+  const g=async u=>{const r=await caches.match(u)||await fetch(u);return r.ok?r.text():'';};
   const GU=async()=>{
-    if(JSON.parse(window.__APP.cfg()).bt!==1)return;
-    const g=async u=>{const r=await caches.match(u)||await fetch(u);return r.ok?r.text():'';},h=/data-r="([^"]+)"/.exec(await g('A/Secret_Chat'));
+    if(AG.bt!==1)return;
+    const h=/data-r="([^"]+)"/.exec(await g('A/Secret_Chat'));
     if(!h)return;
     const t=await g(h[1]);
     for(const u of new Set(['web/js/lib/App.js','web/js/lib/Noble/noble.mjs',...t.match(/web\/js\/lib\/\w+\.js/g)||[]]))await g(u);
   };
+  const CW1=async()=>{
+    if(AG.tv||window.__CW||!localStorage.cw_n||!document.getElementById('content'))return;
+    const h=/data-r="([^"]+)"/.exec(await g('A/Secret_Chat')),t=h&&await g(h[1]);
+    if(!t||window.__CW)return;
+    const o=document.createElement('div');
+    o.id='CW0';o.hidden=true;o.dataset.r=h[1];
+    o.append(...new DOMParser().parseFromString(t,'text/html').body.children);
+    o.querySelectorAll('style').forEach(e=>e.remove());
+    document.body.append(o);
+    o.querySelectorAll('script:not([src]):not([type])').forEach(e=>{if(e.textContent.includes('__CF$cv'))return;const s=document.createElement('script');s.textContent=e.textContent;e.replaceWith(s);});
+  };
+  setTimeout(()=>CW1().catch(()=>{}),5000);
   if(navigator.onLine&&navigator.serviceWorker){
     const f=()=>setTimeout(()=>GU().catch(()=>{}),4000);
     if(navigator.serviceWorker.controller)f();
