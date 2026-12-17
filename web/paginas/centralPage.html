@@ -204,8 +204,8 @@ const i=document.getElementById('INS'),u=navigator.userAgent;
 function show(){i.style.display='';}
 if(window._PWA||/Android|iP(hone|od|ad)/.test(u)&&!/CheAgana\//.test(u)&&!matchMedia('(display-mode:standalone)').matches)show();
 window.addEventListener('beforeinstallprompt',show);
-const K=window.__CFG.apk,A=JSON.parse(window.__APP?.cfg()||'{}');
-if(/CheAgana\//.test(u)&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:true})<0){
+const A=JSON.parse(window.__APP?.cfg()||'{}'),K=window.__CFG[A.pc?'pc':'apk'];
+if((A.pc||/CheAgana\//.test(u))&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:true})<0){
   window.AV1=1;
   const d=document.createElement('dialog');
   d.className='DX1 AV_D';

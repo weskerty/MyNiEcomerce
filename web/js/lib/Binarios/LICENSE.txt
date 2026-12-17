@@ -62,8 +62,8 @@ Compilacion de FFmpeg (ffmpeg.sh):
 set -eo pipefail
 if [ "$1" != wsl ]; then
   D=$(cd "$(dirname "$0")" && pwd)
-  H=${GA_WIN:-192.168.100.100}
-  K=(-i /root/.ssh/win -o BatchMode=yes -o ServerAliveInterval=30 -o HostKeyAlias=192.168.100.79)
+  H=${GA_WIN:-PC}
+  K=(-i clave -o BatchMode=yes -o ServerAliveInterval=30 -o HostKeyAlias=PC)
   scp -q "${K[@]}" "$0" "Admin@$H:D:/Dev/ffbuild/ffmpeg.sh"
   ssh "${K[@]}" Admin@$H 'wsl -d ffbuild -u root -- bash /mnt/d/Dev/ffbuild/ffmpeg.sh wsl'
   for a in arm64-v8a armeabi-v7a; do
@@ -134,8 +134,8 @@ AB = {'arm64-v8a': ('aarch64', 'aarch64-linux-android24'), 'armeabi-v7a': ('arm'
 NO = {'gdbm', 'readline', 'ncurses', 'ncurses-ui-libs', 'resolv-conf', 'libcrypt'}
 PX = {'test', 'idlelib', 'tkinter', 'turtledemo', 'ensurepip', 'pydoc_data', 'curses', 'debpython', 'lib-dynload', 'site-packages', '__pycache__', 'config-' + PY}
 LB = ('libandroid-support', 'libandroid-posix-semaphore', 'libbz2', 'libc++_shared', 'libcares', 'libcrypto', 'libssl', 'libexpat', 'libffi', 'libicui18n', 'libicuuc', 'liblzma', 'libsqlite3', 'libz', 'libzstd', 'libxml2', 'libiconv', 'libandroid-glob', 'libpython' + PY)
-K = ['-i', '/root/.ssh/win', '-o', 'BatchMode=yes', '-o', 'HostKeyAlias=192.168.100.79']
-H = 'Admin@' + os.environ.get('GA_WIN', '192.168.100.100')
+K = ['-i', 'clave', '-o', 'BatchMode=yes', '-o', 'HostKeyAlias=PC']
+H = 'Admin@' + os.environ.get('GA_WIN', 'PC')
 
 
 def R(*a, **k):
@@ -10377,3 +10377,54 @@ SHALL THE COPYRIGHT HOLDERS OR ANYONE DISTRIBUTING THE SOFTWARE BE LIABLE
 FOR ANY DAMAGES OR OTHER LIABILITY, WHETHER IN CONTRACT, TORT OR OTHERWISE,
 ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+
+Che Agana para Windows - programas incluidos
+Textos completos: carpeta rt\lic de la instalacion.
+
+Microsoft WebView2 1.0.4402.50 - BSD de 3 clausulas - https://www.nuget.org/packages/Microsoft.Web.WebView2
+Python 3.14.11 - PSF License - https://www.python.org
+Node.js 26.15.0 - MIT y otras - https://nodejs.org
+yt-dlp - Unlicense - https://github.com/yt-dlp/yt-dlp (se descarga en el primer uso)
+aria2 1.37.0 - GPL 2 o posterior - https://github.com/aria2/aria2
+FFmpeg 9.1 - LGPL 3 - https://ffmpeg.org
+LAME 3.100 - LGPL 2 - https://lame.sourceforge.io
+Opus 1.6.1 - BSD - https://opus-codec.org
+libwebp 1.6.0 - BSD - https://chromium.googlesource.com/webm/libwebp
+zlib - zlib License - https://zlib.net
+aMule 3.2.0 - GPL 2 o posterior - https://github.com/amule-org/amule
+Librerias de aMule (wxWidgets, Crypto++, libcurl, OpenSSL, libidn2, libunistring, gettext, libiconv, readline, libupnp y otras) - sus licencias en rt\lic\amule
+Certificados raiz de Mozilla - MPL 2 - https://curl.se/docs/caextract.html
+Instalador hecho con Inno Setup - https://jrsoftware.org
+
+Codigo fuente de los programas GPL y LGPL y recetas de compilacion: archivo fuentes.tar, en la misma pagina de la descarga:
+https://github.com/weskerty/InfoWeb/releases/latest
+
+Microsoft WebView2:
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * The name of Microsoft Corporation, or the names of its contributors 
+may not be used to endorse or promote products derived from this
+software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.

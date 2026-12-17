@@ -153,7 +153,7 @@
     const p=window.__CS;
     p.addEventListener('message',e=>{if(String(e.data).startsWith('C:'))RS(JSON.parse(e.data.slice(2)));});
     p.start();p.postMessage('C:');
-    if(localStorage.perf&&JSON.parse(window.__APP.cfg()).am)window.EM1(/low|dark/.test(localStorage.perf)?'0':'1');
+    if(JSON.parse(window.__APP.cfg()).am)window.EM1(/low|dark/.test(localStorage.perf)?'0':'1');
   })();
   if(JSON.parse(window.__APP.cfg()).tv){
     const st=document.createElement('style'),Q='a[href],button,input,select,textarea,video[controls],[tabindex]:not([tabindex="-1"])';
@@ -177,6 +177,7 @@
       if(b){e.preventDefault();b.focus();b.scrollIntoView({block:'nearest',inline:'nearest'});}
     },true);
   }
+  if(AG.pc)return;
   const DW=a=>a.hasAttribute('download')&&/^(blob|data):/.test(a.href);
   const C=HTMLAnchorElement.prototype.click;
   HTMLAnchorElement.prototype.click=function(){if(DW(this)&&!this.isConnected)SV(fetch(this.href),this.download);else C.call(this);};
