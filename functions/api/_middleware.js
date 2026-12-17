@@ -2,7 +2,7 @@ const TS_H={'content-type':'application/json','cache-control':'no-store'};
 
 async function TS_N(request,u){
   if(request.method!=='POST')return false;
-  if(/^\/api\/(stickers|secret)\/?$/.test(u.pathname))return true;
+  if(/^\/api\/stickers\/?$/.test(u.pathname))return true;
   if(!/^\/api\/productos\/?$/.test(u.pathname))return false;
   let b=null;
   try{b=await request.clone().json()}catch{}
