@@ -5,7 +5,7 @@ import'./MediaUP.js';
 import{NW,TE,UH,B64,U64,TG,cut,PV1,CT0,RX1,NF1,QP1,ME1,PM,MN1,RD0,CI1}from'./Chat.js';
 
 export async function MO1(o){
-  const N=await SL_N1(),S={n:'',l:[],bl:{},...o.d},T0=S.t||NW(),SB=new Map(),WS=new Set(),PS=new Set(),RM=new Map(),VT=new Set(),NX=new Set(),MX=new Set(),AV=new Map(),RG=[];
+  const N=await SL_N1(),S={n:'',l:[],bl:{},...o.d},T0=S.t||NW(),SB=new Map(),WS=new Set(),PS=new Set(),RM=new Map(),VT=new Set(),NX=new Set(S.x||[]),MX=new Set(),AV=new Map(),RG=[];
   let V=-1,KC=null,MM=null,RO=0,NB=null,MP=null,BR=null,ST=0,AT=0,BT=0,OT=0,RZ=0,X=0,AQ=Promise.resolve();
   const PG=(...a)=>{if(V>=0)o.tx(JSON.stringify(a));};
   const GG=()=>{clearTimeout(ST);ST=0;o.sv('motor.json',JSON.stringify(S));},GU=()=>{if(!ST)ST=setTimeout(GG,2000);};
@@ -22,6 +22,7 @@ export async function MO1(o){
   function NT(c,m){
     if(NX.has(m.i))return;
     NX.add(m.i);if(NX.size>5000)NX.clear();
+    S.x=[...NX].slice(-300);GU();
     if(m.t>(S.t||0)){S.t=m.t;GU();}
     if(V>0||BL(m.p)||RX1.test(m.x)||c.z&&m.t<=c.z||!(m.r||m.t>Math.max(T0,c.v||0))||/^[zb]$/.test(c.k)&&!MN1(m,S.n))return;
     const y=c.k+'-'+c.i,a=AV.get(y)||{n:0,m};
