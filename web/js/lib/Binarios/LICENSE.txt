@@ -28,6 +28,10 @@ libandroid-glob 0.6 - BSD
 libandroid-posix-semaphore 0.1 - MIT
 Certificados raiz de Mozilla 2026.12.03 - MPL 2.0 - https://curl.se/docs/caextract.html
 
+Dentro de classes2.dex, para el ayudante con IA (apagado salvo que la persona lo active):
+ML Kit GenAI Prompt 1.0.0 y Google Play services - Google, bajo los terminos de https://developers.google.com/ml-kit/terms
+Kotlin 2.0.21, kotlinx.coroutines 1.7.3, AndroidX, Guava 28.0, Firebase Components y Data Transport - Apache 2.0
+
 aMule 3.2.0 (libamuled.so, libamuleapi.so) - GPL 2 o posterior - https://github.com/amule-org/amule
 Binarios estaticos (musl) de https://github.com/weskerty/aMuleD.bin, commit fbe0c2f6f47e: receta .github/workflows/aMuleD.binGEN.yml + android/sigsys.c sobre packaging/linux/static/Dockerfile de aMule 3.2.0. UN cambio despues de compilar: la ruta /etc/resolv.conf reemplazada por ./resolv.conf dentro del binario (Android no tiene ese archivo).
 Enlazado dentro: wxWidgets 3.2.12 (wxWindows Library Licence), Crypto++ 8.9.0 (Boost 1.0), libupnp 22.0.4 (BSD), y de Alpine 3.20:

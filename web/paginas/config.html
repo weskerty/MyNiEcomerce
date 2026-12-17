@@ -1,6 +1,8 @@
 <style>
 #ST_W{padding:8px 12px}
-#ST_D[hidden]{display:none}
+#ST_D[hidden],.ST_CI[hidden],#ST_IB[hidden]{display:none}
+#ST_II{display:block;margin:2px 0 0}
+#ST_IB{width:100%;margin-bottom:8px}
 body.low-perf.DK1 #FD_W1{display:none}
 .ST_INFO{font-size:.78em;color:rgba(255,255,255,.5);margin-bottom:10px}
 .ST_CACHES{display:flex;flex-direction:column;gap:8px}
@@ -20,6 +22,8 @@ label.ST_CI{cursor:pointer}
 <label class="ST_CI"><span class="nm">💬 Abrir comentarios automaticamente</span><input type="checkbox" id="ST_DQ"></label>
 <label class="ST_CI"><span class="nm">📅 Agenda Predeterminada</span><select id="ST_CA"><option value="">Google Calendar</option><option value="o">Outlook</option><option value="i">Archivo .ics (cualquier app)</option></select></label>
 <label class="ST_CI"><span class="nm">🗺️ Mapa Predeterminado</span><select id="ST_MA"><option value="">Google Maps</option><option value="a">App del celular (Android)</option><option value="w">Waze</option><option value="p">Apple Maps</option><option value="o">OpenStreetMap</option></select></label>
+<label class="ST_CI" id="ST_IW" hidden><span class="nm">🤖 Ayudante con IA en Che Code<span class="ST_INFO" id="ST_II"></span></span><input type="checkbox" id="ST_IA"></label>
+<button id="ST_IB" hidden></button>
 <div class="ST_CI" id="FD_W1"><span class="nm">🖼️ Fondo de pantalla</span><button id="FD_B1">Elegir</button><button id="FD_R1">Restaurar</button><input type="file" id="FD_I1" accept="image/*" hidden></div>
 <details id="ST_ND" hidden>
 <summary>🔔 Notificaciones</summary>
@@ -109,6 +113,34 @@ label.ST_CI{cursor:pointer}
     const s=$(i);s.value=localStorage.getItem(k)||'';
     s.onchange=()=>{s.value?localStorage.setItem(k,s.value):localStorage.removeItem(k);window.__PF1()};
   });
+
+  (async()=>{
+    await window.__AP1;
+    const A=window.LanguageModel,E=$('ST_IA'),N=$('ST_II'),W=$('ST_IB'),O={expectedInputs:[{type:'text',languages:['es']}],expectedOutputs:[{type:'text',languages:['es']}]};
+    let e=await A?.availability(O);
+    if(!e||e==='unavailable')return;
+    N.textContent=window.__APP?'Usa Gemini Nano del celular. Lo que escribis no sale de aqui; Google recibe metricas de uso.':'Usa la IA de tu navegador. Lo que escribis no sale de aqui.';
+    const R=()=>{E.checked=e==='available'&&localStorage.getItem('IA1')!=='0';};
+    R();$('ST_IW').hidden=false;
+    E.onchange=async()=>{
+      localStorage.setItem('IA1',E.checked?'1':'0');W.hidden=true;
+      if(!E.checked)return;
+      E.disabled=true;
+      e=await A.availability(O).catch(()=>'unavailable');
+      E.disabled=false;R();
+      if(e==='available')return;
+      if(e==='unavailable'){localStorage.setItem('IA1','0');N.textContent='Este equipo no tiene esa IA.';return;}
+      W.textContent='⬇️ Descargar el modelo (puede pesar varios GB)';W.hidden=false;
+    };
+    W.onclick=async()=>{
+      W.disabled=true;W.textContent='Descargando...';
+      try{
+        (await A.create({...O,monitor:m=>m.addEventListener('downloadprogress',x=>W.textContent='Descargando '+Math.round(x.loaded*100)+'%')})).destroy();
+        e='available';W.hidden=true;
+      }catch(x){W.textContent='Error IA '+x.name;}
+      W.disabled=false;R();
+    };
+  })().catch(()=>{});
 
   const FD_U=['web/recursos/fondos/wallpaper.webp','web/recursos/fondos/wallpaper-low.webp'];
   async function FD_C1(){for(const k of await caches.keys()){const c=await caches.open(k);if(await c.match(FD_U[0]))return c}throw 0}

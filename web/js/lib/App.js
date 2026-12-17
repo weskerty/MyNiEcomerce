@@ -68,6 +68,32 @@
   };
   const SC='web/paginas/shareSW.html',AG=JSON.parse(window.__APP.cfg()),HD=document.createElement('style');
   if(AG.sp){HD.textContent='#content{visibility:hidden}';document.head.append(HD);}
+  if(AG.ia){
+    const ES=['unavailable','downloadable','downloading','available'],IS=()=>TX('0','m').then(s=>ES[s]);
+    window.LanguageModel={
+      availability:async()=>localStorage.IA1==='1'?IS():'downloadable',
+      async create(o){
+        let e=await IS();
+        if(/^down/.test(e)){
+          const t=new EventTarget();
+          o.monitor?.(t);
+          e=ES[await TX('0','m','','d',v=>t.dispatchEvent(Object.assign(new Event('downloadprogress'),{loaded:+v,total:1})))];
+        }
+        if(e!=='available')throw new DOMException('IA','NotSupportedError');
+        const S=o.initialPrompts?.[0]?.content,H=[];
+        return {
+          async prompt(q,x){
+            const j=x?.responseConstraint;
+            let r=await TX('0','m','',[S,j&&'Contesta SOLO con un JSON que cumpla este esquema: '+JSON.stringify(j),...H.slice(-6),'Persona: '+q,'Ayudante:'].filter(Boolean).join('\n\n'));
+            if(j)r=r.slice(r.indexOf('{'),r.lastIndexOf('}')+1);
+            H.push('Persona: '+q,'Ayudante: '+r);
+            return r;
+          },
+          destroy(){}
+        };
+      }
+    };
+  }
   const AC={DLA:'t',Secret_Chat:'tivao',Stickers_para_WhatsApp:'iv',Lector_de_Barras_y_QR:'ti',Detector_de_Archivo:'ivao',Transcribir_Notas_de_Voz:'av',Botones_Sonidos:'a',Borrar_Fondo_de_Imagenes:'i',Mensaje_Oculto_en_Imagen:'ivao',Comprimir_Fotos_a_JPG:'i',Television_Online:'t'};
   const AI=u=>/-ID=(\w+)-/.exec(u)?.[1],AF=['web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=DLA-NB=Descarga Todo.webp','web/🧩 Apps/🫂 Social/NM=u1e73ed63ed-ID=Secret_Chat-NB=Secret Chat.avif'];
   const IC=async u=>{
