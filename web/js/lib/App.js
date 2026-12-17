@@ -156,6 +156,17 @@
     o.querySelectorAll('script:not([src]):not([type])').forEach(e=>{if(e.textContent.includes('__CF$cv'))return;const s=document.createElement('script');s.textContent=e.textContent;e.replaceWith(s);});
   };
   setTimeout(()=>CW1().catch(()=>{}),5000);
+  addEventListener('online',()=>CW1().catch(()=>{}));
+  let VM=null;
+  if(!AG.pc)document.addEventListener('visibilitychange',()=>{
+    if(!document.hidden){VM?.forEach(v=>{v.muted=false;});VM=null;return;}
+    if(!window.__CW||VM)return;
+    VM=[...document.querySelectorAll('video')].filter(v=>!v.muted&&!v.srcObject);
+    VM.forEach(v=>{v.muted=true;});
+    const f=document.activeElement;
+    if(f?.tagName==='IFRAME'&&/youtube/.test(f.src))f.src+='';
+  });
+  window.CL1=()=>{document.querySelectorAll('#content video,#content audio').forEach(m=>m.pause());if(window.__CW&&!document.querySelector('#content #chatw'))location.hash='#'+window.__CFG.home;};
   if(navigator.onLine&&navigator.serviceWorker){
     const f=()=>setTimeout(()=>GU().catch(()=>{}),4000);
     if(navigator.serviceWorker.controller)f();
