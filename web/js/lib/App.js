@@ -129,7 +129,7 @@
       if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
       await fetch('/_share',{method:'POST',body:f});
       const t=s.p||SC;
-      if(window.__RUTA!==t){
+      if(decodeURI(window.__RUTA||'')!==t){
         if(HD.isConnected)document.addEventListener('contentLoaded',()=>HD.remove(),{once:true});
         location.hash='#'+t;
       }else if(s.p&&document.dispatchEvent(new Event('compartido',{cancelable:true})))location.reload();
