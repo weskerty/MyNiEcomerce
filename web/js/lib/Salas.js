@@ -111,7 +111,7 @@ export function SL1(o){
       if(g!==J)return null;
       if(KC!==c){LV();const k=await SL_K1(N,c,'');if(g!==J)return null;K=k;KC=c;}
       clearInterval(iv);
-      P.s(K.p.slice(0,20),SL_PV,()=>[{kinds:[21059],'#p':[K.p],since:NW()-5}],R);
+      P.s(K.p.slice(0,20),SL_PV,()=>[{kinds:[21059],'#p':[K.p],since:NW()-60}],R);
       A();
       iv=setInterval(()=>{A();const t=Date.now()-35000;L.forEach((v,p)=>{if(v<t)L.delete(p);});E();},o.ms||10000);
       for(let i=0;i<30&&!SL_PV.some(P.o);i++)await new Promise(r=>setTimeout(r,200));
