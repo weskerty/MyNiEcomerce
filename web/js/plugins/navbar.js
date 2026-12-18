@@ -163,7 +163,7 @@ body.low-perf .cb-d[open]{animation:none}
 #cs.cb-404{padding:0}
 #cs.cb-404 img{width:100%;height:100%;object-fit:cover;display:block}
 #cs .cb-p{font-family:var(--font-h);font-size:1.2em;font-weight:700;margin-bottom:12px}
-#cs .cb-t{color:var(--accent-2)}
+#cs .cb-t{color:var(--RD_F);font-weight:600}
 #cs .cb-dsp{font-size:.85em;color:var(--warn);margin-bottom:10px}
 #cs .cb-o{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px}
 #cs .cb-o button{width:40px;height:40px;padding:0;border-radius:10px;font-size:1.2em}
