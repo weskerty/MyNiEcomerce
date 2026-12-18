@@ -144,6 +144,14 @@
       }
     };
   }
+  if(AG.nf&&self.ServiceWorkerRegistration){
+    const UB=async u=>!u?'':/^data:/.test(u)?u.slice(u.indexOf(',')+1):B6(await(await fetch(u)).blob());
+    ServiceWorkerRegistration.prototype.showNotification=async function(t,o={}){
+      let u=String(o.data?.url||'');
+      try{const x=new URL(u||'/',location.href);u=x.origin===location.origin?(x.pathname+x.search+x.hash).slice(1):x.protocol==='https:'?x.href:'';}catch(e){u='';}
+      await TX('0','z','',JSON.stringify({t:String(t),b:String(o.body||''),g:String(o.tag||'w'),s:await UB(o.badge),i:await UB(o.icon),m:await UB(o.image),u,w:+o.timestamp||Date.now()}));
+    };
+  }
   const AC={DLA:'t',Secret_Chat:'tivao',Stickers_para_WhatsApp:'iv',Lector_de_Barras_y_QR:'ti',Detector_de_Archivo:'ivao',Transcribir_Notas_de_Voz:'av',Botones_Sonidos:'a',Borrar_Fondo_de_Imagenes:'i',Mensaje_Oculto_en_Imagen:'ivao',Comprimir_Fotos_a_JPG:'i',Television_Online:'t'};
   const AI=u=>/-ID=(\w+)-/.exec(u)?.[1],AF=['web/🧩 Apps/📺 Media/NM=u1e73ed63ed-ID=DLA-NB=Descarga Todo.webp','web/🧩 Apps/🫂 Social/NM=u1e73ed63ed-ID=Secret_Chat-NB=Secret Chat.avif'];
   const IC=async u=>{
