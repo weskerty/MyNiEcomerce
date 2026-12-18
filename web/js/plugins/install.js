@@ -1,47 +1,14 @@
 !function(){
-const UA=navigator.userAgent,AN=/Android/.test(UA);
-const PI_K='PI_SEEN1',PI_N='PI_NO1';
-const PI_F=localStorage.getItem(PI_K);
-if(!PI_F)localStorage.setItem(PI_K,'1');
-const PI_S=!AN&&PI_F&&!window.__ENV?.pwa&&!localStorage.getItem(PI_N);
-customElements.whenDefined('pwa-install').then(()=>{
-  const p=document.querySelector('pwa-install');
-  if(!p)return;
-  p.addEventListener('pwa-user-choice-result-event',e=>{
-    if(e.detail?.message==='dismissed')localStorage.setItem(PI_N,'1');
-  });
-  if(PI_S)p.updateComplete.then(()=>p.showDialog(true));
-});
-window.addEventListener('beforeinstallprompt',e=>{
-  e.preventDefault();
-  window._PWA=e;
-  const b=document.getElementById('PI');
-  if(b)b.style.display='';
-});
-window.addEventListener('appinstalled',()=>{
-  window._PWA=null;
-  const b=document.getElementById('PI');
-  if(b)b.style.display='none';
-});
-
+const PI_V=s=>{const b=document.getElementById('PI');if(b)b.style.display=s?'':'none';};
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._PWA=e;PI_V(1);});
+window.addEventListener('appinstalled',()=>{window._PWA=null;PI_V(0);});
 function bindPI(){
   const b=document.getElementById('PI');
   if(!b||b._bound)return;
-  if(window.__ENV?.pwa){b.style.display='none';return;}
   b._bound=true;
-  function show(){if(window._PWA||window.__ENV?.ios)b.style.display='';}
-  show();
-  navigator.serviceWorker.ready.then(show);
-  b.onclick=()=>{
-    const pi=document.querySelector('pwa-install');
-    if(!AN&&pi&&customElements.get('pwa-install')){pi.showDialog(true);return;}
-    if(!window._PWA)return;
-    window._PWA.prompt();
-    window._PWA=null;
-    b.style.display='none';
-  };
+  PI_V(window._PWA&&!window.__ENV?.pwa);
+  b.onclick=()=>{if(!window._PWA)return;window._PWA.prompt();window._PWA=null;PI_V(0);};
 }
-
 document.addEventListener('contentLoaded',bindPI);
 requestAnimationFrame(()=>requestAnimationFrame(bindPI));
 }();

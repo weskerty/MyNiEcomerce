@@ -82,7 +82,6 @@
   }
   </script>
 
-  <pwa-install use-local-storage manual-apple manual-chrome manifest-url="manifest.json"></pwa-install>
 
   <div id="ad-slot"></div>
 
@@ -93,12 +92,12 @@
   <script src="web/js/lib/MarkDownIT/markdownItAnchor.umd.min.js"
           onerror="this.src='https://cdn.jsdelivr.net/npm/markdown-it-anchor@10/dist/markdownItAnchor.umd.js'"></script>
 
-  <script src="web/js/lib/PwaInstall/pwa-install.bundle.js" defer></script>
 
   <script src="web/js/core.js"></script>
 
 <script>
     if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').then(r=>r.update()).catch(()=>{});
+    addEventListener('beforeinstallprompt',e=>{e.preventDefault();window._PWA=e;});
   </script>
 
 

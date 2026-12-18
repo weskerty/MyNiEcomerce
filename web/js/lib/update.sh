@@ -11,7 +11,6 @@ MiniSearch/index.js|https://cdn.jsdelivr.net/npm/minisearch@7/dist/umd/index.min
 MarkDownIT/markdown-it.min.js|https://cdn.jsdelivr.net/npm/markdown-it@15/dist/browser/markdown-it.umd.min.js
 MarkDownIT/markdownItAnchor.umd.min.js|https://cdn.jsdelivr.net/npm/markdown-it-anchor@10/dist/markdownItAnchor.umd.js
 MarkDownIT/LICENCE.md|https://cdn.jsdelivr.net/npm/markdown-it@15/LICENSE
-PwaInstall/pwa-install.bundle.js|https://cdn.jsdelivr.net/npm/@khmyznikov/pwa-install@latest/dist/pwa-install.bundle.js
 EasyMDE/easymde.min.js|https://cdn.jsdelivr.net/npm/easymde@2/dist/easymde.min.js
 EasyMDE/easymde.min.css|https://cdn.jsdelivr.net/npm/easymde@2/dist/easymde.min.css
 DOMPurify/purify.min.js|https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js
