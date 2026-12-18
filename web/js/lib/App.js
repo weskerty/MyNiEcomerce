@@ -31,6 +31,7 @@
   window.NT1=v=>TX('0','n','',v);
   window.EM1=a=>TX('0','e','',a);
   window.HC1=a=>TX('0','h','',a);
+  window.OP1=(o,v)=>TX('0',o,'',v);
   const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);},U64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
   window.MO1=async o=>{
     while(!window.__CS)await new Promise(r=>setTimeout(r,100));

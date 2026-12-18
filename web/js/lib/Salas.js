@@ -127,9 +127,12 @@ export function SL1(o){
   return S;
 }
 
-export function SL_P1(i,sg,id){
-  const pc=new RTCPeerConnection(SL_ICE1),L={},c={open:false,peer:id},dc=pc.createDataChannel('d',{negotiated:true,id:0});
-  let z=0;
+const OP=s=>{const m=/a=rtpmap:(\d+) opus\/48000/i.exec(s);return m?s.replace(new RegExp('^(a=fmtp:'+m[1]+' .*?)\\s*$','m'),(x,f)=>/stereo=1/.test(f)?x:f+';stereo=1;sprop-stereo=1;maxaveragebitrate=510000;useinbandfec=1'):s;};
+export function SL_P1(i,sg,id,o){
+  o=o||{};
+  const pc=new RTCPeerConnection(SL_ICE1),L={},c={open:false,peer:id,pc},dc=pc.createDataChannel('d',{negotiated:true,id:0});
+  let z=0,mk=0;
+  if(o.b){c.db=pc.createDataChannel('b',{negotiated:true,id:1});c.db.binaryType='arraybuffer';c.db.onmessage=e=>E('bin',e.data);}
   const E=(k,v)=>(L[k]||[]).forEach(f=>{try{f(v);}catch(e){}});
   const G=()=>new Promise(r=>{
     if(pc.iceGatheringState==='complete')return r();
@@ -139,7 +142,8 @@ export function SL_P1(i,sg,id){
   const S=async()=>{await G();const d={type:pc.localDescription.type,sdp:pc.localDescription.sdp};if(c.open)dc.send(JSON.stringify({$s:d}));else sg(d);};
   const Y=async d=>{
     try{
-      if(d.type==='offer'){await pc.setRemoteDescription(d);await pc.setLocalDescription();await S();}
+      if(o.a)d={type:d.type,sdp:OP(d.sdp)};
+      if(d.type==='offer'){if(i&&(mk||pc.signalingState!=='stable'))return;await pc.setRemoteDescription(d);await pc.setLocalDescription();await S();}
       else if(d.type==='answer')await pc.setRemoteDescription(d);
     }catch(e){}
   };
@@ -148,7 +152,7 @@ export function SL_P1(i,sg,id){
   dc.onmessage=e=>{let d;try{d=JSON.parse(e.data);}catch(x){return;}if(d&&d.$s)Y(d.$s);else E('data',d);};
   pc.ontrack=e=>{if(e.streams[0])E('stream',e.streams[0]);};
   pc.onconnectionstatechange=()=>{if(pc.connectionState==='failed'||pc.connectionState==='closed')c.close();};
-  pc.onnegotiationneeded=async()=>{if(!c.open)return;try{await pc.setLocalDescription();await S();}catch(e){}};
+  pc.onnegotiationneeded=async()=>{if(!c.open)return;try{mk=1;await pc.setLocalDescription();await S();}catch(e){}mk=0;};
   Object.assign(c,{
     on(k,f){(L[k]||(L[k]=[])).push(f);},
     send(d){if(c.open)dc.send(JSON.stringify(d));},
