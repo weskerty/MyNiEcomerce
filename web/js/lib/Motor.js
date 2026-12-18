@@ -1,10 +1,11 @@
-import{SL_N1,SL_R1,SL_PV,SL_K1}from'./Salas.js';
+import{SL_N1,SL_R1,SL_PV,SL_K1,SL_T0}from'./Salas.js';
 import{ML1,ML2}from'./Malla.js';
 import{ZR1}from'./Zonas.js';
 import'./MediaUP.js';
 import{NW,TE,UH,B64,U64,TG,cut,PV1,CT0,RX1,NF1,QP1,ME1,PM,MN1,RD0,CI1}from'./Chat.js';
 
 export async function MO1(o){
+  await SL_T0;
   const N=await SL_N1(),S={n:'',l:[],bl:{},...o.d},T0=S.t||NW(),SB=new Map(),WS=new Set(),PS=new Set(),RM=new Map(),VT=new Set(),NX=new Set(S.x||[]),MX=new Set(),AV=new Map(),RG=[];
   let V=-1,KC=null,MM=null,RO=0,NB=null,MP=null,BR=null,ST=0,AT=0,BT=0,OT=0,RZ=0,X=0,AQ=Promise.resolve();
   const PG=(...a)=>{if(V>=0)o.tx(JSON.stringify(a));};
@@ -64,13 +65,13 @@ export async function MO1(o){
     if(KC&&KC.k!==S.k){XU('yo');BF();}
     if(!SB.has('yo')){
       KC=CI1(N,UH(S.k));KC.k=S.k;
-      SU('yo',()=>[{kinds:[1059],'#p':[KC.PK],limit:100},{kinds:[21059],'#p':[KC.PK],since:NW()-5}],IN);
+      SU('yo',()=>[{kinds:[1059],'#p':[KC.PK],limit:100},{kinds:[21059],'#p':[KC.PK],since:NW()-60}],IN);
     }
     const H=new Set(['yo']);
     for(const{k,i,w}of S.l)if(k==='s'){
       const y=i+'\n'+(w||''),q=RM.get(y)||await SL_K1(N,i,w),j=q.p.slice(0,20);
       RM.set(y,q);H.add(j);
-      if(!SB.has(j))SU(j,L=>{const l=Math.max(0,...[...L.values()].map(v=>v.created_at));return[{kinds:[1059],'#p':[q.p],limit:100,...(l?{since:l-600}:{})},{kinds:[21059],'#p':[q.p],since:NW()-5}];},v=>{
+      if(!SB.has(j))SU(j,L=>{const l=Math.max(0,...[...L.values()].map(v=>v.created_at));return[{kinds:[1059],'#p':[q.p],limit:100,...(l?{since:l-600}:{})},{kinds:[21059],'#p':[q.p],since:NW()-60}];},v=>{
         const c=S.l.find(c=>c.k==='s'&&c.i===i&&(c.w||'')===(w||'')),e=c&&RD0(N,q,v);
         if(e&&e.pubkey!==KC.PK&&(e.kind===14||e.kind===15))NT(c,ME1(e,KC.PK));
       });

@@ -1,6 +1,6 @@
-import{SL_W1}from'./Salas.js';
+import{SL_W1,SL_NW,SL_MS}from'./Salas.js';
 import{secp256k1,xchacha20poly1305,hkdf,sha256}from'./Noble/noble.mjs';
-export const NW=()=>Date.now()/1e3|0,TE=s=>new TextEncoder().encode(s),TD=b=>new TextDecoder().decode(b),RB=n=>crypto.getRandomValues(new Uint8Array(n));
+export const NW=SL_NW,MS0=SL_MS,TE=s=>new TextEncoder().encode(s),TD=b=>new TextDecoder().decode(b),RB=n=>crypto.getRandomValues(new Uint8Array(n));
 export const HX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),UH=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
 export const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);},U64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 export const B6=b=>B64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),U6=s=>U64(s.replace(/-/g,'+').replace(/_/g,'/'));

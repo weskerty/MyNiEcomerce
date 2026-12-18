@@ -1,4 +1,6 @@
-const TE=s=>new TextEncoder().encode(s),NW=()=>Date.now()/1e3|0,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
+let OF=0;
+export const SL_MS=()=>Date.now()+OF,SL_NW=()=>SL_MS()/1e3|0,SL_T0=Promise.race([fetch('https://cheagana.com/cdn-cgi/trace').then(r=>r.text()).then(t=>{const m=/ts=([\d.]+)/.exec(t);if(m)OF=m[1]*1e3-Date.now();}),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
+const TE=s=>new TextEncoder().encode(s),NW=SL_NW,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
 export const SL_PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom','no.str.cr','relay.ditto.pub'];
 export const SL_ICE1={iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]};
 
@@ -20,12 +22,13 @@ export function SL_R1(o){
       if(r.w||FI)return r;
       let w;
       try{w=r.w=new WebSocket('wss://'+u);}catch(e){return r;}
-      w.onopen=()=>{
+      w.onopen=()=>SL_T0.then(()=>{
+        if(r.w!==w)return;
         r.o=true;r.n=0;
         for(const[i,s]of SU)if(s.u.includes(u))w.send(JSON.stringify(['REQ',i,...s.f()]));
         r.q.splice(0).forEach(m=>w.send(m));
         if(o.op)o.op(u);
-      };
+      });
       w.onmessage=e=>{
         r.k=0;let m;try{m=JSON.parse(e.data);}catch(x){return;}
         if(m[0]==='EVENT'){const s=SU.get(m[1]);if(s&&m[2]&&Array.isArray(m[2].tags))s.c(m[2]);}
@@ -88,7 +91,7 @@ export function SL1(o){
     if(!K||IX.has(v.id))return;
     IX.add(v.id);if(IX.size>3000)IX.clear();
     let e;try{e=JSON.parse(N.dec(v.content,K.q));}catch(x){return;}
-    if(!e||!Array.isArray(e.tags)||TG(e,'p')!==K.p||e.pubkey===me||e.created_at<NW()-60||!N.verifyEvent(e))return;
+    if(!e||!Array.isArray(e.tags)||TG(e,'p')!==K.p||e.pubkey===me||e.created_at<NW()-300||!N.verifyEvent(e))return;
     const p=e.pubkey,nw=!L.has(p);
     if(e.kind===20001){
       if(TG(e,'x')){L.delete(p);E();return;}
@@ -107,11 +110,12 @@ export function SL1(o){
     async join(c){
       const g=++J;
       if(!N)N=await SL_N1();
+      await SL_T0;
       if(!sk){sk=N.generateSecretKey();me=N.getPublicKey(sk);}
       if(g!==J)return null;
       if(KC!==c){LV();const k=await SL_K1(N,c,'');if(g!==J)return null;K=k;KC=c;}
       clearInterval(iv);
-      P.s(K.p.slice(0,20),SL_PV,()=>[{kinds:[21059],'#p':[K.p],since:NW()-60}],R);
+      P.s(K.p.slice(0,20),SL_PV,()=>[{kinds:[21059],'#p':[K.p],since:NW()-300}],R);
       A();
       iv=setInterval(()=>{A();const t=Date.now()-35000;L.forEach((v,p)=>{if(v<t)L.delete(p);});E();},o.ms||10000);
       for(let i=0;i<30&&!SL_PV.some(P.o);i++)await new Promise(r=>setTimeout(r,200));

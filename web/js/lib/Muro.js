@@ -1,10 +1,10 @@
-import{SL_N1,SL_R1,SL_PV}from'./Salas.js';
+import{SL_N1,SL_R1,SL_PV,SL_NW}from'./Salas.js';
 import*as Z from'./Zonas.js';
 
 const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=30,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
 const EM=['👍','❤️','😂','😮','😢','🔥'],DU=[['Siempre',0],['7 dias',604800],['24 horas',86400],['6 horas',21600],['1 hora',3600]];
 const COL=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
-const NW=()=>Date.now()/1e3|0,HX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),UH=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
+const NW=SL_NW,HX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),UH=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16));
 const L1=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}},L2=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
 const mk=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const BN=(x,f,c)=>{const b=mk('button','',x);b.type='button';if(c)b.dataset.k=c;b.onclick=e=>{e.stopPropagation();f(e);};return b;};

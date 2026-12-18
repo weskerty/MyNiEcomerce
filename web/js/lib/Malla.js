@@ -1,4 +1,5 @@
 import{x25519,ed25519,chacha20poly1305,sha256,hmac}from'./Noble/noble.mjs';
+import{SL_NW}from'./Salas.js';
 const TE=s=>new TextEncoder().encode(s),TD=b=>new TextDecoder().decode(b);
 const HX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join(''),UH=h=>Uint8Array.from(h.match(/../g)||[],x=>parseInt(x,16));
 const RB=n=>crypto.getRandomValues(new Uint8Array(n));
@@ -587,7 +588,7 @@ export function ML1(o){
 }
 
 export function ML2(o){
-  const{M,N,P,PV}=o,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1],S0=()=>Date.now()/1e3|0,ZZ=t=>new Promise(r=>setTimeout(r,t));
+  const{M,N,P,PV}=o,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1],S0=SL_NW,ZZ=t=>new Promise(r=>setTimeout(r,t));
   const W=new Map(),VT=new Set(),HI=new Map(),PN=new Map();
   let Z=null,R=[],X=0,B=0,F='',F0=0,VS=1,PT=0,H0=0,HN=0;
   const VV=v=>{if(X||VT.has(v.id))return false;VT.add(v.id);if(VT.size>5000)VT.clear();return true;};
@@ -634,7 +635,7 @@ export function ML2(o){
     }finally{B=0;}
   }
   const LI=v=>{
-    const a=Date.now()/1e3-v.created_at,x=v.content;
+    const a=S0()-v.created_at,x=v.content;
     if(!Z||a>900||a<-900||!Z.n.includes(TG(v,'r'))||x.length>16000||!VV(v)||!N.verifyEvent(v)||v.pubkey===N.getPublicKey(sha256(CC(TE('cheagana:zona:'+TG(v,'r')),o.sk))))return;
     if(PN.size<500)PN.set(v.pubkey,Date.now());
     o.pn();
