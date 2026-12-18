@@ -41,7 +41,7 @@ export async function MO1(o){
       VT.add(i+v.id);if(VT.size>9000)VT.clear();
       if(v.kind===1059){L.set(v.id,v);if(L.size>200)L.delete(L.keys().next().value);}
       if(WS.has(i))PG('e',i,v);
-      if(v.kind===1059)h(v);
+      if(v.kind===1059||i==='yo')h(v);
     };
     SB.set(i,{L,R});P.s(i,SL_PV,()=>f(L),R);
   }
@@ -50,6 +50,7 @@ export async function MO1(o){
     const z=await KC.IN1(v).catch(()=>null);
     if(!z)return;
     const{r,o:p,me,B}=z;
+    if(v.kind===21059){if(r.kind===20006&&!me&&!B&&!BL(p))LC(p,r);return;}
     if(me||BL(p)||B&&(B.a||CT0.test(B.x))||r.kind!==14&&r.kind!==15)return;
     const c=S.l.find(c=>c.k==='p'&&c.i===p)||{k:'p',i:p};
     if(B){
@@ -59,6 +60,14 @@ export async function MO1(o){
     const m=ME1(r,KC.PK);
     if(B)m.n=c.n||'anon#'+p.slice(-4);
     NT(c,m);
+  }
+  const LV=new Set();
+  function LC(p,r){
+    let q;try{q=JSON.parse(r.content);}catch(e){return;}
+    const c=S.l.find(c=>c.k==='p'&&c.i===p);
+    if(!c||!q||q.k!=='o'||!/^[0-9a-f]{16}$/.test(q.i||'')||LV.has(q.i)||r.created_at<NW()-60||V>0)return;
+    LV.add(q.i);if(LV.size>500)LV.clear();
+    o.tx('H:'+JSON.stringify({t:c.n||'anon#'+p.slice(-4),b:'📞 Te esta llamando',u:S.r+'#~p-'+p}));
   }
   const AC=()=>AQ=AQ.then(async()=>{
     if(X||!S.k||!S.n)return;

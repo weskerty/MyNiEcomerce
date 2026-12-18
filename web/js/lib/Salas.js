@@ -135,6 +135,7 @@ const OP=s=>{const m=/a=rtpmap:(\d+) opus\/48000/i.exec(s);return m?s.replace(ne
 export function SL_P1(i,sg,id,o){
   o=o||{};
   const pc=new RTCPeerConnection(SL_ICE1),L={},c={open:false,peer:id,pc},dc=pc.createDataChannel('d',{negotiated:true,id:0});
+  if(o.s)o.s.getTracks().forEach(t=>pc.addTrack(t,o.s));
   let z=0,mk=0;
   if(o.b){c.db=pc.createDataChannel('b',{negotiated:true,id:1});c.db.binaryType='arraybuffer';c.db.onmessage=e=>E('bin',e.data);}
   const E=(k,v)=>(L[k]||[]).forEach(f=>{try{f(v);}catch(e){}});
