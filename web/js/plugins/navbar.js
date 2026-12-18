@@ -68,6 +68,7 @@ body.NB_V #content .NB_TT{display:none}
 .NB_CX .NB_AK{font-weight:500}
 .NB_TM{display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:10px;cursor:pointer}
 .NB_S{width:1px;height:26px;background:rgba(255,255,255,.15)}
+.NB_NP :is(.NB_I0,.NB_S0,[href$="Grupos.html"]){display:none}
 :is(.NB1,.NB_HD).NB_H{opacity:0;pointer-events:none;visibility:hidden}
 .NB_HD.NB_H{transform:translateY(-100%)}
 @media(orientation:portrait){
@@ -239,6 +240,9 @@ _tm.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" c
 function _mkSep(c){const s=document.createElement('span');s.className='NB_S '+c;return s;}
 _nb.append(_its[0],_mkSep('NB_S0'),_its[1],_its[2],_its[3],_cx,_mkSep('NB_S1'),_its[4],_tm);
 document.body.append(_hd,_nb);
+const NP_T=+localStorage.getItem('NOPY')||0;
+_nb.classList.toggle('NB_NP',!!NP_T);
+if(Date.now()-NP_T>6048e5)fetch('/cdn-cgi/trace').then(r=>r.text()).then(t=>{const c=/^loc=(\w+)$/m.exec(t)?.[1];if(!c)return;const n=c!=='PY';n?localStorage.setItem('NOPY',Date.now()):localStorage.removeItem('NOPY');_nb.classList.toggle('NB_NP',n)}).catch(()=>{});
 
 const ft=document.createElement('footer');ft.className='NB_F1';
 ft.innerHTML=`<div class="NB_F2"><div>${BR_H}<p>Tienda facil y segura en Paraguay. Arma tu carrito y pedi por WhatsApp.</p><div class="NB_F3"><a class="lk lk-wa" href="${WA_BASE}" aria-label="WhatsApp"></a><a href="https://www.facebook.com/yoganopy" aria-label="Facebook"><img src="web/recursos/svg/facebook-1-svgrepo-com.svg" alt=""></a><a href="https://www.instagram.com/cheagana" aria-label="Instagram"><img src="web/recursos/svg/instagram-2016-logo-svgrepo-com.svg" alt=""></a><a href="web/paginas/About.html" aria-label="Git"><img src="web/recursos/svg/git-svgrepo-com.svg" alt=""></a></div></div><div><b>Tienda</b><a href="web/es.html">Productos</a><a href="web/search.html">Buscar</a><a href="web/paginas/SerParte.html">Vender aca</a><a href="web/paginas/ID=app-NB=Install.html">Instalar app</a></div><div><b>Comunidad</b><a href="web/blogs.html">Blog</a><a href="web/paginas/Grupos.html">Eventos</a><a href="web/paginas/apps.html">Apps</a></div><div><b>Sitio</b><a href="web/paginas/PoliticaPrivacidad.html">Acuerdo y Privacidad</a><a href="web/paginas/About.html">Acerca de</a><a href="web/paginas/config.html">Configuracion</a></div></div>`;

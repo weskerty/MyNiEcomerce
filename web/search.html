@@ -57,7 +57,7 @@ body.LS1 .sh-g{grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:8px
 
 <script>
 (function(){
-const DJ='web/tienda/data.json';
+const DJ='web/tienda/data.json',NP=!!localStorage.getItem('NOPY');
 const EXTRA_DJ=[
 ['web/Blogs/data.json','b'],
 ['web/🎮 Juegos/data.json','j'],
@@ -104,7 +104,7 @@ function loadMS(){
 }
 
 function addIt(p,cat,sub,ex,src){const f=fN(p);allItems.push({id:_idc++,name:nN(f),pid:fID(f),cat,sub,img:p,ex,src:src||'t',hasNB:/NB=/.test(f),soldOut:/CD=0(?!\d)/.test(f)})}
-function mV(){return allItems.filter(it=>!it.ex&&it.hasNB&&!it.soldOut)}
+function mV(){return allItems.filter(it=>(NP||!it.ex)&&it.hasNB&&!it.soldOut)}
 function buildItems(galleries,ex,src){
   Object.entries(galleries).forEach(([cat,val])=>{
     if(Array.isArray(val))val.forEach(p=>addIt(p,cat,'',ex,src));
@@ -282,9 +282,9 @@ function fetchExtra(j){
 }
 
 async function heavyWork(){
-  const gidx=window.__GIDX?.[DJ];
+  const gidx=!NP&&window.__GIDX?.[DJ];
   if(gidx)buildItemsFromIdx(gidx);
-  else{
+  else if(!NP){
     let g=window.__DJ?.[DJ];
     if(!g){g=(await(await fetch(DJ)).json()).galleries;(window.__DJ=window.__DJ||{})[DJ]=g}
     buildItems(g);
@@ -303,7 +303,7 @@ async function init(){
     r.innerHTML='<div class="sh-mt"><span>⚠️</span>Error cargando datos</div>';
     return;
   }
-  if(!window.__GIDX?.[DJ])window.__reqGeo?.(async()=>{
+  if(!NP&&!window.__GIDX?.[DJ])window.__reqGeo?.(async()=>{
     await window.__GLD?.(DJ);
     const gidx=window.__GIDX?.[DJ];
     if(!gidx)return;
