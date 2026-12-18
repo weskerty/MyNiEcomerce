@@ -27,6 +27,7 @@
     };
   };
   window.IN1=u=>TX('0','i','',u);
+  window.NV1=u=>TX('0','v','',u||'');
   window.TM1=o=>TX('0','t','',o?JSON.stringify(o):'').then(JSON.parse);
   window.NT1=v=>TX('0','n','',v);
   window.EM1=a=>TX('0','e','',a);
