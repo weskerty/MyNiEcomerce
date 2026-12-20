@@ -147,8 +147,8 @@ body.low-perf .cb-d[open]{animation:none}
 .cb-ch{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--RD_MF)}
 .cb-ca{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px}
 .cb-ca .lk{justify-content:center;height:40px;border-radius:10px;font-family:inherit;font-size:.88rem;cursor:pointer}
-.cb-ca .lk-wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4)}
-.cb-ca .lk-tg{background:rgba(44,165,224,.14);border-color:rgba(44,165,224,.4)}
+:is(.cb-ca,.CD_W1) .lk-wa{background:rgba(37,211,102,.14);border-color:rgba(37,211,102,.4)}
+:is(.cb-ca,.CD_W1) .lk-tg{background:rgba(44,165,224,.14);border-color:rgba(44,165,224,.4)}
 .cb-sm{--LK_C:#a855f7}
 .cb-sm::before{display:none}
 .cb-mb .cb-s{flex-shrink:0;padding:16px;border:1px solid rgba(52,211,153,.35);border-radius:18px;background:rgba(52,211,153,.08);font-weight:600;text-align:center}
@@ -156,8 +156,12 @@ body.low-perf .cb-d[open]{animation:none}
 .cb-em span{font-size:3.4rem;line-height:1}
 .cb-em b{font:700 1.15rem var(--font-h)}
 .cb-em p{max-width:26em;margin:0 0 8px;font-size:.9rem;color:var(--RD_MF)}
-.cb-mf{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--RD_L);background:var(--RD_S)}
+.cb-mf{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:8px;padding:14px 20px calc(14px + env(safe-area-inset-bottom));border-top:1px solid var(--RD_L);background:var(--RD_S)}
 .cb-mf[hidden]{display:none}
+.cb-mf>div{margin-right:auto}
+.cb-mf .cb-sh{padding-inline:14px}
+.CD_X1 :is(.cb-im,.cb-ct,.cb-cu){opacity:.4}
+.CD_X1 button{margin-left:auto;padding:4px 14px;border-radius:8px}
 .cb-mf span{display:block;font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--RD_MF)}
 .cb-mhT{font:700 1.35rem var(--font-h)}
 #cs{max-width:360px;margin:24px auto;padding:20px;border:1px solid var(--RD_L);border-radius:20px;background:var(--RD_C);color:var(--RD_F);text-align:center;box-shadow:var(--RD_SH);overflow:hidden}
@@ -172,6 +176,11 @@ body.low-perf .cb-d[open]{animation:none}
 #cs .cb-qv{width:70px;font-size:1.2em;font-weight:700;text-align:center;padding:5px}
 #cs .cb-qv::-webkit-inner-spin-button,#cs .cb-qv::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 #cs .view-all-button{display:block;width:100%;margin:0}
+#cs .CD_W1{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+#cs .CD_W2{display:flex;gap:8px}
+#cs .CD_W1 .view-all-button{flex:1 1 160px;padding:10px 6px}
+#cs .CD_W1 .lk{justify-content:center;flex:0 0 44px;min-height:43px;padding:0;border-radius:10px;font-size:1.2rem;cursor:pointer}
+#cs .CD_W1 .lk::before{width:22px;height:22px}
 #cs .cb-s{font-size:1.3em;font-weight:700;color:var(--ok);margin-bottom:10px}
 #cs .cb-s2{font-size:.9em;color:var(--RD_MF)}
 #cs .cb-er{font-size:1.3em;font-weight:700;color:var(--warn)}
@@ -288,7 +297,17 @@ function _mkAsk(){
 let _op=!1,OP_T1=0;
 const _bl=document.createElement('button');_bl.className='cb-bl cb-bh';_bl.setAttribute('aria-label','Mostrar menu');
 _bl.innerHTML=`<img src="${grSrc}" alt="">`;
-_bl.addEventListener('click',()=>{_op=!0;syncNB();clearTimeout(OP_T1);OP_T1=setTimeout(()=>{_op=!1;syncNB()},5e3)});
+let HV_T1=0,HV_N1=0;
+const OP_F1=ms=>{clearTimeout(OP_T1);OP_T1=setTimeout(()=>{_op=!1;syncNB()},ms)};
+const OP_F2=()=>{clearTimeout(HV_T1);_op=!0;syncNB();OP_F1(5e3)};
+_bl.addEventListener('click',OP_F2);
+_bl.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')HV_T1=setTimeout(()=>{HV_N1=Date.now()+500;OP_F2()},150)});
+_bl.addEventListener('pointerleave',()=>clearTimeout(HV_T1));
+[_nb,_hd].forEach(x=>{
+  x.addEventListener('pointerenter',e=>{if(_op&&e.pointerType==='mouse')clearTimeout(OP_T1)});
+  x.addEventListener('pointerleave',e=>{if(_op&&e.pointerType==='mouse')OP_F1(1e3)});
+  x.addEventListener('click',e=>{if(Date.now()<HV_N1){e.preventDefault();e.stopPropagation()}},!0);
+});
 document.body.appendChild(_bl);
 
 const FV_K="⭐ Favoritos",FV_P=["web/🧩 Apps/","web/🎮 Juegos/"];
@@ -411,26 +430,30 @@ function updMHT(){
   modal.querySelector(".cb-mf").hidden=!q;
 }
 
+const CD_M1=l=>"Hola quiero%0A"+l.map(x=>`[${x.d}] de ${encodeURIComponent(x.b)} [ID=${encodeURIComponent(x.i)}]`).join("%0A");
+const CD_C1={WA:['WhatsApp','lk-wa',(n,m)=>`https://wa.me/${n}?text=${m}`],TG:['Telegram','lk-tg',(n,m)=>`https://t.me/+${n}?text=${m}`],SM:['SMS','cb-sm',(n,m)=>`sms:+${n}?body=${m}&body=${m}`,'✉️']};
 const CB_X1=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const CD_G1=x=>/^(https?:\/\/|web\/)/.test(x.g||'')?`<img class="cb-im" src="${CB_X1(x.g)}" alt="">`:'<span class="cb-im">📦</span>';
 function renderCart(){
   updMHT();
   if(!st.c.length)return void(modal.querySelector(".cb-mb").innerHTML='<div class="cb-em"><span>🛒</span><b>Tu carrito esta vacio</b><p>Agrega productos con el boton + de cada tarjeta o desde la pagina del producto.</p><a class="RD_B1" href="web/es.html">Ir a la tienda</a></div>');
   const groups={};
-  st.c.forEach(x=>{const k=x.t+"-"+x.n;groups[k]||(groups[k]={t:x.t,n:x.n,items:[]});groups[k].items.push(x)});
+  st.c.forEach(x=>{if(x.x)return;const k=x.t+"-"+x.n;groups[k]||(groups[k]={t:x.t,n:x.n,items:[]});groups[k].items.push(x)});
   const gks=Object.keys(groups),multi=gks.length>1;
   let html=multi?`<div class="cb-mu">⚠️ Productos de ${gks.length} proveedores: cada pedido se compra por separado. <a href="web/paginas/SerParte.html">Saber mas</a></div>`:"";
   gks.forEach(k=>{
     const g=groups[k],K=CB_X1(k),N=CB_X1(g.n);
     html+=`<section class="cb-cp" data-gk="${K}"><header class="cb-cn"><span>${OFICIALPROVIDER.includes(g.n)?'Che Agana ✓':'Proveedor +'+N}</span><b class="cb-gs">${fmt(g.items.reduce((a,x)=>a+x.p*x.d,0))} Gs</b></header>`;
     g.items.forEach(x=>{
-      const T=CB_X1(x.t),Q=CB_X1(x.n),I=CB_X1(x.i),G=/^(https?:\/\/|web\/)/.test(x.g||'')?CB_X1(x.g):'';
-      html+=`<div class="cb-ci">${G?`<img class="cb-im" src="${G}" alt="">`:'<span class="cb-im">📦</span>'}<div class="cb-cx"><span class="cb-ct">${CB_X1(x.b)}</span><span class="cb-cu">${fmt(x.p)} Gs c/u</span><div class="cb-cr"><div class="cb-cc"><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="-" aria-label="Quitar uno">−</button><span>${CB_X1(x.d)}</span><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="+" aria-label="Agregar uno">+</button></div><b class="cb-cs">${fmt(x.p*x.d)} Gs</b></div></div></div>`;
+      const T=CB_X1(x.t),Q=CB_X1(x.n),I=CB_X1(x.i);
+      html+=`<div class="cb-ci">${CD_G1(x)}<div class="cb-cx"><span class="cb-ct">${CB_X1(x.b)}</span><span class="cb-cu">${fmt(x.p)} Gs c/u</span><div class="cb-cr"><div class="cb-cc"><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="-" aria-label="Quitar uno">−</button><span>${CB_X1(x.d)}</span><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="+" aria-label="Agregar uno">+</button></div><b class="cb-cs">${fmt(x.p*x.d)} Gs</b></div></div></div>`;
     });
-    const msg=CB_X1("Hola quiero%0A"+g.items.map(x=>`[${x.d}] de ${encodeURIComponent(x.b)} [ID=${encodeURIComponent(x.i)}]`).join("%0A"));
-    const CH_BTN={WA:g=>`<button class="lk lk-wa" data-l="https://wa.me/${N}?text=${msg}" data-gk="${K}" data-lbl="WhatsApp">WhatsApp</button>`,TG:g=>`<button class="lk lk-tg" data-l="https://t.me/+${N}?text=${msg}" data-gk="${K}" data-lbl="Telegram">Telegram</button>`,SM:g=>`<button class="lk cb-sm" data-l="sms:+${N}?body=${msg}&body=${msg}" data-gk="${K}" data-lbl="SMS">✉️ SMS</button>`};
-    let btns=g.t.split('.').map(c=>CH_BTN[c]?CH_BTN[c](g):"").join("");
+    const msg=CD_M1(g.items);
+    const btns=g.t.split('.').map(c=>{const h=CD_C1[c];return h?`<button class="lk ${h[1]}" data-l="${CB_X1(h[2](g.n,msg))}" data-gk="${K}" data-lbl="${h[0]}">${h[3]?h[3]+' ':''}${h[0]}</button>`:""}).join("");
     html+=`<div class="cb-cf"><span class="cb-ch">Pedir por</span><div class="cb-ca">${btns}</div></div></section>`;
   });
+  const off=st.c.filter(x=>x.x);
+  if(off.length)html+=`<section class="cb-cp CD_X1"><header class="cb-cn"><span>No disponible</span></header>${off.map(x=>`<div class="cb-ci">${CD_G1(x)}<div class="cb-cx"><span class="cb-ct">${CB_X1(x.b)}</span><span class="cb-cu">Agotado o ya no existe</span><div class="cb-cr"><button data-x="${CB_X1(x.i)}">Borrar</button></div></div></div>`).join('')}</section>`;
   modal.querySelector(".cb-mb").innerHTML=html;
 }
 
@@ -455,7 +478,7 @@ function dcW1(){
 }
 
 modal.className="cb-d";
-modal.innerHTML='<div class="cb-mh"><div class="cb-mhl"><span class="cb-h1">Tu carrito</span><span class="cb-mhN"></span></div><button class="cb-mx" aria-label="Cerrar">✕</button></div><div class="cb-mb"></div><div class="cb-mf"><div><span>Total</span><b class="cb-mhT"></b></div><button class="RD_B1 cb-sc">Seguir comprando</button></div>';
+modal.innerHTML='<div class="cb-mh"><div class="cb-mhl"><span class="cb-h1">Tu carrito</span><span class="cb-mhN"></span></div><button class="cb-mx" aria-label="Cerrar">✕</button></div><div class="cb-mb"></div><div class="cb-mf"><div><span>Total</span><b class="cb-mhT"></b></div><button class="RD_B1 cb-sh">↗ Compartir</button><button class="RD_B1 cb-sc">Seguir comprando</button></div>';
 function SW1(d){
   let y0=null,dy=0;
   const E=()=>{
@@ -482,6 +505,8 @@ modal.addEventListener("click",ev=>{
   if(CB_FU(modal,ev)||ev.target.closest(".cb-mx,.cb-sc,a[href]"))return void toggleModal();
   const b=ev.target.closest("button");
   if(!b)return;
+  if(b.classList.contains('cb-sh'))return void CD_S1(b,location.origin+'/A/C#'+st.c.filter(x=>!x.x).map(x=>x.i+'.'+x.d).join('-'),'','↗ Compartir');
+  if(b.dataset.x){st.c=st.c.filter(x=>x.i!==b.dataset.x);syncNB();return void renderCart()}
   if(b.dataset.l){
     openExt(b.dataset.l);
     const gk=b.dataset.gk,lbl=b.dataset.lbl;
@@ -538,21 +563,25 @@ function initProduct(){
       (tmStr?`<div class="cb-dsp cb-dsp-tm">⏳ Se Acaba En: ${tmStr}</div>`:"")+
       (null!==avail?`<div class="cb-dsp">Disponible: ${avail} unidades</div>`:"")+
       `<div class="cb-p">Precio: <span class="cb-t" id="cpt">${fmt(pc*qty)}</span>Gs</div>`+
-      `<div class="cb-o"><span>Cantidad:</span><button id="cbm">−</button><input type="number" class="cb-qv" id="cqv" value="${qty}" min="${minQ}" max="${maxQ}"><button id="cbp">+</button></div><button class="view-all-button" id="cba">🛍️ Añadir al Carrito</button>`;
+      `<div class="cb-o"><span>Cantidad:</span><button id="cbm">−</button><input type="number" class="cb-qv" id="cqv" value="${qty}" min="${minQ}" max="${maxQ}"><button id="cbp">+</button></div><div class="CD_W1"><button class="view-all-button" id="cba">🛍️ Añadir al Carrito</button><span class="CD_W2">${tp.split('.').map(c=>{const h=CD_C1[c];return h?`<button class="lk ${h[1]}" data-c="${c}" aria-label="Pedir por ${h[0]}" title="Pedir por ${h[0]}">${h[3]||''}</button>`:''}).join('')}</span></div>`;
     const inp=document.getElementById("cqv"),priceEl=document.getElementById("cpt"),btnM=document.getElementById("cbm"),btnP=document.getElementById("cbp"),btnA=document.getElementById("cba");
     function clamp(){let v=parseInt(inp.value);isNaN(v)||(v>maxQ&&(v=maxQ),v<minQ&&(v=minQ),qty=v,priceEl.textContent=fmt(pc*qty),btnM.disabled=qty<=minQ,btnP.disabled=qty>=maxQ)}
     clamp();
     inp.addEventListener("input",clamp);
     btnM.onclick=()=>{if(qty>minQ){qty--;inp.value=qty;priceEl.textContent=fmt(pc*qty);clamp()}};
     btnP.onclick=()=>{if(qty<maxQ){qty++;inp.value=qty;priceEl.textContent=fmt(pc*qty);clamp()}};
-    btnA.onclick=()=>{
-      if(locked)return;
+    function CD_V1(){
       const v=parseInt(inp.value);
-      if(isNaN(v)||v<minQ)return void(cs.innerHTML=`<div class="cb-er">⚠️ El Minimo es ${minQ}</div>`,setTimeout(render,3e3));
-      if(v>maxQ)return void(cs.innerHTML=`<div class="cb-er">⚠️ Maximo Disponible: ${maxQ}</div>`,setTimeout(render,3e3));
-      qty=v;addItem(tp,num,id,qty,pc,nb,"add",FV_I2());locked=!0;
+      if(isNaN(v)||v<minQ)return cs.innerHTML=`<div class="cb-er">⚠️ El Minimo es ${minQ}</div>`,setTimeout(render,3e3),0;
+      if(v>maxQ)return cs.innerHTML=`<div class="cb-er">⚠️ Maximo Disponible: ${maxQ}</div>`,setTimeout(render,3e3),0;
+      return qty=v;
+    }
+    btnA.onclick=()=>{
+      if(locked||!CD_V1())return;
+      addItem(tp,num,id,qty,pc,nb,"add",FV_I2());locked=!0;
       cs.innerHTML='<div class="cb-s">✅ Añadido a la Lista</div><div class="cb-s2">Continua la Compra en el Carrito 🛒</div>';
     };
+    cs.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{if(CD_V1())openExt(CD_C1[e.dataset.c][2](num,CD_M1([{d:qty,b:nb,i:id}])))});
     if(tmExp&&!tmInt){tmInt=setInterval(()=>{if(!cs.isConnected)return clearInterval(tmInt);const s=fmtTM();if(s===null){clearInterval(tmInt);set404(cs);return;}const el=cs.querySelector('.cb-dsp-tm');if(el)el.textContent='⏳ Se Acaba En: '+s;},6e4);}
   }
   render();
@@ -569,11 +598,39 @@ function initShare(){
   el.id="compartir-enlace";
   el.innerHTML=`<div id="compartir-bloque"><button id="compartir-btn" type="button" class="share-btn view-all-button GL_C">Compartir</button></div>`;
   const b=document.getElementById("compartir-btn");
-  b.addEventListener("click",()=>{
-    const t=el.dataset.t,u=location.href,x=t?t+" "+u:u;
-    if(navigator.share)return navigator.share(t?{text:x}:{url:u}).catch(()=>{});
-    navigator.clipboard.writeText(x).then(()=>{b.textContent="Link copiado";setTimeout(()=>{b.textContent="Compartir"},2000)}).catch(()=>{});
+  b.addEventListener("click",()=>CD_S1(b,location.href,el.dataset.t,"Compartir"));
+}
+
+function CD_S1(b,u,t,l){
+  const x=t?t+" "+u:u;
+  if(navigator.share)return navigator.share(t?{text:x}:{url:u}).catch(()=>{});
+  navigator.clipboard.writeText(x).then(()=>{b.textContent="Link copiado";setTimeout(()=>{b.textContent=l},2000)}).catch(()=>{});
+}
+
+let CD_K1='';
+const CD_P1=()=>CB_H1().endsWith("web/paginas/Carrito.html");
+async function CD_I1(a){
+  if(!CD_P1())return;
+  const b=document.getElementById('CD_B1');
+  if(b)b.onclick=toggleModal;
+  const l=[...String(a||'').matchAll(/(?:^|-)(\w+)\.(\d{1,3})(?=-|$)/g)].slice(0,50);
+  if(!l.length)return;
+  CD_K1=a;
+  const d=await fetch('web/tienda/data.json').then(r=>r.json()).catch(()=>null);
+  if(!d)return void(b&&(b.textContent='Error Carrito'));
+  if(!CD_P1())return;
+  const m=new Map;
+  !function w(v){typeof v==='string'?m.set((v.match(/ID=([^-]+)/)||[])[1],v):Object.values(v).forEach(w)}(d.galleries);
+  l.forEach(([,id,q])=>{
+    const p=m.get(id),n=p?p.split('/').pop().replace(/\.[^.]+$/,''):'',g=k=>(n.match(new RegExp('(?:^|-)'+k+'=([^-]+)'))||[])[1];
+    const cd=g('CD'),tm=g('TM'),pc=parseInt(g('PC')),num=g('NM'),nb=(n.match(/NB=(.+)/)||[])[1]||id;
+    let off=!p||cd==='0'||!pc||!/^\d+$/.test(num||'');
+    if(tm){const[dd,mo,y,h,mi]=tm.split('.').map(Number);off||=new Date(y,mo-1,dd,h,mi)<=new Date()}
+    st.c=st.c.filter(x=>x.i!==id);
+    st.c.push(off?{t:'',n:'',i:id,d:0,p:0,b:nb,g:p,x:1}:{t:g('CH')||'WA',n:num,i:id,d:Math.min(Math.max(+q,parseInt(g('CM'))||1),cd?+cd:999),p:pc,b:nb,g:p});
   });
+  syncNB();
+  modal.open?renderCart():toggleModal();
 }
 
 function CB_A1(){
@@ -583,7 +640,7 @@ function CB_A1(){
   history.replaceState(history.state,'','A/'+s.dataset.a+(a?'#'+a:''));
 }
 
-function initPage(){initProduct();initShare();syncNB();CB_A1();}
+function initPage(){initProduct();initShare();syncNB();CB_A1();CD_I1(window.__AN1);}
 
 window.addEventListener("cartAdd",ev=>{const{type:tp,num,id,q,pc,nb,img}=ev.detail;addItem(tp,num,id,q,pc,nb,"add",img)});
 
@@ -593,6 +650,6 @@ if(NB_SC)window.addEventListener('scroll',()=>{const y=scrollY,d=y-_sy;if(Math.a
 const content=document.getElementById("content");
 NB_P1();syncNB();
 dcW1();requestAnimationFrame(initPage);
-if(content)content.addEventListener("contentState",e=>{const t=e.detail.CB;if(!CB_HM.has(t)){if(modal.open)modal.close()}else if(!modal.open&&st.c.length){renderCart();modal.showModal();document.body.style.overflow="hidden"}});
+if(content)content.addEventListener("contentState",e=>{const{CB:t,a}=e.detail;if(a&&a!==CD_K1)return void CD_I1(a);if(!CB_HM.has(t)){if(modal.open)modal.close()}else if(!modal.open&&st.c.length){renderCart();modal.showModal();document.body.style.overflow="hidden"}});
 if(content)content.addEventListener("contentLoaded",()=>{_op=!1;document.body.classList.remove('NB_SD');NB_P1();syncNB();setTimeout(()=>{dcW1();requestAnimationFrame(initPage)},10)});
 }();
