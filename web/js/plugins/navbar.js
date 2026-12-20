@@ -187,6 +187,7 @@ body.low-perf .cb-d[open]{animation:none}
 #compartir-bloque{margin:30px 0;padding:10px 0;display:flex;align-items:center;justify-content:center}
 #compartir-bloque .share-btn{margin:0;padding:11px 28px}
 .share-btn::before{content:'↗';margin-right:6px;font-size:1.15em;line-height:1}
+.share-btn.CD_OK::before{content:none}
 .cb-bl{position:fixed;right:10px;width:48px;height:48px;box-sizing:border-box;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;font:inherit;cursor:pointer;z-index:9999;color:var(--RD_F);border:1px solid var(--RD_L);background:var(--RD_NB);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .4s ease-in,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .cb-bl.cb-bh{opacity:0;transform:scale(.4);pointer-events:none;visibility:hidden;transition:opacity .25s ease-out,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .cb-bl img{width:32px;height:32px}
@@ -603,8 +604,8 @@ function initShare(){
 
 function CD_S1(b,u,t,l){
   const x=t?t+" "+u:u;
-  if(navigator.share)return navigator.share(t?{text:x}:{url:u}).catch(()=>{});
-  navigator.clipboard.writeText(x).then(()=>{b.textContent="Link copiado";setTimeout(()=>{b.textContent=l},2000)}).catch(()=>{});
+  navigator.clipboard?.writeText(x).then(()=>{b.textContent="✅ Copiado!";b.classList.add('CD_OK');setTimeout(()=>{b.textContent=l;b.classList.remove('CD_OK')},2000)}).catch(()=>{});
+  navigator.share?.(t?{text:x}:{url:u}).catch(()=>{});
 }
 
 let CD_K1='';
