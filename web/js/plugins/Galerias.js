@@ -114,13 +114,13 @@ function pA1(p){
   const n=fN(p),g=k=>(n.match(new RegExp('(?:^|-)'+k+'=([^-]+)'))||[])[1],id=g('ID'),pc=parseInt(g('PC')),num=g('NM'),tm=g('TM');
   if(!id||!pc||!/^\d+$/.test(num||''))return null;
   if(tm){const[d,mo,y,h,mi]=tm.split('.').map(Number);if(new Date(y,mo-1,d,h,mi)<=new Date())return null}
-  return{type:g('CH')||'WA',num,id,q:Math.max(1,parseInt(g('CM'))||1),pc,nb:nN(n),img:p};
+  return{type:g('CH')||'WA',num,id,q:Math.max(1,parseInt(g('CM'))||1),pc,nb:nN(n),img:p,max:g('CD')?+g('CD'):999};
 }
 function AD1(e){
   e.preventDefault();e.stopPropagation();
   const b=e.currentTarget,x=b.closest('.gallery-item'),d=x&&pA1(x._src);if(!d)return;
-  window.dispatchEvent(new CustomEvent('cartAdd',{detail:d}));
-  b.textContent='✓';b.classList.add('gi-ok');clearTimeout(b._t);
+  const ok=window.dispatchEvent(new CustomEvent('cartAdd',{detail:d,cancelable:true}));
+  b.textContent=ok?'✓':'Max';b.classList.toggle('gi-ok',ok);clearTimeout(b._t);
   b._t=setTimeout(()=>{b.textContent='+';b.classList.remove('gi-ok')},1200);
 }
 function sAD(x,p){

@@ -141,6 +141,7 @@ body.low-perf .cb-d[open]{animation:none}
 .cb-cr{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
 .cb-cc{display:inline-flex;align-items:center;border:1px solid var(--RD_L);border-radius:10px;background:var(--RD_BT);overflow:hidden}
 .cb-cc button{width:32px;height:30px;padding:0;border:0;border-radius:0;background:none;font-size:1rem}
+.cb-cc button:disabled{opacity:.35;pointer-events:none}
 .cb-cc span{min-width:28px;text-align:center;font-size:.9rem;font-weight:700}
 .cb-cs{font-size:.95rem;white-space:nowrap}
 .cb-cf{display:flex;flex-direction:column;gap:8px;padding:12px 14px 14px}
@@ -201,7 +202,7 @@ document.head.appendChild(css);
 const IMG404='<img src="web/recursos/404.avif">';
 function set404(el){el.className='cb-404';el.innerHTML=IMG404}
 
-let st={c:[]},BN1=!1;
+let st={c:[]},BN1=!1,CD_GS=[];
 const CB_Q1=()=>st.c.reduce((a,b)=>a+b.d,0);
 
 const modal=document.createElement("dialog");
@@ -412,16 +413,12 @@ function bounce(){
   setTimeout(()=>{_cx.classList.remove("NB_BN");BN1=!1},800);
 }
 
-function addItem(tp,num,id,q,pc,nb,mode="add",g){
-  const idx=st.c.findIndex(x=>x.i===id&&x.t===tp&&x.n===num);
-  if("set"===mode){
-    if(idx>-1){st.c[idx].d=q;if(st.c[idx].d<=0)st.c.splice(idx,1)}
-  } else {
-    if(idx>-1){st.c[idx].d+=q;st.c[idx].g||=g;if(st.c[idx].d<=0)st.c.splice(idx,1)}
-    else if(q>0)st.c.push({t:tp,n:num,i:id,d:q,p:pc,b:nb,g});
-  }
-  syncNB();
-  if("add"===mode&&q>0)bounce();
+function addItem(tp,num,id,q,pc,nb,g,m=999,c=1){
+  const o=st.c.find(x=>x.i===id&&x.t===tp&&x.n===num),h=o?o.d:0,d=Math.min(h+q,m);
+  if(d<=h)return 0;
+  if(o){o.d=d;o.m=m;o.g||=g}else st.c.push({t:tp,n:num,i:id,d,p:pc,b:nb,g,m,c});
+  syncNB();bounce();
+  return d-h;
 }
 
 function updMHT(){
@@ -438,19 +435,26 @@ const CD_G1=x=>/^(https?:\/\/|web\/)/.test(x.g||'')?`<img class="cb-im" src="${C
 function renderCart(){
   updMHT();
   if(!st.c.length)return void(modal.querySelector(".cb-mb").innerHTML='<div class="cb-em"><span>🛒</span><b>Tu carrito esta vacio</b><p>Agrega productos con el boton + de cada tarjeta o desde la pagina del producto.</p><a class="RD_B1" href="web/es.html">Ir a la tienda</a></div>');
-  const groups={};
-  st.c.forEach(x=>{if(x.x)return;const k=x.t+"-"+x.n;groups[k]||(groups[k]={t:x.t,n:x.n,items:[]});groups[k].items.push(x)});
-  const gks=Object.keys(groups),multi=gks.length>1;
-  let html=multi?`<div class="cb-mu">⚠️ Productos de ${gks.length} proveedores: cada pedido se compra por separado. <a href="web/paginas/SerParte.html">Saber mas</a></div>`:"";
-  gks.forEach(k=>{
-    const g=groups[k],K=CB_X1(k),N=CB_X1(g.n);
+  const groups=[];
+  st.c.forEach(x=>{
+    if(x.x)return;
+    const c=x.t.split('.');
+    let g=groups.find(g=>g.n===x.n&&g.c.some(v=>c.includes(v)));
+    g?g.c=g.c.filter(v=>c.includes(v)):groups.push(g={n:x.n,c,items:[]});
+    g.items.push(x);
+  });
+  CD_GS=groups;
+  const np=new Set(groups.map(g=>g.n)).size;
+  let html=np>1?`<div class="cb-mu">⚠️ Productos de ${np} proveedores: cada pedido se compra por separado. <a href="web/paginas/SerParte.html">Saber mas</a></div>`:"";
+  groups.forEach((g,K)=>{
+    const N=CB_X1(g.n);
     html+=`<section class="cb-cp" data-gk="${K}"><header class="cb-cn"><span>${OFICIALPROVIDER.includes(g.n)?'Che Agana ✓':'Proveedor +'+N}</span><b class="cb-gs">${fmt(g.items.reduce((a,x)=>a+x.p*x.d,0))} Gs</b></header>`;
     g.items.forEach(x=>{
       const T=CB_X1(x.t),Q=CB_X1(x.n),I=CB_X1(x.i);
-      html+=`<div class="cb-ci">${CD_G1(x)}<div class="cb-cx"><span class="cb-ct">${CB_X1(x.b)}</span><span class="cb-cu">${fmt(x.p)} Gs c/u</span><div class="cb-cr"><div class="cb-cc"><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="-" aria-label="Quitar uno">−</button><span>${CB_X1(x.d)}</span><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="+" aria-label="Agregar uno">+</button></div><b class="cb-cs">${fmt(x.p*x.d)} Gs</b></div></div></div>`;
+      html+=`<div class="cb-ci">${CD_G1(x)}<div class="cb-cx"><span class="cb-ct">${CB_X1(x.b)}</span><span class="cb-cu">${fmt(x.p)} Gs c/u</span><div class="cb-cr"><div class="cb-cc"><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="-" aria-label="Quitar uno">−</button><span>${CB_X1(x.d)}</span><button data-t="${T}" data-n="${Q}" data-i="${I}" data-a="+" aria-label="Agregar uno"${x.d>=x.m?' disabled':''}>+</button></div><b class="cb-cs">${fmt(x.p*x.d)} Gs</b></div>${x.d>=x.m&&x.m<999?`<span class="cb-cu">Maximo: ${x.m}</span>`:''}</div></div>`;
     });
     const msg=CD_M1(g.items);
-    const btns=g.t.split('.').map(c=>{const h=CD_C1[c];return h?`<button class="lk ${h[1]}" data-l="${CB_X1(h[2](g.n,msg))}" data-gk="${K}" data-lbl="${h[0]}">${h[3]?h[3]+' ':''}${h[0]}</button>`:""}).join("");
+    const btns=g.c.map(c=>{const h=CD_C1[c];return h?`<button class="lk ${h[1]}" data-l="${CB_X1(h[2](g.n,msg))}" data-gk="${K}" data-lbl="${h[0]}">${h[3]?h[3]+' ':''}${h[0]}</button>`:""}).join("");
     html+=`<div class="cb-cf"><span class="cb-ch">Pedir por</span><div class="cb-ca">${btns}</div></div></section>`;
   });
   const off=st.c.filter(x=>x.x);
@@ -512,7 +516,7 @@ modal.addEventListener("click",ev=>{
     openExt(b.dataset.l);
     const gk=b.dataset.gk,lbl=b.dataset.lbl;
     if(gk){
-      st.c=st.c.filter(x=>x.t+"-"+x.n!==gk);
+      st.c=st.c.filter(x=>!CD_GS[gk].items.includes(x));
       syncNB();
       const grpEl=b.closest(".cb-cp");
       if(grpEl)grpEl.outerHTML=`<div class="cb-s">✅ Completa el pedido en ${CB_X1(lbl)}</div>`;
@@ -524,13 +528,13 @@ modal.addEventListener("click",ev=>{
   if(b.dataset.a){
     const tp=b.dataset.t,nm=b.dataset.n,id=b.dataset.i;
     const item=st.c.find(x=>x.i===id&&x.t===tp&&x.n===nm);if(!item)return;
-    const nq="+"===b.dataset.a?item.d+1:item.d-1;
-    if(nq<=0){
+    const nq="+"===b.dataset.a?Math.min(item.d+1,item.m):item.d-1;
+    const fin=()=>{syncNB();renderCart()};
+    if(nq<item.c){
       b.closest(".cb-ci")?.classList.add("cb-rm");
-      setTimeout(()=>{addItem(tp,nm,id,nq,item.p,item.b,"set");renderCart();},350);
+      setTimeout(()=>{st.c=st.c.filter(x=>x!==item);fin()},350);
     } else {
-      addItem(tp,nm,id,nq,item.p,item.b,"set");
-      renderCart();
+      item.d=nq;fin();
     }
   }
 });
@@ -579,8 +583,8 @@ function initProduct(){
     }
     btnA.onclick=()=>{
       if(locked||!CD_V1())return;
-      addItem(tp,num,id,qty,pc,nb,"add",FV_I2());locked=!0;
-      cs.innerHTML='<div class="cb-s">✅ Añadido a la Lista</div><div class="cb-s2">Continua la Compra en el Carrito 🛒</div>';
+      const k=addItem(tp,num,id,qty,pc,nb,FV_I2(),maxQ,minQ);locked=!0;
+      cs.innerHTML=(k<qty?`<div class="cb-er">⚠️ Maximo Disponible: ${maxQ}</div>`:'<div class="cb-s">✅ Añadido a la Lista</div>')+'<div class="cb-s2">Continua la Compra en el Carrito 🛒</div>';
     };
     cs.querySelectorAll('[data-c]').forEach(e=>e.onclick=()=>{if(CD_V1())openExt(CD_C1[e.dataset.c][2](num,CD_M1([{d:qty,b:nb,i:id}])))});
     if(tmExp&&!tmInt){tmInt=setInterval(()=>{if(!cs.isConnected)return clearInterval(tmInt);const s=fmtTM();if(s===null){clearInterval(tmInt);set404(cs);return;}const el=cs.querySelector('.cb-dsp-tm');if(el)el.textContent='⏳ Se Acaba En: '+s;},6e4);}
@@ -628,7 +632,7 @@ async function CD_I1(a){
     let off=!p||cd==='0'||!pc||!/^\d+$/.test(num||'');
     if(tm){const[dd,mo,y,h,mi]=tm.split('.').map(Number);off||=new Date(y,mo-1,dd,h,mi)<=new Date()}
     st.c=st.c.filter(x=>x.i!==id);
-    st.c.push(off?{t:'',n:'',i:id,d:0,p:0,b:nb,g:p,x:1}:{t:g('CH')||'WA',n:num,i:id,d:Math.min(Math.max(+q,parseInt(g('CM'))||1),cd?+cd:999),p:pc,b:nb,g:p});
+    st.c.push(off?{t:'',n:'',i:id,d:0,p:0,b:nb,g:p,x:1}:{t:g('CH')||'WA',n:num,i:id,d:Math.min(Math.max(+q,parseInt(g('CM'))||1),cd?+cd:999),p:pc,b:nb,g:p,m:cd?+cd:999,c:parseInt(g('CM'))||1});
   });
   syncNB();
   modal.open?renderCart():toggleModal();
@@ -643,7 +647,7 @@ function CB_A1(){
 
 function initPage(){initProduct();initShare();syncNB();CB_A1();CD_I1(window.__AN1);}
 
-window.addEventListener("cartAdd",ev=>{const{type:tp,num,id,q,pc,nb,img}=ev.detail;addItem(tp,num,id,q,pc,nb,"add",img)});
+window.addEventListener("cartAdd",ev=>{const{type:tp,num,id,q,pc,nb,img,max}=ev.detail;addItem(tp,num,id,q,pc,nb,img,max,q)||ev.preventDefault()});
 
 let _sy=scrollY;
 if(NB_SC)window.addEventListener('scroll',()=>{const y=scrollY,d=y-_sy;if(Math.abs(d)<6)return;document.body.classList.toggle('NB_SD',d>0&&y>80);_sy=y},{passive:!0});
