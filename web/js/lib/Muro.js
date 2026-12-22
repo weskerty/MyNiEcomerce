@@ -15,11 +15,11 @@ const HA=t=>{const d=NW()-t;return d<60?'ahora':d<3600?(d/60|0)+' min':d<86400?(
 const CSS=`.MU{text-align:left}.MU *{box-sizing:border-box}
 .MU_R{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 .MU_R.c{justify-content:center}
-.MU_S{font-size:.78rem;color:rgba(255,255,255,.6)}
+.MU_S{font-size:.78rem;color:rgba(var(--W1),.6)}
 .MU_G{column-width:270px;column-gap:14px}
-.MU_N{break-inside:avoid;margin-bottom:14px;padding:13px 15px;border-radius:18px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);cursor:pointer}
-.MU_H{display:flex;gap:9px;align-items:center;margin-bottom:7px;font-size:.74rem;color:rgba(255,255,255,.6)}
-.MU_H b{color:rgba(255,255,255,.9);font-weight:600}
+.MU_N{break-inside:avoid;margin-bottom:14px;padding:13px 15px;border-radius:18px;background:rgba(var(--W1),.07);border:1px solid rgba(var(--W1),.14);cursor:pointer}
+.MU_H{display:flex;gap:9px;align-items:center;margin-bottom:7px;font-size:.74rem;color:rgba(var(--W1),.6)}
+.MU_H b{color:rgba(var(--W1),.9);font-weight:600}
 .MU_A{width:30px;height:30px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.8rem;color:#111}
 .MU_T{font-size:.92rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
 .MU_P{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -27,10 +27,10 @@ const CSS=`.MU{text-align:left}.MU *{box-sizing:border-box}
 .MU button[data-k]{padding:5px 11px;font-size:.8rem;border-radius:14px}
 .MU textarea{width:100%;max-width:none;min-height:80px;resize:vertical;margin:0 0 8px}
 .MU_F{max-width:560px;margin:0 auto 14px}
-.MU_E{text-align:center;padding:36px 14px;color:rgba(255,255,255,.55)}
+.MU_E{text-align:center;padding:36px 14px;color:rgba(var(--W1),.55)}
 dialog.MU{box-sizing:border-box;padding:16px;max-width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto}
 dialog.MU .MU_N{cursor:auto;margin-bottom:8px}
-dialog.MU .MU_N.r{margin-left:18px;background:rgba(255,255,255,.04)}
+dialog.MU .MU_N.r{margin-left:18px;background:rgba(var(--W1),.04)}
 .MU_X{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:600}
 .MU [hidden]{display:none!important}`;
 

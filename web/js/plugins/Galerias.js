@@ -37,7 +37,7 @@ _S.textContent=`
 .gi-sk-item{height:${IH}px;border-radius:18px;background:linear-gradient(90deg,var(--RD_M),var(--RD_L),var(--RD_M));background-size:200% 100%;animation:gi-shimmer 1.4s infinite}
 @keyframes gi-shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
 .gallery-item{position:relative;display:flex;flex-direction:column;width:${ITEM}px;height:${IH}px;flex-shrink:0;box-sizing:border-box;padding:0;border:1px solid var(--RD_L);border-radius:18px;background:none;box-shadow:var(--RD_SH);color:var(--RD_F);text-decoration:none;overflow:hidden;cursor:pointer;transition:border-color .15s,box-shadow .15s}
-@media(hover:hover){.gallery-item:hover{border-color:rgba(255,255,255,.4);box-shadow:var(--RD_SH),0 12px 28px -12px rgba(0,0,0,.5);text-decoration:none}}
+@media(hover:hover){.gallery-item:hover{border-color:rgba(var(--W1),.4);box-shadow:var(--RD_SH),0 12px 28px -12px rgba(0,0,0,.5);text-decoration:none}}
 .gallery-item>img,.gi-navtile-ico{display:block;width:100%;height:auto;aspect-ratio:1;flex-shrink:0;object-fit:fill}
 .gi-navtile-ico{display:flex;align-items:center;justify-content:center;font-size:44px;line-height:1}
 .gallery-item .mc{flex:0 0 var(--TH1,${TH}px);min-height:0;display:grid;grid-template-columns:1fr auto;grid-template-rows:1fr auto;align-items:center;gap:2px 6px;padding:8px 10px;text-align:left}
@@ -55,7 +55,7 @@ _S.textContent=`
 .gi-hd-flat{display:block;margin:0 0 14px;color:inherit;text-decoration:none;text-align:left}
 .GL_AP{--MW1:104px;--TH1:46px}
 ${AP} .gallery-item{border:0;border-radius:0;background:none;box-shadow:none;overflow:visible}
-${AP} .gallery-item>img{border-radius:24%;box-shadow:0 10px 24px -10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(255,255,255,.1);transition:filter .15s}
+${AP} .gallery-item>img{border-radius:24%;box-shadow:0 10px 24px -10px rgba(0,0,0,.7),inset 0 0 0 1px rgba(var(--W1),.1);transition:filter .15s}
 @media(hover:hover){${AP} .gallery-item:hover{box-shadow:none}${AP} .gallery-item:hover>img{filter:brightness(1.12)}}
 ${AP} .gallery-item .mc{grid-template-columns:1fr;align-content:start;padding:8px 2px 0;text-align:center}
 ${AP} .gallery-item .mc p{font-size:.78rem;font-weight:500}

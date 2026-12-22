@@ -21,7 +21,7 @@ flex-direction:column;
 align-items:center;
 justify-content:center;
 font-family:sans-serif;
-color:#fff;
+color:var(--RD_F);
 padding:16px
 }
 
@@ -54,20 +54,20 @@ padding:14px 16px;
 display:flex;
 justify-content:center;
 align-items:center;
-background:rgba(41,41,41,.5);
+background:rgba(var(--K1),.5);
 backdrop-filter:blur(12px);
 -webkit-backdrop-filter:blur(12px);
 border-radius:16px;
-border:1px solid rgba(255,255,255,.2);
+border:1px solid rgba(var(--W1),.2);
 text-decoration:none;
-color:#fff;
+color:var(--RD_F);
 transition:transform .25s ease,background .25s ease;
 min-height:80px
 }
 
 .pc-mi:hover{
 transform:translateY(-2px) translateZ(0);
-background:rgba(41,41,41,.65);
+background:rgba(var(--K1),.65);
 text-decoration:none
 }
 
@@ -86,7 +86,7 @@ text-align:center
 
 .pc-mc p{
 font-size:clamp(.92rem,1.8vw,1.2rem);
-color:rgba(255,255,255,.85);
+color:rgba(var(--W1),.85);
 line-height:1.35;
 margin:0
 }
@@ -95,9 +95,9 @@ margin:0
 margin:10px auto 0;
 padding:8px 18px;
 border-radius:20px;
-border:1px solid rgba(255,255,255,.2);
-background:rgba(255,255,255,.08);
-color:rgba(255,255,255,.85);
+border:1px solid rgba(var(--W1),.2);
+background:rgba(var(--W1),.08);
+color:rgba(var(--W1),.85);
 font-size:.78rem;
 letter-spacing:.05em;
 cursor:pointer;
@@ -109,7 +109,7 @@ backdrop-filter:blur(12px);
 }
 
 .app-btn:hover{
-background:rgba(255,255,255,.16);
+background:rgba(var(--W1),.16);
 transform:translateY(-1px) translateZ(0)
 }
 
