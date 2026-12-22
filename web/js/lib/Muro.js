@@ -1,7 +1,7 @@
 import{SL_N1,SL_R1,SL_PV,SL_NW}from'./Salas.js';
 import*as Z from'./Zonas.js';
 
-const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=30,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
+const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=10,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
 const Z0=Object.keys(Z.ZP)[0],LK=Object.keys(Z.ZP).filter(k=>k.length>2);
 const EM=['👍','❤️','😂','😮','😢','🔥'],DU=[['Siempre',0],['7 dias',604800],['24 horas',86400],['6 horas',21600],['1 hora',3600]];
 const COL=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
@@ -32,10 +32,12 @@ dialog.MU{box-sizing:border-box;--DP:16px;max-width:min(600px,calc(100vw - 24px)
 dialog.MU .MU_N{cursor:auto;margin-bottom:8px}
 dialog.MU .MU_N.r{margin-left:18px;background:rgba(var(--W1),.04)}
 .MU_X{margin-bottom:10px;font-weight:600}
-.MU [hidden]{display:none!important}`;
+.MU [hidden]{display:none!important}
+div.MU{overflow-x:clip}`;
 
 export function MU1(B,o){
-  let N=o.N,P=o.P,G=o.g||'',FI=0,TD=0,T0=0,pg=0,HM=new Set(L1('mu_h',[])),MT=0,GP=o.l||'',MK=localStorage.getItem('mu_d')||'',FM=null,HD=null,CY='',GE=0,UZ=0,TN=0;
+  let N=o.N,P=o.P,G=o.g||'',FI=0,TD=0,T0=0,pg=0,HM=new Set(L1('mu_h',[])),MT=0,GP=o.l||'',MK=localStorage.getItem('mu_d')||'',FM=null,HD=null,CY='',GE=0,UZ=0,TN=0,LC=[],NP=0,SW=null;
+  const AC=new AbortController(),PP=()=>window.GridFit?window.GridFit.itemsPerPage(GR,270,145,14,120):PG;
   const C0=L1('mu_c',[]);let GG=typeof C0[0]==='string'&&ZQ.test(C0[0])?C0[0]:Z0;
   const OP=!o.P,BL=new Set(L1('mu_b',[])),SN=new Set(),NT=new Map(),RA=new Map(),RX=new Map(),DL=new Map(),KC=new Map(),MI=L1('mu_m',{});
   const K0=localStorage.getItem('mu_k')||(()=>{const k=HX(crypto.getRandomValues(new Uint8Array(32)));try{localStorage.setItem('mu_k',k);}catch(e){}return k;})();
@@ -44,6 +46,7 @@ export function MU1(B,o){
   const W=mk('div','MU'),R1=mk('div','MU_R c'),R2=mk('div','MU_R c'),R3=mk('div','MU_R c'),FO=mk('div','MU_F'),NV=BN('',()=>{NT.forEach(n=>{n.w=0;});pg=0;DR(1);}),GR=mk('div','MU_G'),PN=mk('nav'),MS=mk('div','MU_S');
   const ST=mk('style','',CSS);MS.style.textAlign='center';MS.setAttribute('role','status');NV.hidden=true;FO.hidden=true;
   W.append(ST,R1,R2,R3,MS,FO,NV,GR,PN);B.replaceChildren(W);
+  LB('GridFit.js','GridFit').then(()=>{if(FI)return;SW=window.GridFit.SW1(GR,{sig:AC.signal,n:()=>NP,p:()=>pg,ok:()=>!FI,go:i=>{pg=i;clearTimeout(TD);TD=0;D1(1);},fill:(e,i)=>{const k=PP();e.replaceChildren(...LC.slice(i*k,i*k+k).map(n=>(n.c||(n.c=CA(n))).cloneNode(true)));}});DR(1);},()=>{});
   let TS=0;const SY=(x,k)=>{[MS,HD&&HD.s].forEach(e=>{if(e)e.textContent=x;});clearTimeout(TS);if(!k)TS=setTimeout(()=>SY('',1),5000);};
   const HI=n=>HM.has(n.i)||HM.has(n.p)||BL.has(n.i)||BL.has(n.p)||n.e&&n.e<=NW();
   const NM=n=>n.n||'Anonimo',ZT=g=>'📍 '+Z.ZN1(g);
@@ -77,14 +80,14 @@ export function MU1(B,o){
   }
   const LS=()=>{const c={};return[...NT.values()].filter(n=>!n.r&&!n.w&&!HI(n)).sort((a,b)=>b.t-a.t).filter(n=>n.i in MI||(c[n.p]=(c[n.p]||0)+1)<6);};
   const RP=i=>[...NT.values()].filter(n=>n.r===i&&!HI(n)).sort((a,b)=>a.t-b.t);
-  const DR=x=>{if(x){clearTimeout(TD);TD=0;return D1();}if(!TD&&!FI)TD=setTimeout(()=>{TD=0;D1();},250);};
-  function D1(){
+  const DR=x=>{if(x){clearTimeout(TD);TD=0;return D1();}if(!TD&&!FI)TD=setTimeout(()=>{TD=0;GR.style.transform||GR.classList.contains('DRG')?DR():D1();},250);};
+  function D1(s){
     if(FI)return;
-    const l=LS(),n=Math.ceil(l.length/PG),w=[...NT.values()].filter(n=>n.w&&!HI(n)).length;
-    pg=Math.max(0,Math.min(pg,n-1));
+    const l=LS(),k=PP(),n=Math.ceil(l.length/k),w=[...NT.values()].filter(n=>n.w&&!HI(n)).length;
+    pg=Math.max(0,Math.min(pg,n-1));LC=l;NP=n;
     NV.hidden=!w;NV.textContent='⬆️ '+w+(w>1?' notas nuevas':' nota nueva');NV.style.cssText='display:'+(w?'flex':'none')+';margin:0 auto 12px';
-    GR.replaceChildren(...l.length?l.slice(pg*PG,pg*PG+PG).map(n=>n.c||(n.c=CA(n))):[mk('div','MU_E',Date.now()-T0<5000?'Cargando...':'Todavia no hay notas en esta zona. Escribi la primera.')]);
-    if(n>1)LB('GridFit.js','GridFit').then(()=>{if(!FI)window.GridFit.PN1(PN,pg,n,i=>{pg=i;DR(1);W.scrollIntoView({block:'start'});});},()=>{});else{PN.className='';PN.replaceChildren();}
+    GR.replaceChildren(...l.length?l.slice(pg*k,pg*k+k).map(n=>n.c||(n.c=CA(n))):[mk('div','MU_E',Date.now()-T0<5000?'Cargando...':'Todavia no hay notas en esta zona. Escribi la primera.')]);
+    if(window.GridFit){window.GridFit.PN1(PN,pg,n,i=>{pg=i;DR(1);W.scrollIntoView({block:'start'});});if(SW&&!s)SW.pre();}
     if(HD&&!NT.has(HD.i))HD.close();
   }
   function UP(i){
@@ -270,7 +273,7 @@ export function MU1(B,o){
   return{fin(){
     if(FI)return;
     if(!o.g&&G===GG&&N&&NT.size)L2('mu_c',[G,LS().slice(0,60).map(n=>n.v)]);
-    FI=1;clearTimeout(TD);clearTimeout(TS);
+    FI=1;clearTimeout(TD);clearTimeout(TS);AC.abort();
     document.querySelectorAll('dialog.MU').forEach(d=>d.close());
     document.removeEventListener('visibilitychange',VI);window.removeEventListener('online',VI);
     if(P)OP?P.fin():['mu-l','mu-h','mu-m','mu-a'].forEach(P.x);
