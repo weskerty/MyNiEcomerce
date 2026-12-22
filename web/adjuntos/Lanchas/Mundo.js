@@ -1,5 +1,5 @@
 const {sin,cos,sqrt,exp,log,atan2,min,max,floor,abs,PI,round,hypot}=Math;
-export const TM=300,GN=257,GT=640,RE=4.5,TT=600;
+export const TM=300,GN=385,GT=640,RE=4.5,TT=600;
 export const CL=(x,a,b)=>min(b,max(a,x));
 export const SM=(a,b,x)=>{const t=CL((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 export const LP=(a,b,t)=>a+(b-a)*t;
@@ -32,7 +32,7 @@ export function MU1(sem){
   const islas=[];
   for(let i=0;i<900&&islas.length<17;i++){
     const ch=islas.length>10,R=ch?9+r()*7:26+r()*34,x=(r()*2-1)*(TM-R-22),z=(r()*2-1)*(TM-R-22);
-    if(islas.every(q=>hypot(q.x-x,q.z-z)>q.r+R+(ch?26:44)))islas.push({x,z,r:R,h:ch?2.5+r()*3:8+r()*17,f:r()*99});
+    if(islas.every(q=>hypot(q.x-x,q.z-z)>q.r+R+(ch?26:44)))islas.push({x,z,r:R,h:ch?2.5+r()*3:9+r()*18,f:r()*99,c:!ch&&r()<.5});
   }
   const G=new Float32Array(GN*GN),P=GT/(GN-1);
   for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){
@@ -42,8 +42,10 @@ export function MU1(sem){
       const dx=x-q.x,dz=z-q.z,d0=hypot(dx,dz)/q.r;
       if(d0>1.9)continue;
       const d=d0*(1+.3*NO(x/q.r*1.6+q.f,z/q.r*1.6)+.12*NO(x/q.r*4+q.f,z/q.r*4));
-      const f=SM(1.45,.08,d);
-      y=max(y,b+(q.h-b)*f+f*q.h*.16*NO(x*.09,z*.09));
+      let f=SM(1.45,.08,d);
+      if(q.c)f=f*.55+.45*SM(.86,.6,d+.16*NO(x*.11+q.f,z*.11));
+      const e=1-abs(NO(x*.055+q.f,z*.055));
+      y=max(y,b+(q.h-b)*f+f*q.h*(.16*NO(x*.09,z*.09)+.26*(e*e-.4)+.05*NO(x*.23,z*.23)));
     }
     G[i+j*GN]=y*(.22+.78*SM(0,6,abs(y)));
   }

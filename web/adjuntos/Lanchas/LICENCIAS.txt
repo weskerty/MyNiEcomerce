@@ -1,11 +1,13 @@
 Sierra Water by Rehan
 https://patch.gg/rehan/sierra-water
 Codigo MIT, arte CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
-Cambios: el cielo se separo del valle original; la formula del remolino se agrando y empuja a las lanchas; el agua, las islas y las lanchas son nuevas.
+Cambios: la lancha, su timonel y los arboles se convirtieron a un archivo de modelos con menos triangulos, se agrandaron y se les agregaron armas y colores; la textura de espuma se paso a un solo canal; el cielo se separo del valle original; la formula del remolino se agrando y empuja a las lanchas; el agua y las islas son nuevas.
 
 Poly Haven, CC0
 https://polyhaven.com/a/gravelly_sand por Dario Barresi
 https://polyhaven.com/a/aerial_grass_rock por Rob Tuytel
+https://polyhaven.com/a/dry_river_pebbles por Amal Kumar
+https://polyhaven.com/a/marble_cliff_05 por Amal Kumar
 
 Three.js r180, MIT, texto en web/js/lib/Three/LICENSE
 
