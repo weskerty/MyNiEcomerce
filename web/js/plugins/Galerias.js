@@ -277,6 +277,7 @@ function mkCarousel(c,imgs,isMD,altMap){
   },{signal:sig});
 
   const ro=new ResizeObserver(()=>_ric(()=>{
+    if(!c.isConnected)return;
     vw=c.offsetWidth||320;const nv=calcVis();
     if(nv===vis)return;
     vis=nv;stopTimer();halt();build();
@@ -346,7 +347,7 @@ function mkGrid(c,imgs,s0,sv){
     pageSize=ipp();pages=buildPages(imgs,pageSize);renderPage(pg=p0(),false);
     const scheduleCompute=()=>{
       if(pending)return;pending=true;
-      _ric(()=>{pending=false;if(!destroyed)applyPageSize(ipp())});
+      _ric(()=>{pending=false;if(!destroyed&&c.isConnected)applyPageSize(ipp())});
     };
     ro=new ResizeObserver(scheduleCompute);
     ro.observe(c);

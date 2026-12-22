@@ -1,5 +1,6 @@
 import{SL_N1,SL_R1,SL_PV,SL_NW,SL_AV}from'./Salas.js';
 import*as Z from'./Zonas.js';
+import{CZ1}from'./Capas.js';
 
 const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=10,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
 const Z0=Object.keys(Z.ZP)[0],LK=Object.keys(Z.ZP).filter(k=>k.length>2);
@@ -207,7 +208,7 @@ export function MU1(B,o){
     i.onkeydown=e=>{if(e.key==='Enter')ok();};
     d.append(ST.cloneNode(true),mk('div','MU_X','Tu nombre'),mk('div','MU_S','Es el mismo de Secret Chat'),i,BN('Guardar',ok),' ',BN('Cancelar',()=>d.close()));d.showModal();i.focus();
   }
-  function DG(){const d=mk('dialog','MU');d.addEventListener('close',()=>{d.remove();if(!document.querySelector('dialog.MU'))document.body.style.overflow='';});d.onclick=e=>{if(e.target===d)d.close();};document.body.append(d);document.body.style.overflow='hidden';return d;}
+  function DG(){const d=mk('dialog','MU'),q=CZ1(()=>d.close());d.addEventListener('close',()=>{q();d.remove();if(!document.querySelector('dialog.MU'))document.body.style.overflow='';});d.onclick=e=>{if(e.target===d)d.close();};document.body.append(d);document.body.style.overflow='hidden';return d;}
   function OH(n){
     if(HD)HD.close();
     let cz=0;CC.forEach((x,k)=>{if(x.r===n.i){CC.delete(k);cz=1;}});if(cz)CH();
