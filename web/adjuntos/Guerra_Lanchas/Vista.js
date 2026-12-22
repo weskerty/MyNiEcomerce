@@ -1,5 +1,5 @@
 import * as T from '../../js/lib/Three/three.module.min.js';
-import{atmosphere}from'./Cielo.js';
+import{atmosphere}from'/web/js/lib/Cielo.js';
 import{TN1}from'./Tirano.js';
 import{MD1,MD2,PZ,LA1,IS1}from'./Modelos.js';
 import{DN1}from'./Dino.js';

@@ -1,4 +1,4 @@
-import * as T from '../../js/lib/Three/three.module.min.js';
+import * as T from './Three/three.module.min.js';
 function rand(seed) {
   let s = seed | 0;
   return () => {
