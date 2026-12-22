@@ -1,6 +1,7 @@
 !function(){
 const FL=.25,RI=window.requestIdleCallback||(f=>setTimeout(f,1));
 const LP=()=>document.body.classList.contains('low-perf');
+document.addEventListener('animationend',e=>{if(e.animationName==='AN1k')e.target.classList.remove('AN1')});
 function DR1(el,sig,o){
   let sx=0,sy=0,lx=0,lt=0,vx=0,dr=false,lk=false,pid=null,ms=false,nc=false;
   const rel=()=>{if(pid!==null){try{el.releasePointerCapture(pid)}catch{}}pid=null;dr=false;lk=false;el.classList.remove('DRG')};
