@@ -205,7 +205,7 @@ function show(){i.style.display='';}
 if(window._PWA||/Android|iP(hone|od|ad)/.test(u)&&!/CheAgana\//.test(u)&&!matchMedia('(display-mode:standalone)').matches)show();
 window.addEventListener('beforeinstallprompt',show);
 const A=JSON.parse(window.__APP?.cfg()||'{}'),K=window.__CFG[A.pc?'pc':'apk'];
-if((A.pc&&!A.au||/CheAgana\//.test(u))&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:true})<0){
+if((A.pc&&!A.au||/CheAgana\//.test(u)&&A.os!=='ios')&&!window.AV1&&(A.v||'').localeCompare(K.v,'en',{numeric:true})<0){
   window.AV1=1;
   const d=document.createElement('dialog');
   d.className='DX1 AV_D';
