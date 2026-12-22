@@ -189,7 +189,7 @@ function renderPage(list,p,animate,dir){
   r.innerHTML='';
   if(!list.length){
     const m=document.createElement('div'),e=document.createElement('span'),t=document.createElement('b'),p=document.createElement('p'),v=document.createElement('button');
-    m.className='sh-mt';e.textContent='🔍';t.textContent='Sin resultados para «'+inp.value.trim()+'»';p.textContent='Proba con otra palabra, un codigo de producto o una categoria.';v.textContent='Ver todo el catalogo';v.onclick=()=>clr.click();
+    m.className='sh-mt GL_P1';e.textContent='🔍';t.textContent='Sin resultados para «'+inp.value.trim()+'»';p.textContent='Proba con otra palabra, un codigo de producto o una categoria.';v.textContent='Ver todo el catalogo';v.onclick=()=>clr.click();
     m.append(e,t,p,v);r.appendChild(m);return;
   }
   const maxPg=Math.ceil(list.length/PAGE)-1;
@@ -300,7 +300,7 @@ async function init(){
     await Promise.all([heavyWork(),GF1(),loadMS()]);
     initMS();
   }catch(e){
-    r.innerHTML='<div class="sh-mt"><span>⚠️</span>Error cargando datos</div>';
+    r.innerHTML='<div class="sh-mt GL_P1"><span>⚠️</span>Error cargando datos</div>';
     return;
   }
   if(!NP&&!window.__GIDX?.[DJ])window.__reqGeo?.(async()=>{
