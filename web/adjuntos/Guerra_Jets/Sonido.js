@@ -1,6 +1,6 @@
 const{min,max,exp}=Math;
 export function SN1(){
-  let A=null,G,ru,mo,vi,ca,md=false,ut=0,uv=0;
+  let A=null,G,ru,mo,vi,ca,ll,pu=null,ps=null,md=false,ut=0;
   try{md=localStorage.getItem('LN_S')==='0';}catch(e){}
   const at=d=>exp(-max(0,d-60)/650);
   const lazo=(t,f,q)=>{const s=A.createBufferSource(),b=A.createBiquadFilter(),g=A.createGain();s.buffer=ru;s.loop=true;b.type=t;b.frequency.value=f;b.Q.value=q||.7;g.gain.value=0;s.connect(b).connect(g).connect(G);s.start();return{b,g};};
@@ -13,11 +13,12 @@ export function SN1(){
       try{A=new AudioContext();}catch(e){return;}
       const c=A.createDynamicsCompressor();G=A.createGain();G.gain.value=md?0:.7;G.connect(c).connect(A.destination);
       ru=A.createBuffer(1,A.sampleRate*2,A.sampleRate);const d=ru.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-      mo=lazo('lowpass',260);vi=lazo('bandpass',900,.5);ca=lazo('bandpass',420,1.2);
+      mo=lazo('lowpass',260);vi=lazo('bandpass',900,.5);ca=lazo('bandpass',420,1.2);ll=lazo('highpass',2600);
+      fetch('/web/adjuntos/Guerra_Jets/pull.mp3').then(r=>r.arrayBuffer()).then(b=>A.decodeAudioData(b)).then(b=>pu=b).catch(()=>{});
     },
-    ambiente(b,j,ti){
-      if(!A)return;const t=A.currentTime,k=b&&j&&!b.muerto?1:0,o=b?.o;if(!o)return;
-      mo.g.gain.setTargetAtTime(k*(.14+o.mo*.2+o.pos*.4),t,.1);mo.b.frequency.setTargetAtTime(160+o.mo*260+o.pos*420,t,.1);
+    ambiente(b,j,ti,lv=0){
+      if(!A)return;const t=A.currentTime;ll.g.gain.setTargetAtTime(lv*.1,t,.6);const k=b&&j&&!b.muerto?1:0,o=b?.o;if(!o)return;
+      mo.g.gain.setTargetAtTime(k*(.14+o.mo*.2+o.pos*.2),t,.1);mo.b.frequency.setTargetAtTime(160+o.mo*260+o.pos*230,t,.1);
       vi.g.gain.setTargetAtTime(k*min(.3,o.V/1300+Math.abs(o.n)*.009),t,.1);vi.b.frequency.setTargetAtTime(500+o.V*4,t,.1);ca.g.gain.setTargetAtTime(k*(ti?.5:0),t,.02);
     },
     tiro(d){const n=performance.now();if(n-ut<45)return;ut=n;soplo(.22*at(d),.08,1900,300,'bandpass');nota(.12*at(d),.06,150,60,'square');},
@@ -29,7 +30,11 @@ export function SN1(){
     fijado(){pita(.07,.16,1650,0,'triangle');},
     mira(){pita(.05,.09,760);},
     misil(k){pita(.06+.07*k,.05,1100+700*k);},
-    suelo(){pita(.09,.1,980);pita(.09,.13,700,.12);const n=performance.now();if(!md&&n-uv>2200&&window.speechSynthesis){uv=n;const u=new SpeechSynthesisUtterance('Pull up');u.lang='en-US';u.rate=1.25;u.volume=.8;speechSynthesis.speak(u);}},
+    suelo(k,ya){
+      if(!k){if(ps){ps.g.gain.setTargetAtTime(0,A.currentTime,.06);ps.s.stop(A.currentTime+.4);ps=null;}return;}
+      if(ps||!A||!pu)return;const s=A.createBufferSource(),g=A.createGain();s.buffer=pu;s.loop=true;s.loopStart=2.55;s.loopEnd=pu.duration;g.gain.value=.9;s.connect(g).connect(G);s.start(0,ya?2.55:0);ps={s,g};
+    },
+    trueno(){soplo(.75,2.6,420,40);},
     lento(){pita(.06,.12,310);},
     pausa(h){if(A)h?A.suspend():A.resume();},
     get salida(){return A&&{c:A,g:G};},

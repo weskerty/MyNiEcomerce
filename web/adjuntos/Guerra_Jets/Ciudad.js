@@ -1,7 +1,7 @@
 import*as T from'/web/js/lib/Three/three.module.min.js';
 const B='/web/adjuntos/Guerra_Jets/',SZ=23000,N=257,M=129,PS=SZ/(M-1),TS=PS*4;
 const NV=[{k:.55},{k:.85,px:512,r:850,n:9,a:900},{k:1.2,px:1024,r:1150,n:14,a:1900}];
-const LUZ=`uniform vec3 uS,uC,uH,uG,uN;uniform float uV;varying vec3 vW;vec3 lz(vec3 n){return uC*max(0.,dot(n,uS))+mix(uG,uH,n.y*.5+.5);}vec3 ve(vec3 c){return mix(uN,c,exp(-distance(vW,cameraPosition)*uV));}
+const LUZ=`uniform vec3 uS,uC,uH,uG,uN;uniform float uV,uK;varying vec3 vW;vec3 lz(vec3 n){return uC*max(0.,dot(n,uS))+mix(uG,uH,n.y*.5+.5);}vec3 ve(vec3 c){return mix(uN,c,exp(-distance(vW,cameraPosition)*uV));}
 float ha(vec2 p){p=fract(p*vec2(.1031,.1030));p+=dot(p,p.yx+33.33);return fract(p.x*p.y*17.);}
 float no(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(ha(i),ha(i+vec2(1,0)),f.x),mix(ha(i+vec2(0,1)),ha(i+1.),f.x),f.y);}`,
 SAL=`
@@ -52,7 +52,7 @@ gl_FragColor=vec4(ve(c),smoothstep(1.,.86,max(e.x,e.y))*smoothstep(15000.,7500.,
 if(n.y>.5)n=normalize(vec3(0.,iB.z*.5,n.z*r));vL=vec3(n.y>.3?p.x:(normal.x!=0.?p.z:p.x),n.y>.3?p.z:p.y,n.y);vR=r;
 vW=vec3(p.x*c-p.z*s,p.y,p.x*s+p.z*c)+iA.xyz;vN=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);vB=iB;gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
     fragmentShader:`varying vec3 vN,vL;varying vec4 vB;varying float vR;${LUZ}
-void main(){float s=vB.w,t=fract(s*7.3),h=vB.y,g=fract(s*11.7);vec3 b=(fract(s*3.7)<.5?mix(vec3(.5,.43,.33),vec3(.56,.54,.5),t):mix(vec3(.42,.31,.23),vec3(.4,.46,.5),t))*(.72+.3*g),c=b,n=normalize(vN),v=normalize(cameraPosition-vW);
+void main(){float s=vB.w,t=fract(s*7.3),h=vB.y,g=fract(s*11.7);vec3 em=vec3(0.),b=(fract(s*3.7)<.5?mix(vec3(.5,.43,.33),vec3(.56,.54,.5),t):mix(vec3(.42,.31,.23),vec3(.4,.46,.5),t))*(.72+.3*g),c=b,n=normalize(vN),v=normalize(cameraPosition-vW);
 if(vL.z>.3){vec2 q=vL.xy;float w=max(fwidth(q.x),fwidth(q.y));
 if(vR>0.){c=t>.62?mix(vec3(.4,.14,.08),vec3(.5,.22,.13),g):mix(vec3(.27,.28,.29),vec3(.4,.38,.35),g);
 #ifdef HQ
@@ -77,13 +77,14 @@ c*=.9+.2*no(vec2(vL.x*.7,vL.y*.12)+s*40.);
 #else
 float x=smoothstep(.18,.26,f.x)*smoothstep(.86,.78,f.x)*smoothstep(.25,.33,f.y)*smoothstep(.85,.77,f.y);x=mix(x,.33,l);c=mix(c,r,x*z*(h>9.?.9:.6));
 #endif
-c*=.66+.34*smoothstep(0.,12.,vL.y);}
+c*=.66+.34*smoothstep(0.,12.,vL.y);
+if(uK>.01&&h>3.5){float lu=step(h>13.?.52:.66,ha(k+floor(s*97.)+3.)),re=smoothstep(.16,.24,f.x)*smoothstep(.84,.76,f.x)*smoothstep(.27,.33,f.y)*smoothstep(.86,.8,f.y);em=mix(vec3(1.5,.95,.42),vec3(1.,1.15,1.3),step(.8,fract(s*23.)))*uK*mix(lu*re,.055,l)*z;}}
 #ifdef OP
 gl_FragColor=vec4(ve(c*lz(n)),1.);
 #else
 gl_FragColor=vec4(ve(c*lz(n)),smoothstep(7500.,5000.,distance(vW,cameraPosition)));
 #endif${SAL}`});
-  const ED=dos(me);
+  me.fragmentShader=me.fragmentShader.replaceAll('ve(c*lz(n))','ve(c*lz(n)+em)');const ED=dos(me);
   for(let i=0;i<n;i++){const o=i*7,x=E[o]/5-6000,z=E[o+1]/5-6000;let w=E[o+2]/50,d=E[o+3]/50,t=E[o+4]/65535*Math.PI;if(d>w){[w,d]=[d,w];t+=Math.PI/2;}F.push([x,alto(x,z),z,t,w,E[o+5]/100,d,E[o+6]/251]);}
   const celdas=(C,L,f)=>C.forEach((k,i)=>f(k,L.slice(k[2],C[i+1]?.[2]??L.length)));
   const inst=(I,w,idx,p,n,k)=>{const q=new T.InstancedBufferGeometry(),ib=new T.InstancedInterleavedBuffer(I,w);q.index=idx;q.attributes.position=p;q.attributes.normal=n;q.setAttribute('iA',new T.InterleavedBufferAttribute(ib,4,0));q.setAttribute('iB',new T.InterleavedBufferAttribute(ib,w-4,4));q.boundingSphere=new T.Sphere(new T.Vector3(k[0]+300,60,k[1]+300),470);return q;};
@@ -98,8 +99,13 @@ gl_FragColor=vec4(ve(c*lz(n)),smoothstep(7500.,5000.,distance(vW,cameraPosition)
   const ma=new T.ShaderMaterial({uniforms:u,vertexShader:`attribute vec4 iA;attribute float iB;varying vec3 vW,vN,vC;void main(){float r=fract(iA.x*.37+iA.z*.73),c=cos(r*6.28),s=sin(r*6.28);vec3 p=position*iA.w;p=vec3(p.x*c-p.z*s,p.y*(.85+r*.4),p.x*s+p.z*c);vec3 n=normal;float k=step(1.5,length(n));n=normalize(n);vN=vec3(n.x*c-n.z*s,n.y,n.x*s+n.z*c);vW=p+iA.xyz;
 vC=k>.5?vec3(.16,.11,.07):(iB>1.5?vec3(.68,.5,.05):iB>.5?vec3(.62,.2,.38):mix(vec3(.07,.13,.035),vec3(.15,.2,.05),r))*(.5+.65*smoothstep(.3,1.,position.y));gl_Position=projectionMatrix*viewMatrix*vec4(vW,1.);}`,
     fragmentShader:`varying vec3 vN,vC;${LUZ}void main(){vec3 n=normalize(vN);gl_FragColor=vec4(ve(vC*(.75+.5*no(vW.xz*1.7+vW.y*1.3))*lz(n)),1.);${SAL}`});
+  let cl=null,lam=null;const calles=()=>cl||(cl=lee('calles.bin').then(b=>new Uint16Array(b)));
+  const faroles=async()=>{
+    lam=1;try{const C=await calles(),p=[];let r=0;for(let i=0;i<C.length;){const n=C[i++];i++;let a=null;for(let k=0;k<n;k++){const x=C[i++]/5-6550,z=C[i++]/5-6550;if(a){const L=Math.hypot(x-a[0],z-a[1]);for(;r<L;r+=48){const X=a[0]+(x-a[0])*r/L,Z=a[1]+(z-a[1])*r/L;p.push(X,alto(X,Z)+7,Z);}r-=L;}a=[x,z];}}
+    const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(p,3));lam=new T.Points(q,new T.ShaderMaterial({uniforms:u,transparent:true,depthWrite:false,blending:T.AdditiveBlending,vertexShader:'uniform float uK;varying vec3 vC;void main(){gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);float d=gl_Position.w,r=fract(position.x*.137);gl_PointSize=clamp(2600./max(d,1.),1.6,16.);vC=mix(vec3(1.5,.78,.28),vec3(1.1,1.2,1.3),step(.72,r))*uK*clamp(1.5-d/5200.,.12,1.);}',fragmentShader:'varying vec3 vC;void main(){float d=length(gl_PointCoord-.5)*2.;gl_FragColor=vec4(vC*pow(max(0.,1.-d),1.6),1.);\n#include <colorspace_fragment>\n}'}));lam.frustumCulled=false;lam.renderOrder=97;g.add(lam);}catch(e){lam=cl=null;}
+  };
   const carga=()=>cargo||(cargo=(async()=>{
-    const[im,ca,ar]=await Promise.all([fetch(B+'piso.webp').then(r=>r.blob()).then(createImageBitmap),lee('calles.bin'),lee('arboles.bin')]),C=new Uint16Array(ca);
+    const[im,C,ar]=await Promise.all([fetch(B+'piso.webp').then(r=>r.blob()).then(createImageBitmap),calles(),lee('arboles.bin')]);
     for(let i=0;i<C.length;){const n=C[i++],w=C[i++],p=[];let a=1e9,b=-1e9,c=1e9,d=-1e9;for(let k=0;k<n;k++){const x=C[i++]/5-6550,z=C[i++]/5-6550;p.push(x,z);a=Math.min(a,x);b=Math.max(b,x);c=Math.min(c,z);d=Math.max(d,z);}for(let k=iT(a-15);k<=iT(b+15);k++)for(let l=iT(c-15);l<=iT(d+15);l++)mete(RO,k*64+l,{w,p});}
     const[K,o]=cab(ar),D=new DataView(ar,o),L=[];for(let i=0;i<K.n;i++){const x=D.getUint16(i*6,true)/5-6000,z=D.getUint16(i*6+2,true)/5-6000,t=[x,alto(x,z)-.3,z,D.getUint8(i*6+4)/10,D.getUint8(i*6+5)];L.push(t);mete(TA,iT(x)*64+iT(z),t);}
     const G=[bola(0),bola(1)];celdas(K.c,L,(k,L)=>{const I=new Float32Array(L.length*5);L.sort((a,b)=>(a[0]*7.3%1)-(b[0]*7.3%1)).forEach((b,i)=>I.set(b,i*5));const q=G.map(x=>inst(I,5,...x,k)),m=new T.Mesh(q[0],ma);m.visible=false;g.add(m);TR.push({m,q,n:L.length,x:k[0]+300,z:k[1]+300});});
@@ -126,7 +132,7 @@ vC=k>.5?vec3(.16,.11,.07):(iB>1.5?vec3(.68,.5,.05):iB>.5?vec3(.62,.2,.38):mix(ve
       dibuja(t,i,j);return;}
   };
   const nivelar=n=>{nv=n;for(const t of TL){g.remove(t.m);t.t.dispose();t.m.geometry.dispose();t.m.material.dispose();}TL=[];for(const m of ED){m.defines={...(m===ED[0]?{OP:1}:{}),...(n?{HQ:1}:{})};m.needsUpdate=true;}for(const t of TR)t.m.visible=false;if(n)carga();};
-  const ver=(p,e=1)=>{let t=0;const v=NV[nv],k=v.k*e;for(const c of CE){const d=Math.hypot(p.x-c.x,p.z-c.z,p.y),a=c.a<0?c.n:c.a,f=Math.max(0,Math.min(1,1-(d-900*k)/(2600*k))),n=Math.max(Math.min(c.n,a),Math.ceil(c.n*f*f));c.m.geometry.instanceCount=n;c.m.visible=n>0&&d<7900;const l=d>4500;c.m.material=ED[+l];c.m.renderOrder=l?96:-1;if(c.m.visible)t+=n;}
+  const ver=(p,e=1)=>{let t=0;if(u.uK.value>.15&&!lam)faroles();if(lam&&lam.visible!==undefined)lam.visible=u.uK.value>.02;const v=NV[nv],k=v.k*e;for(const c of CE){const d=Math.hypot(p.x-c.x,p.z-c.z,p.y),a=c.a<0?c.n:c.a,f=Math.max(0,Math.min(1,1-(d-900*k)/(2600*k))),n=Math.max(Math.min(c.n,a),Math.ceil(c.n*f*f));c.m.geometry.instanceCount=n;c.m.visible=n>0&&d<7900;const l=d>4500;c.m.material=ED[+l];c.m.renderOrder=l?96:-1;if(c.m.visible)t+=n;}
     for(const c of PZ){const l=Math.hypot(p.x-c.x,p.z-c.z)>5300||Math.max(Math.abs(c.x),Math.abs(c.z))>8800;c.m.material=SU[+l];c.m.renderOrder=l?95:0;}
     if(v.a)for(const c of TR){const d=Math.hypot(p.x-c.x,p.z-c.z,p.y)-300,f=1-Math.max(0,d-v.a*.35)/(v.a*.65);c.m.visible=f>0;if(f>0){const q=c.q[nv>1&&d<350?1:0];if(c.m.geometry!==q)c.m.geometry=q;q.instanceCount=Math.ceil(c.n*Math.min(1,f));}}
     teselas(p);return t;};

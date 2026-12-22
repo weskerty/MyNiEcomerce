@@ -4,11 +4,13 @@ Cambios: convertido a un formato propio, alas separadas del cuerpo.
 
 Mapa: calles, agua, parques y edificios (c) colaboradores de OpenStreetMap, ODbL, https://www.openstreetmap.org/copyright
 Edificios fuera del centro: Microsoft Global ML Building Footprints, ODbL, https://github.com/microsoft/GlobalMLBuildingFootprints
-edif.bin, suelo.webp y centro.webp salen de esos datos; edif.bin se comparte bajo ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
+edif.bin, calles.bin, arboles.bin, piso.webp, suelo.webp y centro.webp salen de esos datos; los .bin se comparten bajo ODbL 1.0, https://opendatacommons.org/licenses/odbl/1-0/
 Las alturas sin dato son estimadas.
 Relieve: Terrain Tiles de Mapzen (SRTM, ETOPO1 y otras fuentes), https://github.com/tilezen/joerd/blob/master/docs/attribution.md
 
 Cielo: Sierra Water by Rehan, https://patch.gg/rehan/sierra-water, codigo MIT. Cambio: separado del valle original.
+
+Aviso de suelo (pull.mp3): "Terrain, Terrain! Pull up! Pull up!", canal TheDeve, https://www.youtube.com/watch?v=z4e1U_qjNt4, sin licencia indicada.
 
 Three.js r180, MIT, texto en web/js/lib/Three/LICENSE
 
