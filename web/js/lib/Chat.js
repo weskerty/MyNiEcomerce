@@ -7,7 +7,7 @@ export const B6=b=>B64(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''
 export const TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1],IH=/^[0-9a-f]{64}$/,cut=(v,n)=>String(v==null?'':v).slice(0,n||4000);
 export const PV1=c=>c.k==='p'||c.k==='m',CT0=/^(\[(UN)?FAVORITED\]|verify:)/,RX1=/^\s*\[react:([^:\]]{1,16}):([^\]]{1,24})\]\s*$/;
 export const MV5=u=>MUP2.test(u)||!!MUP5(u);
-export const NF1=n=>cut(n||'archivo',120).replace(/[\\/\x00-\x1f]/g,'_');
+export const NF1=n=>cut(n||'archivo',120).replace(/[\\/\x00-\x1f\u061c\u200e\u200f\u202a-\u202e\u2066-\u2069]/g,'_');
 export function MF1(v,u){
   const s=TG(v,'sticker')||'',h=/^[0-9a-f]{64}\.(webp|avif)$/.test(s)?s:'',x=h?h.slice(0,64):TG(v,'x')||'';
   return{u,n:NF1(TG(v,'name')),s:+TG(v,'size')||0,m:cut(TG(v,'file-type'),80),k:TG(v,'decryption-key'),v:TG(v,'decryption-nonce'),h,x:/^([0-9a-f]{64}|[0-9a-f]{40})$/.test(x)?x:''};
@@ -82,7 +82,7 @@ async function BD1(s){
 }
 export function CI1(N,SK){
   const PK=N.getPublicKey(SK),CK=new Map(),K2=(k,p,y)=>hkdf(sha256,secp256k1.getSharedSecret(k,UH(y+p)),new Uint8Array(0),TE('nip44-v2'),32);
-  const CK1=p=>{let k=CK.get(p);if(!k)CK.set(p,k=N.ck(SK,p));return k;};
+  const CK1=p=>{let k=CK.get(p);if(!k){if(CK.size>500)CK.clear();CK.set(p,k=N.ck(SK,p));}return k;};
   const E2=(t,k,p)=>{const n=RB(24),c=xchacha20poly1305(K2(k,p,'02'),n).encrypt(TE(t)),b=new Uint8Array(24+c.length);b.set(n);b.set(c,24);return'v2:'+B6(b);};
   const D2=(t,k,p)=>{const d=U6(t.slice(3));for(const y of['02','03'])try{return TD(xchacha20poly1305(K2(k,p,y),d.subarray(0,24)).decrypt(d.subarray(24)));}catch(e){}throw new Error('v2');};
   return{PK,CK1,

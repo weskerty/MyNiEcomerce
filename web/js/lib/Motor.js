@@ -7,7 +7,8 @@ import{NW,TE,UH,B64,U64,TG,cut,PV1,CT0,RX1,NF1,QP1,ME1,PM,MN1,RD0,CI1}from'./Cha
 export async function MO1(o){
   await SL_T0;
   const N=await SL_N1(),S={n:'',l:[],bl:{},...o.d},T0=S.t||NW(),SB=new Map(),WS=new Set(),PS=new Set(),RM=new Map(),VT=new Set(),NX=new Set(S.x||[]),MX=new Set(),AV=new Map(),RG=[];
-  let V=-1,KC=null,MM=null,RO=0,NB=null,MP=null,BR=null,ST=0,AT=0,BT=0,OT=0,RZ=0,X=0,AQ=Promise.resolve();
+  let V=-1,KC=null,MM=null,RO=0,NB=null,MP=null,BR=null,ST=0,AT=0,BT=0,OT=0,RZ=0,X=0,AQ=Promise.resolve(),HK=5,HL=Date.now(),HS=0;
+  const HZ=new Set();
   const PG=(...a)=>{if(V>=0)o.tx(JSON.stringify(a));};
   const GG=()=>{clearTimeout(ST);ST=0;o.sv('motor.json',JSON.stringify(S));},GU=()=>{if(!ST)ST=setTimeout(GG,2000);};
   const OP=()=>{if(!OT)OT=setTimeout(()=>{OT=0;PG('o',P.l());},150);};
@@ -29,9 +30,10 @@ export async function MO1(o){
     const y=c.k+'-'+c.i,a=AV.get(y)||{n:0,m};
     a.n++;a.c=c;if(m.t>=a.m.t)a.m=m;AV.set(y,a);
     if(!AT)AT=setTimeout(()=>{
-      AT=0;
-      AV.forEach(({n,c,m},y)=>{const p=PV1(c);o.tx('H:'+JSON.stringify({t:p?m.n:c.n||c.i,b:(p?'':m.n+': ')+cut(PM(m),300)+(n>1?' (+'+(n-1)+')':''),u:S.r+'#~'+y}));});
+      AT=0;const t=Date.now();HK=Math.min(5,HK+(t-HL)/12e3);HL=t;
+      AV.forEach(({n,c,m},y)=>{if(HK<1)return HZ.add(y);HK--;const p=PV1(c);o.tx('H:'+JSON.stringify({t:p?m.n:c.n||c.i,b:(p?'':m.n+': ')+cut(PM(m),300)+(n>1?' (+'+(n-1)+')':''),u:S.r+'#~'+y}));});
       AV.clear();
+      if(HZ.size&&!HS)HS=setTimeout(()=>{HS=0;o.tx('H:'+JSON.stringify({t:'Secret Chat',b:HZ.size+' chats con mensajes nuevos',u:S.r}));HZ.clear();},6e4);
     },900);
   }
 
@@ -187,7 +189,7 @@ export async function MO1(o){
     },
     fin(){
       if(X)return;
-      X=1;clearInterval(TI);
+      X=1;clearInterval(TI);clearTimeout(HS);
       if(P.l().length)S.t=NW();
       if(NB)NB.fin();if(MM)MM.fin();
       P.fin();GG();
