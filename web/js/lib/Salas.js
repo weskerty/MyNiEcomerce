@@ -108,6 +108,7 @@ export function SL1(o){
   const LV=()=>{clearInterval(iv);iv=0;if(K){A(1);P.x(K.p.slice(0,20));}K=null;KC='';L.clear();};
   const S={
     get me(){return me;},
+    get P(){return P;},
     async join(c){
       const g=++J;
       if(!N)N=await SL_N1();

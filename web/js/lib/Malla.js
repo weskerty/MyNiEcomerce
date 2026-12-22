@@ -156,7 +156,7 @@ export function ML1(o){
   const I=new Map(),A=new Map(),NS=new Set(),RQ=new Map(),Y=[],TG=new Map(),LT={m:o.c||1000,c:o.c||400,t:o.c||400,e:o.c||400},WC=new Map();let DG=0,DT=0,SV=0,TD0=[0,new Set()];
   const VB=new Map(),VX=new Set(),FS=[];
   const LM=()=>Math.min(512,...[...L.values()].map(l=>l.m).filter(m=>m>99)),CP=[0,1];
-  let Q=Promise.resolve(),TQ=Promise.resolve(),AT=0,X=0;
+  let Q=Promise.resolve(),TQ=Promise.resolve(),AT=0,X=0,QN=0;
 
   function TL(b,x,d){
     const z=L.get(x),u=new Set(z&&z.p?[z.p]:[]);
@@ -197,7 +197,7 @@ export function ML1(o){
     if(!t[1]||!t[2]||!t[3]||t[2].length!==32||t[3].length!==32||!p.g||HX(sha256(t[2]).subarray(0,8))!==p.s||v&&!OK(p))return false;
     const q=P.get(p.s),s=t[3].slice();
     if(q&&HX(q.s)!==HX(s)&&!z||!ML_V(p,s))return false;
-    if(z)NS.delete(p.s);else if(p.n&&!q)NS.add(p.s);
+    if(z)NS.delete(p.s);else if(p.n&&!q){NS.add(p.s);if(NS.size>2e3)NS.delete(NS.values().next().value);}
     const n=TD(t[1]).trim().slice(0,24)||'anon',w=!ON(p.s);
     if(!A.has(p.s)||z||UN(A.get(p.s),3,8)<p.ts)A.set(p.s,p.b.slice(0,p.e+64));
     if(A.size>2000){const z=new Set([...I.values()].map(v=>v.s));for(const k of A.keys())if(k!==ID&&!z.has(k))A.delete(k);}
@@ -496,7 +496,7 @@ export function ML1(o){
     else if(p.t===4&&p.r===ID)EN(p.y.slice(),i);
     else if(p.t===34&&(bc||p.r===ID)){const f=FD(p.y);if(f)o.ev(bc?'m':'d',{i:h,p:q.k,n:q.n,t:p.ts,f});}
     else if(p.t===41&&bc)VF(q,p.y,p.ts,0);
-    else if(p.t===16&&p.r===ID)HK(p.s,p.y);
+    else if(p.t===16&&p.r===ID&&q)HK(p.s,p.y);
     else if(p.t===17&&p.r===ID)NX(p.s,p);
     else if(p.t===32&&(bc||p.r===ID)&&p.y.length>13){
       const j=HX(p.y.subarray(0,8)),n=UN(p.y,8,2),T=UN(p.y,10,2);
@@ -531,7 +531,7 @@ export function ML1(o){
     const n=Date.now();
     V.forEach((t,k)=>{if(n-t>6e5||V.size>1e4)V.delete(k);});
     G.forEach((g,k)=>{if(n-g.t>3e4)G.delete(k);});
-    S.forEach((s,p)=>{FL(p);for(const q of s.q)if(!q.f&&(!ON(p)||n-q.o>12e3))SE(p,q);});
+    S.forEach((s,p)=>{if(!P.has(p)&&!s.q.length)return S.delete(p);FL(p);for(const q of s.q)if(!q.f&&(!ON(p)||n-q.o>12e3))SE(p,q);});
     I.forEach((v,i)=>{if(v.x<=n){DL(i);SN();}});
     for(let j=Y.length;j--;)if(n-Y[j].t>D7){Y.splice(j,1);SN();}
     SY();
@@ -541,7 +541,7 @@ export function ML1(o){
     ID,KX,
     up(i,m){L.set(i,{m:Math.min(512,m-3),p:null});AT=0;setTimeout(AS,250);},
     dn(i){L.delete(i);o.ev('p');},
-    rx(i,b){Q=Q.then(()=>RX(i,b)).catch(()=>{});},
+    rx(i,b){if(QN>2e3)return;QN++;Q=Q.then(()=>RX(i,b)).catch(()=>{}).then(()=>{QN--;});},
     pr:()=>[...P].filter(([p])=>ON(p)).map(([p,q])=>({k:q.k,n:q.n,d:[...L.values()].some(l=>l.p===p)})),
     on:k=>ON(ML_I(k)),
     ln:()=>L.size,
