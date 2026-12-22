@@ -1,0 +1,62 @@
+import*as T from'/web/js/lib/Three/three.module.min.js';
+import{atmosphere}from'/web/js/lib/Cielo.js';
+import{CI1}from'./Ciudad.js';
+import{CL,rota}from'./Vuelo.js';
+const B='/web/adjuntos/Guerra_Jets/',RN=Math.random;
+export const CO=['#e8483c','#3c8ce8','#4cc060','#f0b429','#b45ce0','#36c5c0','#f07ab0','#f08030'];
+export async function VI1(cv,context,nivel){
+  const R=new T.WebGLRenderer({canvas:cv,context}),ES=new T.Scene(),CA=new T.PerspectiveCamera(62,1,1,30000),sol=new T.Vector3(.55,.62,.42).normalize();
+  R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1;
+  const u={uS:{value:sol},uC:{value:new T.Color(2.15,1.98,1.7)},uH:{value:new T.Color(.62,.78,1)},uG:{value:new T.Color(.34,.33,.28)},uT:{value:0}},ci=atmosphere(sol,nivel<2);ES.add(ci);
+  const[C,fb,tx]=await Promise.all([CI1(u,Math.min(4,R.capabilities.getMaxAnisotropy()),nivel),fetch(B+'f16.bin').then(r=>r.arrayBuffer()),new T.TextureLoader().loadAsync(B+'f16.webp')]);ES.add(C.g);
+  tx.colorSpace=T.SRGBColorSpace;tx.flipY=false;tx.anisotropy=4;
+  const ds=new T.DirectionalLight(0xfff2dc,4.2);ds.position.copy(sol).multiplyScalar(10);ES.add(ds,new T.HemisphereLight(0xbcd4ff,0x8d8672,3.4));
+  const hl=new DataView(fb).getUint32(0,true),K=JSON.parse(new TextDecoder().decode(new Uint8Array(fb,4,hl)));let o=4+hl;
+  const P=new Int16Array(fb.slice(o,o+=K.n*6)),Nn=new Int8Array(fb.slice(o,o+=K.n*3));o+=(K.n*9)%2;const U=new Uint16Array(fb.slice(o,o+=K.n*4)),I=new Uint16Array(fb.slice(o,o+K.i*2));
+  const pa=new T.BufferAttribute(P,3,true),na=new T.BufferAttribute(Nn,3,true),ua=new T.BufferAttribute(U,2,true),geo=(a,n)=>{const q=new T.BufferGeometry();q.setAttribute('position',pa);q.setAttribute('normal',na);q.setAttribute('uv',ua);q.index=new T.BufferAttribute(I.slice(a,a+n),1);q.boundingSphere=new T.Sphere(new T.Vector3(),1.2);return q;};
+  const met=(c,k=1.25)=>{const m=new T.MeshStandardMaterial({map:tx,roughness:.62,side:T.DoubleSide});m.color.set(c).multiplyScalar(k);return m;},mt=met('#fff'),vi=new T.MeshStandardMaterial({color:0x0a0d12,roughness:.1,metalness:.6}),pi=new T.MeshStandardMaterial({color:0x39402f}),GE={},ME=new Map();
+  for(const k in K.g)GE[k]=geo(...K.g[k]);const todo=geo(0,K.i),EJ={ad:[-1.8,.15,-3.3],ai:[1.8,.15,-3.3],fd:[-2.2,.15,1.5],fi:[2.2,.15,1.5],pd:[-1.8,0,-8],pi:[1.8,0,-8],timon:[0,2,-8]},color=c=>{if(!ME.has(c))ME.set(c,[met(c,2.6),met(new T.Color(c).lerp(new T.Color('#fff'),.55),1.5)]);return ME.get(c);};
+  const gf=new T.ConeGeometry(.62,7,14,1,true);gf.rotateX(-Math.PI/2);gf.translate(0,.1,-3.5);
+  const X={C,CA,R,ES,nivel,escala:1};
+
+  X.avion=b=>{
+    const A=new T.Group(),c=new T.Group(),Q={},[cc,cl]=color(b.col);
+    for(const k in GE){const m=new T.Mesh(GE[k],k==='vidrio'?vi:k==='piloto'?pi:k==='timon'?cc:mt),h=new T.Group(),e=EJ[k]||[0,0,0];m.scale.setScalar(K.r);m.position.set(-e[0],-e[1],-e[2]);h.position.set(...e);h.add(m);c.add(h);Q[k]=h;m.renderOrder=-2;}
+    const l=new T.Mesh(todo,cl);l.scale.setScalar(K.r);l.renderOrder=-2;
+    const f=new T.Mesh(gf,new T.ShaderMaterial({uniforms:{f:{value:0},t:u.uT},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying float z;void main(){z=-position.z/7.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float f,t;varying float z;void main(){float d=.75+.25*sin(z*34.-t*60.);gl_FragColor=vec4(mix(vec3(.5,.6,1.),vec3(1.,.45,.12),z)*d*pow(1.-clamp(z,0.,1.),1.6)*f*1.6,1.);}'}));f.renderOrder=99;f.position.z=-9.8;
+    A.add(c,l,f);ES.add(A);b.vs={A,c,l,f,Q};
+  };
+  X.quitar=b=>{if(!b.vs)return;ES.remove(b.vs.A);b.vs.f.material.dispose();b.vs=null;};
+  const AL=[['ala1','ai','fi'],['ala_1','ad','fd']];
+  X.pintar=(b,ve)=>{
+    const s=b.vs,o=b.o,Q=s.Q;s.A.visible=ve;if(!ve)return;s.A.position.set(...o.p);s.A.quaternion.set(...o.q);
+    const d=s.A.position.distanceTo(CA.position),ce=d<700;s.c.visible=ce;s.l.visible=!ce;s.A.scale.setScalar(CL(d/900,1,2.2));s.f.material.uniforms.f.value=.12+o.pos*1.1;s.f.scale.z=.45+o.pos*.55;
+    if(ce){Q.ad.rotation.x=o.s[0]*.35;Q.ai.rotation.x=-o.s[0]*.35;Q.pd.rotation.x=o.s[1]*.3+o.s[0]*.12;Q.pi.rotation.x=o.s[1]*.3-o.s[0]*.12;Q.timon.rotation.y=o.s[2]*.3;Q.fd.rotation.x=Q.fi.rotation.x=CL(o.a,0,.4)*.5;AL.forEach((l,i)=>l.forEach(k=>Q[k].visible=!!o.al[i]));}
+  };
+  const TZ=[];X.trozo=(b,i)=>{if(!b.vs)return;const g=new T.Group();for(const k of i<2?AL[i]:['cuerpo','motor']){const m=b.vs.Q[k].clone();m.visible=true;g.add(m);}g.position.set(...b.o.p);g.quaternion.set(...b.o.q);ES.add(g);TZ.push({m:g,v:b.o.v.map(v=>v*(.55+RN()*.3)+RN()*24-12),s:i?-1:1,t:9,h:1});};
+
+  const N=700,pp=new Float32Array(N*3).fill(1e9),pc=new Float32Array(N*4),ps=new Float32Array(N),PA=Array.from({length:N},()=>null),pg=new T.BufferGeometry();let pn=0;
+  pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('c',new T.BufferAttribute(pc,4));pg.setAttribute('s',new T.BufferAttribute(ps,1));
+  const pm=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{h:{value:700}},vertexShader:'attribute vec4 c;attribute float s;uniform float h;varying vec4 v;void main(){v=c;gl_Position=projectionMatrix*viewMatrix*vec4(position,1.);gl_PointSize=min(h*.7,h*s/gl_Position.w);}',fragmentShader:`varying vec4 v;void main(){vec2 p=gl_PointCoord-.5;float d=length(p)*2.;float n=.75+.25*sin(p.x*17.+v.r*9.)*sin(p.y*15.+v.a*20.);gl_FragColor=vec4(v.rgb,v.a*smoothstep(1.,.25,d)*n);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`}),pt=new T.Points(pg,pm);pt.frustumCulled=false;pt.renderOrder=98;ES.add(pt);
+  X.humo=(p,v,t,s,c,a=1,cr=0,fr=1)=>{PA[pn]={p:[...p],v:[...v],t,T:t,s,c,a,cr,fr};pn=(pn+1)%N;};
+  X.explota=(p,v,k)=>{const w=v.map(a=>a*.25),r=n=>(RN()-.5)*n;for(let i=0;i<(X.nivel?16:9);i++)X.humo(p,w.map(a=>a+r(46*k)),.5+RN()*.5,(9+RN()*10)*k,[4,1.5+RN(),.35],.9,14*k,2);for(let i=0;i<(X.nivel?14:7);i++)X.humo(p,w.map(a=>a+r(30*k)),1.6+RN()*1.6,(10+RN()*12)*k,[.13,.12,.11],.7,9*k,1.6);X.humo(p,[0,0,0],.16,75*k,[7,5,3],1);};
+  const cj=new T.BoxGeometry(1,1,1),bm=new T.InstancedMesh(cj,new T.MeshBasicMaterial({color:new T.Color(5,3.2,1)}),260),gm=new T.CylinderGeometry(.16,.2,4.2,7);gm.rotateX(Math.PI/2);
+  const mm=new T.InstancedMesh(gm,new T.MeshStandardMaterial({color:0xe8e8e8,roughness:.5}),40),mx=new T.Matrix4(),q1=new T.Quaternion(),z1=new T.Vector3(0,0,1),v1=new T.Vector3(),v2=new T.Vector3(),v3=new T.Vector3();bm.frustumCulled=mm.frustumCulled=false;bm.count=mm.count=0;ES.add(bm,mm);
+  const pone=(im,i,p,v,w,l)=>{v1.set(...v).normalize();q1.setFromUnitVectors(z1,v1);const d=v2.set(...p).distanceTo(CA.position),a=w*Math.max(1,d/260);im.setMatrixAt(i,mx.compose(v2,q1,v3.set(a,a,l)));};
+  X.dibuja=(Q,MS,dt,cam)=>{
+    u.uT.value=(u.uT.value+dt)%3600;CA.position.set(...cam.p);if(X.sa>0){X.sa=Math.max(0,X.sa-dt*1.6);CA.position.add(v1.set(RN()-.5,RN()-.5,RN()-.5).multiplyScalar(X.sa*X.sa*1.6));}
+    CA.up.set(...cam.u);CA.lookAt(v1.set(...cam.a));if(Math.abs(CA.fov-cam.fov)>.01){CA.fov=cam.fov;CA.updateProjectionMatrix();}CA.updateMatrixWorld();ci.position.copy(CA.position);
+    let n=0;for(const q of Q)if(n<260)pone(bm,n++,q.p,q.v,.16,9);bm.count=n;bm.instanceMatrix.needsUpdate=true;n=0;for(const m of MS)if(n<40)pone(mm,n++,m.p,m.v,1,1);mm.count=n;mm.instanceMatrix.needsUpdate=true;
+    for(let i=TZ.length-1;i>=0;i--){const r=TZ[i];r.t-=dt;r.v[1]-=9.8*dt;const p=r.m.position;for(const[k,a]of['x','y','z'].entries()){r.v[k]*=1-dt*.35;p[a]+=r.v[k]*dt;}r.m.rotateZ(r.s*4*dt);r.m.rotateX(2.6*dt);if((r.h-=dt)<0){r.h=.06;X.humo(p.toArray(),[0,3,0],1.4,4,[.1,.09,.09],.5,5);}if(r.t<0||p.y<C.alto(p.x,p.z)){ES.remove(r.m);TZ.splice(i,1);}}
+    for(let i=0;i<N;i++){const q=PA[i];if(!q)continue;q.t-=dt;if(q.t<=0){PA[i]=null;pp[i*3]=pp[i*3+1]=pp[i*3+2]=1e9;continue;}const f=Math.exp(-q.fr*dt);q.s+=q.cr*dt;for(let k=0;k<3;k++){q.v[k]*=f;q.p[k]+=q.v[k]*dt;pp[i*3+k]=q.p[k];pc[i*4+k]=q.c[k];}pc[i*4+3]=q.a*Math.min(1,q.t/q.T*1.5);ps[i]=q.s;}
+    for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;X.vis=C.ver(CA.position,X.escala<.7?.8:1);R.render(ES,CA);
+  };
+  X.pantalla=(p,s)=>{v1.set(...p).project(CA);v2.set(...p).sub(CA.position);s.a=v2.dot(CA.getWorldDirection(v3))>0;s.x=(v1.x*.5+.5)*W;s.y=(.5-v1.y*.5)*H;s.v=s.a&&Math.abs(v1.x)<.97&&Math.abs(v1.y)<.95;if(!s.v){v1.set(...p).applyMatrix4(CA.matrixWorldInverse);const n=Math.hypot(v1.x,v1.y)||1;s.dx=v1.x/n;s.dy=-v1.y/n;}return s;};
+  X.sacude=k=>{X.sa=Math.min(1.2,Math.max(X.sa||0,k));};
+  let W=1,H=1;X.medida=(w=W,h=H)=>{W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio,[1,1.25,1.75][X.nivel])*X.escala);R.setSize(w,h,false);CA.aspect=w/h;CA.updateProjectionMatrix();pm.uniforms.h.value=R.domElement.height*.8;};
+  X.nivelar=n=>{X.nivel=n;C.nivelar(n);X.medida();};X.escalar=e=>{X.escala=CL(e,.5,1);X.medida();};
+  X.fin=()=>{R.dispose();};X.mapa=C.s.image;return X;
+}
