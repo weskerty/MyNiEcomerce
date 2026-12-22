@@ -1,6 +1,7 @@
 import * as T from '../../js/lib/Three/three.module.min.js';
 import{atmosphere}from'./Cielo.js';
 import{MD1,PZ,LA1,IS1}from'./Modelos.js';
+import{DN1}from'./Dino.js';
 import{OL,GN,GT,RE,CL,SM,LP,AZ}from'./Mundo.js';
 export{MD1};
 const{sin,cos,PI,max,min,hypot,floor}=Math,F=x=>{const s=String(+x.toFixed(6));return/[.e]/.test(s)?s:s+'.';};
@@ -8,7 +9,7 @@ export const CO=['#e23b3b','#f2a81d','#38b24a','#9b5de5','#f15bb5','#2f6fde','#f
 const NV=[{r:[72,96],e:0,p:1,a:0,s:0},{r:[112,150],e:384,p:1.35,a:1,s:0},{r:[150,208],e:640,p:1.75,a:1,s:1536}];
 
 const OG=`
-uniform sampler2D uAlt;uniform float uF[5];uniform float uO;uniform vec4 uR;uniform vec4 uG;
+uniform sampler2D uAlt;uniform float uF[${OL.length}];uniform float uO,uRv;uniform vec4 uR;uniform vec4 uG;
 float altu(vec2 p){return texture2D(uAlt,p*${F((GN-1)/GN/GT)}+.5).r;}
 float hoyo(vec2 p){
   float d2=dot(p,p);if(d2>=400.||uR.z<=0.)return 0.;
@@ -17,7 +18,7 @@ float hoyo(vec2 p){
 }
 vec3 agua(vec2 p,float al){
   float am=.12+.88*smoothstep(.2,6.,-al),f;vec3 r=vec3(0.);
-  ${OL.map((w,i)=>`f=dot(p,vec2(${F(w.x)},${F(w.z)}))-uF[${i}];r+=${F(w.h)}*vec3(cos(f)*${F(w.x)},sin(f),cos(f)*${F(w.z)});`).join('\n  ')}
+  ${OL.map((w,i)=>`${w.e?'if(uRv>.01){':''}f=dot(p,vec2(${F(w.x)},${F(w.z)}))-uF[${i}];r+=${F(w.h)}${w.e?'*uRv':''}*vec3(cos(f)*${F(w.x)},sin(f),cos(f)*${F(w.z)});${w.e?'}':''}`).join('\n  ')}
   r*=uO*am;
   if(uG.w>0.){float d=(dot(p,uG.xy)-uG.z)/12.;float e=uG.w*6.5*am*exp(-d*d);r.y+=e;r.xz-=uG.xy*e*d/6.;}
   vec2 c=(p-uR.xy)/${F(RE)};
@@ -55,7 +56,7 @@ export function VI1(cv,context,nivel,MD){
   const cielo=atmosphere(sol,nivel<2),cu=cielo.material.uniforms;ES.add(cielo);
   const LS=new T.DirectionalLight(0xffefcd,3.2),LH=new T.HemisphereLight(0xc2d6ed,0x8f8468,1.5);ES.add(LS,LS.target,LH);
   const ru=ruidoTex(),alt=new T.DataTexture(new Uint16Array(GN*GN),GN,GN,T.RedFormat,T.HalfFloatType);alt.minFilter=alt.magFilter=T.LinearFilter;
-  const U={uAlt:{value:alt},uF:{value:[0,0,0,0,0]},uO:{value:1},uR:{value:new T.Vector4()},uG:{value:new T.Vector4()},uN:{value:ru},uT:{value:0},uC:{value:1},uV:{value:.5},uL:{value:0},uS:{value:sol},uSc:{value:new T.Color()},uNc:{value:new T.Color()},uNd:{value:.002},uH:{value:new T.Color()},uZ:{value:new T.Color()},uE:{value:null},uM:{value:new T.Matrix4()},uY:{value:0},uCam:{value:new T.Vector3()},uFa:{value:Array.from({length:8},()=>new T.Vector4())},uFn:{value:0},uFk:{value:0},uB:{value:1},uQ:{value:MD.tx.espuma}};
+  const U={uAlt:{value:alt},uRv:{value:0},uF:{value:OL.map(()=>0)},uO:{value:1},uR:{value:new T.Vector4()},uG:{value:new T.Vector4()},uN:{value:ru},uT:{value:0},uC:{value:1},uV:{value:.5},uL:{value:0},uS:{value:sol},uSc:{value:new T.Color()},uNc:{value:new T.Color()},uNd:{value:.002},uH:{value:new T.Color()},uZ:{value:new T.Color()},uE:{value:null},uM:{value:new T.Matrix4()},uY:{value:0},uCam:{value:new T.Vector3()},uFa:{value:Array.from({length:8},()=>new T.Vector4())},uFn:{value:0},uFk:{value:0},uB:{value:1},uQ:{value:MD.tx.espuma}};
   let nv=-1,esc=1,W=1,H=1,M=null,mar,rt=null,sac=0;
 
   const mAgua=new T.ShaderMaterial({uniforms:U,defines:{ESPEJO:0},vertexShader:OG+`
@@ -87,7 +88,7 @@ export function VI1(cv,context,nivel,MD){
       vec3 co=mix(ho,are,tr)*li;
       co+=vec3(.02,.17,.15)*uSc*.35*clamp(g.y*.35+.1,0.,.8)*pow(max(dot(-V,normalize(vec3(uS.x,.1,uS.z))),0.)*.6+.4,2.);
       co=mix(co,ci,fr*(1.-.25*uL))+fa*smoothstep(.5,.85,c.z+(b.z-.5)*.6)*.13;
-      vec3 h=normalize(uS+V);co+=uSc*(pow(max(dot(n,h),0.),420.)*7.+pow(max(dot(n,h),0.),60.)*.10)*(1.-uL)*(.2+.8*uB);
+      vec3 h=normalize(uS+V);co+=uSc*(pow(max(dot(n,h),0.),420.)*7.+pow(max(dot(n,h),0.),60.)*.10)*max(0.,1.-uL)*(.2+.8*uB);
       float f1=texture2D(uQ,p*.05+a.xy*.05+w*.004).r,f2=texture2D(uQ,p.yx*.017-w*.003).r,te=.95*f1+.35*f2;
       float es=(1.-smoothstep(0.,1.5+.6*sin(uT*.9+a.z*9.),de2))*smoothstep(.35,.75,te+.25);
       es=max(es,smoothstep(.62,1.05,g.y/(uO*.8+.3)*.8+te*.55-.28)*smoothstep(.5,1.1,uV)*.75);
@@ -115,7 +116,7 @@ export function VI1(cv,context,nivel,MD){
       #include <colorspace_fragment>
     }`});
 
-  const mCol=new T.MeshLambertMaterial({vertexColors:true}),IS=IS1(MD,ru,U.uT),LA=LA1(MD,ru,U.uT);ES.add(IS.Z);
+  const mCol=new T.MeshLambertMaterial({vertexColors:true}),IS=IS1(MD,ru,U.uT),LA=LA1(MD,ru,U.uT),DN=DN1(ru);ES.add(IS.Z,DN.m);
   const FA=m=>{
     const f=m.onBeforeCompile,k='fa'+f;
     m.onBeforeCompile=(s,r)=>{f.call(m,s,r);s.uniforms.uFa=U.uFa;s.uniforms.uFn=U.uFn;s.uniforms.uFk=U.uFk;s.fragmentShader=FG+s.fragmentShader.replace('#include <opaque_fragment>','if(uFn>0)outgoingLight+=diffuseColor.rgb*faro(cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz)*FAC*(.4+.6*max(dot(normal,normalize(vViewPosition)),0.));\n#include <opaque_fragment>');};
@@ -137,7 +138,7 @@ export function VI1(cv,context,nivel,MD){
   const pts=new T.Points(gP,mP);pts.frustumCulled=false;pts.layers.set(1);pts.renderOrder=95;ES.add(pts);
 
   const iB=new T.InstancedMesh(new T.BoxGeometry(.1,.1,2.6),new T.MeshBasicMaterial({color:new T.Color(3,2,.7)}),220),iC=new T.InstancedMesh(new T.IcosahedronGeometry(.27,1),new T.MeshLambertMaterial({color:0x16181a}),40);
-  [mCol,LA.mat,IS.mT,IS.mR,IS.mH].forEach(FA);
+  [mCol,DN.mat,LA.mat,IS.mT,IS.mR,IS.mH].forEach(FA);
   const gBa=PZ().tubo(.5,.5,1.3,0,0,0,'#d9412b',PI/2,0,12).tubo(.53,.53,.14,0,0,.3,'#f4f4f4',PI/2,0,12).tubo(.53,.53,.14,0,0,-.3,'#f4f4f4',PI/2,0,12).fin(),iF=new T.InstancedMesh(gBa,mCol,16);
   for(const i of[iB,iC,iF]){i.frustumCulled=false;ES.add(i);}iB.layers.set(1);
   const LL=1100,lp=new Float32Array(LL*6),q0=AZ(5);for(let i=0;i<LL;i++){const x=q0()*60,y=q0()*34,z=q0()*60;lp.set([x,y,z,x,y,z],i*6);}
@@ -183,6 +184,7 @@ export function VI1(cv,context,nivel,MD){
       for(let i=0;i<n-1;i++)for(let j=0;j<2;j++){const a=i*3+j;ix.push(a,a+3,a+1,a+1,a+3,a+4);}
       g.setIndex(ix);b.es=new T.Mesh(g,mEst);b.es.frustumCulled=false;b.es.layers.set(1);b.es.renderOrder=2;b.et=[];ES.add(b.es);
     },
+    dino(D,t){DN.m.visible=D.on;if(D.on)DN.pose(D,t);},
     nombre:(b,t)=>LA.nombre(b,t),
     quitar(b){ES.remove(b.m,b.es);LA.quita(b);b.es.geometry.dispose();},
     pintar(b,t){
@@ -209,7 +211,7 @@ export function VI1(cv,context,nivel,MD){
     salpica(x,y,z,k=1){for(let i=0,n=(nv?14:8)*k;i<n;i++){const a=Math.random()*2*PI,v=Math.random()*2.6*k;X.chispa(x,y,z,cos(a)*v,3+Math.random()*5*k,sin(a)*v,.5+Math.random()*.4,.5+Math.random()*.7*k,[.85,.93,1],.75);}},
     dibuja(E,B,Q,dt,cam){
       const c=E.c,oc=X.oc=LP(X.oc??c.s,c.s,min(1,dt*2));
-      U.uF.value=E.f;U.uO.value=E.o;U.uR.value.set(E.r.x||0,E.r.z||0,E.r.f,E.r.u||0);U.uG.value.set(E.g.x||0,E.g.z||0,E.g.s||0,E.g.f);
+      U.uF.value=E.f;U.uO.value=E.o;U.uRv.value=E.rv;U.uR.value.set(E.r.x||0,E.r.z||0,E.r.f,E.r.u||0);U.uG.value.set(E.g.x||0,E.g.z||0,E.g.s||0,E.g.f);
       U.uT.value=E.t%TT0;U.uC.value=c.c;U.uV.value=c.v;U.uL.value=c.l;U.uY.value=E.y;
       const y=LP(LP(.46,.15,c.w),.42,oc);sol.set(-.38,y,-.8*(1-.1*c.w)).normalize();
       const h=U.uNc.value.setRGB(.66,.79,.91);h.lerp(co.setRGB(.80,.545,.55),c.w).lerp(co.setRGB(.355,.435,.495),oc).lerp(co.setRGB(.70,.75,.78),c.n*.6*(1-oc*.5));
@@ -233,7 +235,7 @@ export function VI1(cv,context,nivel,MD){
       for(let i=0;i<N;i++){const p=PT[i];if(p.t<=0){ps[i]=0;pc[i*4+3]=0;continue;}p.t-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const f=max(0,p.t/p.t0);pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;pc[i*4]=p.c[0];pc[i*4+1]=p.c[1];pc[i*4+2]=p.c[2];pc[i*4+3]=p.a*f;ps[i]=p.s*(1+p.cr*(1-f));}
       gP.attributes.position.needsUpdate=gP.attributes.c.needsUpdate=gP.attributes.s.needsUpdate=true;
       if((tl-=dt)<0){tl=.35;IS.lod(cam.x,cam.z,nv);}
-      if(Math.abs(oc-ao)>.22||Math.abs(c.w-aw)>.25||Math.abs(c.k-ak)>.19){ao=oc;aw=c.w;ak=c.k;const v=am;am=PM.fromScene(EE,0,1,3000);LA.mat.envMap=LA.ban.envMap=LA.vi.envMap=am.texture;if(v)v.dispose();}
+      if(Math.abs(oc-ao)>.22||Math.abs(c.w-aw)>.25||Math.abs(c.k-ak)>.19){ao=oc;aw=c.w;ak=c.k;const v=am;am=PM.fromScene(EE,0,1,3000);DN.mat.envMap=LA.mat.envMap=LA.ban.envMap=LA.vi.envMap=am.texture;if(v)v.dispose();}
       if(rt){
         C.updateMatrixWorld();CE.position.copy(C.position);CE.position.y*=-1;C.getWorldDirection(v3);v3.y*=-1;CE.up.set(0,1,0);CE.lookAt(v4.copy(CE.position).add(v3));CE.updateMatrixWorld();CE.projectionMatrix.copy(C.projectionMatrix);CE.projectionMatrixInverse.copy(C.projectionMatrixInverse);
         U.uM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(CE.projectionMatrix).multiply(CE.matrixWorldInverse);
@@ -243,7 +245,7 @@ export function VI1(cv,context,nivel,MD){
     },
     sacude(k){sac=min(1.4,max(sac,k));},
     pantalla(x,y,z,o){v3.set(x,y,z).project(C);o.x=(v3.x*.5+.5)*W;o.y=(-v3.y*.5+.5)*H;o.v=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1;return o;},
-    fin(){if(rt)rt.dispose();ES.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.dispose&&o.isInstancedMesh)o.dispose();});IS.fin();LA.fin();if(am)am.dispose();PM.dispose();[mAgua,mEst,mCol,mP,mL,mH,mO,cielo.material,ru,alt].forEach(m=>m.dispose());R.setSize(1,1,false);R.dispose();}
+    fin(){if(rt)rt.dispose();ES.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.dispose&&o.isInstancedMesh)o.dispose();});IS.fin();LA.fin();DN.fin();if(am)am.dispose();PM.dispose();[mAgua,mEst,mCol,mP,mL,mH,mO,cielo.material,ru,alt].forEach(m=>m.dispose());R.setSize(1,1,false);R.dispose();}
   };
   const co=new T.Color(),co3=new T.Vector3(),TT0=600,FL=[],PL=[new T.Plane(new T.Vector3(0,1,0),.4)],NP=[];
   X.nivelar(nivel);

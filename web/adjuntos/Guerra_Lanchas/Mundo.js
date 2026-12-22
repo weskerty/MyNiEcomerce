@@ -1,5 +1,5 @@
 const {sin,cos,sqrt,exp,log,atan2,min,max,floor,abs,PI,round,hypot}=Math;
-export const TM=300,GN=385,GT=640,RE=4.5,TT=600;
+export const TM=300,GN=385,GT=640,RE=4.5,TT=600,DT=150;
 export const CL=(x,a,b)=>min(b,max(a,x));
 export const SM=(a,b,x)=>{const t=CL((x-a)/(b-a),0,1);return t*t*(3-2*t);};
 export const LP=(a,b,t)=>a+(b-a)*t;
@@ -7,21 +7,22 @@ export const HA=s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.
 export const AZ=s=>()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296;};
 export const AN=a=>atan2(sin(a),cos(a));
 
-export const OL=[[.3,46,.42],[-.45,31,.28],[.95,19,.16],[-1.2,12,.09],[1.9,7.3,.05]].map(([a,l,h])=>{
+export const OL=[[.3,46,.42],[-.45,31,.28],[.95,19,.16],[-1.2,12,.09],[1.9,7.3,.05],[2.5,27,.3,1],[-2.15,17,.24,1],[1.45,10.5,.13,1]].map(([a,l,h,e])=>{
   const k=2*PI/l,w=round(sqrt(9.8*k)*TT/(2*PI))*2*PI/TT;
-  return{x:sin(a)*k,z:cos(a)*k,w,h};
+  return{x:sin(a)*k,z:cos(a)*k,w,h,e};
 });
 
 const TI={
   despejado:{v:.35,c:1.5,s:0,l:0,n:0,w:0,k:0},
   viento:{v:.85,c:1.1,s:.15,l:0,n:.05,w:0,k:0},
   atardecer:{v:.3,c:1.25,s:0,l:0,n:.1,w:1,k:0},
-  lluvia:{v:.7,c:.8,s:.62,l:.65,n:.3,w:0,k:0},
-  tormenta:{v:1.4,c:.5,s:1,l:1,n:.35,w:0,k:0},
+  lluvia:{v:.7,c:.8,s:.62,l:.65,n:.3,w:0,k:0,r:.15},
+  tormenta:{v:1.4,c:.5,s:1,l:1,n:.35,w:0,k:0,r:.45},
+  temporal:{v:1.65,c:.5,s:1,l:1.25,n:.3,w:0,k:.8,r:1},
   niebla:{v:.12,c:.95,s:.3,l:0,n:1,w:0,k:0},
   noche:{v:.3,c:.9,s:.12,l:0,n:.12,w:0,k:1}
 };
-const TN=['despejado','viento','despejado','atardecer','lluvia','tormenta','niebla','noche'];
+const TN=['despejado','viento','despejado','atardecer','lluvia','tormenta','niebla','noche','temporal'];
 
 export function MU1(sem){
   const r=AZ(HA('mapa'+sem)),ruido=Float32Array.from({length:4096},()=>r()*2-1);
@@ -67,11 +68,11 @@ export function MU1(sem){
 
   const bl=k=>{
     const q=AZ(HA(sem+'c'+k)),t=TN[floor(q()*TN.length)],o=TI[t];
-    return{t,v:o.v*(.75+.5*q()),c:o.c*(.8+.4*q()),s:o.s,l:o.l,n:o.n*(.8+.3*q()),w:o.w,k:o.k};
+    return{t,v:o.v*(.75+.5*q()),c:o.c*(.8+.4*q()),s:o.s,l:o.l,n:o.n*(.8+.3*q()),w:o.w,k:o.k,r:o.r||0};
   };
   M.clima=t=>{
     const k=floor(t/80),f=SM(0,22,t-k*80),a=bl(k-1),b=bl(k),o={t:b.t};
-    for(const i of 'vcslnwk')o[i]=LP(a[i],b[i],f);
+    for(const i of 'vcslnwkr')o[i]=LP(a[i],b[i],f);
     return o;
   };
   const RC=new Map();
@@ -85,14 +86,21 @@ export function MU1(sem){
     RC.set(k,o);return o;
   };
   const ola=k=>{const q=AZ(HA(sem+'o'+k));return q()<.55?{i:k*230+20+q()*150,a:q()*2*PI}:null;};
+  const DC=new Map(),din=k=>{
+    if(DC.has(k))return DC.get(k);
+    const q=AZ(HA(sem+'d'+k));let o=null;for(let n=0;n<200&&!o;n++){const x=(q()*2-1)*200,z=(q()*2-1)*200,R=n<120?28:18;if(hondo(x,z,R,-6)&&hondo(x,z,R/2,-6))o={x,z};}
+    if(o){o.i=k*600+30+q()*400;o.a=q()*2*PI;}DC.set(k,o);return o;
+  };
   M.estado=(t,o)=>{
-    o=o||{f:[],r:{},g:{}};
+    o=o||{f:[],r:{},g:{},d:{}};
     o.t=t;o.c=M.clima(t);
-    o.o=.22+1.25*o.c.v**1.15;
+    o.o=.22+1.25*o.c.v**1.15;o.rv=o.c.r*(.72+.28*sin(t*.31)*sin(t*.173+1));
     OL.forEach((w,i)=>{o.f[i]=(w.w*(t%TT))%(2*PI);});
     const r=o.r,q=rem(floor(t/140)),u=q?t-q.i:-99;
     r.f=0;r.av=false;
     if(q&&u>-6&&u<62){r.x=q.x;r.z=q.z;r.u=max(0,u);r.f=SM(0,9,u)*(1-SM(53,62,u));r.av=u<9;r.k=q.i;}
+    const d=o.d,h=din(floor(t/600)),e=h?t-h.i:-99;
+    d.k=0;d.f=0;if(h&&e>-7&&e<DT){d.k=h.i;d.x=h.x;d.z=h.z;d.a=h.a;d.u=e;d.f=SM(0,5,e)*(1-SM(DT-6,DT,e));}
     const g=o.g,w=ola(floor(t/230)),v=w?t-w.i:-99;
     g.f=0;g.av=false;
     if(w&&v>-6&&v<42){g.x=sin(w.a);g.z=cos(w.a);g.s=-420+20*max(0,v);g.f=SM(0,3,v)*(1-SM(38,42,v));g.av=v<9;g.k=w.i;}
@@ -102,7 +110,7 @@ export function MU1(sem){
   };
   M.agua=(x,z,E)=>{
     const p=alt(x,z),am=.12+.88*SM(.2,6,-p);let y=0;
-    for(let i=0;i<OL.length;i++){const w=OL[i];y+=w.h*sin(x*w.x+z*w.z-E.f[i]);}
+    for(let i=0;i<OL.length;i++){const w=OL[i];y+=(w.e?w.h*E.rv:w.h)*sin(x*w.x+z*w.z-E.f[i]);}
     y*=E.o*am;
     const g=E.g;if(g.f>0){const d=(x*g.x+z*g.z-g.s)/12;y+=g.f*6.5*exp(-d*d)*am;}
     const r=E.r;

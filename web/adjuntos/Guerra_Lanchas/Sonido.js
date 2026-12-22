@@ -27,6 +27,7 @@ export function SN1(){
     junta(){nota(.16,.12,520,780,'triangle');nota(.16,.2,780,1040,'triangle',.1);},
     punto(){[523,659,784].forEach((f,i)=>nota(.16,.22,f,f,'triangle',i*.09));},
     alarma(){[0,.35,.7].forEach(d=>nota(.13,.28,620,430,'square',d));},
+    rugido(d){const v=1.5*at(d*.45);soplo(v*.7,1.5,520,130,'bandpass');nota(v*.4,1.5,115,42,'sawtooth');nota(v*.3,1.3,171,58,'square',.05);},
     trueno(){soplo(.75,2.6,420,40);},
     pausa(h){if(A)h?A.suspend():A.resume();},
     get salida(){return A&&{c:A,g:G};},
