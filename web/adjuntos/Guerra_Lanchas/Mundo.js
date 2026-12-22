@@ -13,16 +13,16 @@ export const OL=[[.3,46,.42],[-.45,31,.28],[.95,19,.16],[-1.2,12,.09],[1.9,7.3,.
 });
 
 const TI={
-  despejado:{v:.35,c:1.5,s:0,l:0,n:0,w:0,k:0},
-  viento:{v:.85,c:1.1,s:.15,l:0,n:.05,w:0,k:0},
-  atardecer:{v:.3,c:1.25,s:0,l:0,n:.1,w:1,k:0},
-  lluvia:{v:.7,c:.8,s:.62,l:.65,n:.3,w:0,k:0,r:.15},
-  tormenta:{v:1.4,c:.5,s:1,l:1,n:.35,w:0,k:0,r:.45},
-  temporal:{v:1.65,c:.5,s:1,l:1.25,n:.3,w:0,k:.8,r:1},
-  niebla:{v:.12,c:.95,s:.3,l:0,n:1,w:0,k:0},
-  noche:{v:.3,c:.9,s:.12,l:0,n:.12,w:0,k:1}
+  despejado:{v:.35,c:1.5,s:0,l:0,w:0,k:0},
+  viento:{v:.85,c:1.1,s:.15,l:0,w:0,k:0},
+  atardecer:{v:.3,c:1.25,s:0,l:0,w:1,k:0},
+  lluvia:{v:.7,c:.8,s:.62,l:.65,w:0,k:0,r:.15},
+  tormenta:{v:1.4,c:.5,s:1,l:1,w:0,k:0,r:.45},
+  temporal:{v:1.65,c:.5,s:1,l:1.25,w:0,k:.8,r:1},
+  nublado:{v:.5,c:.6,s:.7,l:0,w:0,k:0},
+  noche:{v:.3,c:.9,s:.12,l:0,w:0,k:1}
 };
-const TN=['despejado','viento','despejado','atardecer','lluvia','tormenta','niebla','noche','temporal'];
+const TN=['despejado','viento','despejado','atardecer','lluvia','tormenta','nublado','noche','temporal'];
 
 export function MU1(sem){
   const r=AZ(HA('mapa'+sem)),ruido=Float32Array.from({length:4096},()=>r()*2-1);
@@ -68,11 +68,11 @@ export function MU1(sem){
 
   const bl=k=>{
     const q=AZ(HA(sem+'c'+k)),t=TN[floor(q()*TN.length)],o=TI[t];
-    return{t,v:o.v*(.75+.5*q()),c:o.c*(.8+.4*q()),s:o.s,l:o.l,n:o.n*(.8+.3*q()),w:o.w,k:o.k,r:o.r||0};
+    return{t,v:o.v*(.75+.5*q()),c:o.c*(.8+.4*q()),s:o.s,l:o.l,w:o.w,k:o.k,r:o.r||0};
   };
   M.clima=t=>{
     const k=floor(t/80),f=SM(0,22,t-k*80),a=bl(k-1),b=bl(k),o={t:b.t};
-    for(const i of 'vcslnwkr')o[i]=LP(a[i],b[i],f);
+    for(const i of 'vcslwkr')o[i]=LP(a[i],b[i],f);
     return o;
   };
   const RC=new Map();

@@ -29,15 +29,15 @@ export function TN1(M){
   return{m,mat,mU,
     pose(D,t,d,nv){
       m.geometry=d<(nv?70:35)?M.g.tirano:M.g.tirano2;
-      const s=min(1,abs(D.v)/12),a=D.mb,q=a>0?SM(0,.45,a)*(1-SM(.5,.68,a)):0,e=a>0?SM(.5,.68,a)*(1-SM(.85,1.35,a)):0,r=t*(1.7+s*1.8),mu=D.mu||0,R=(i,x,y=0,z=0)=>h[i].rotation.set(x,y,z);
-      m.position.set(D.x,D.y+.75,D.z);m.rotation.set(-.6+.12*s+.05*sin(r*.5)+.25*e+mu*.9,D.yaw,.05*sin(r*.6)+mu*1.3);
-      R(5,-.08*q+.1*e+.02*sin(r*.5),D.ca*.12);
-      R(6,.12-.3*q+.18*e,D.ca*.22);R(7,.14-.22*q+.12*e,D.ca*.24+.04*sin(r*.4));R(8,.2+.2*q-.05*e+.04*sin(r*.45),D.ca*.24);
+      const s=min(1,abs(D.v)/12),a=D.mb,q=a>0?SM(0,.45,a)*(1-SM(.5,.68,a))*D.mk:0,e=a>0?SM(.5,.68,a)*(1-SM(.85,1.35,a))*D.mk:0,r=t*(1.7+s*1.8),mu=D.mu||0,R=(i,x,y=0,z=0)=>h[i].rotation.set(x,y,z);
+      m.position.set(D.x,D.y+.75,D.z);m.rotation.set(-.6+.12*s+.05*sin(r*.5)+.25*e+mu*.9,D.yaw,.05*sin(r*.6)-D.gi*.18+mu*1.3);
+      R(5,-.08*q+.1*e+.02*sin(r*.5),D.ca*.42,-D.ca*.1);
+      R(6,.12-.3*q+.18*e,D.ca*.2);R(7,.14-.22*q+.12*e,D.ca*.2+.04*sin(r*.4));R(8,.2+.2*q-.05*e+.04*sin(r*.45),D.ca*.18);
       R(9,-.42+.04*sin(r*.5)+.5*q+.42*e*(1-SM(.68,.78,a))-.1*SM(.68,.78,a)*e+(D.fi?.25:0)+mu*.35);
-      for(let i=0;i<4;i++)R(i,.13,(.1+.1*s)*sin(r-(3-i)*.8+PI));
-      for(const[o,l]of[[10,1],[14,-1]]){const f=r*1.15+(l>0?0:PI);R(o,.35+.5*sin(f),0,l*.08);R(o+1,.45+.45*sin(f-1.1));R(o+2,.5+.3*sin(f-1.8));R(o+3,-.55+.05*sin(r+l),l*.12,l*.32);}
+      for(let i=0;i<4;i++)R(i,.13,(.1+.1*s)*sin(r-(3-i)*.8+PI)+D.gi*.12-D.ca*.08);
+      for(const[o,l]of[[10,1],[14,-1]]){const f=r*1.15+(l>0?0:PI);R(o,.35+.5*sin(f),0,l*.08);R(o+1,.45+.45*sin(f-1.1));R(o+2,.5+.3*sin(f-1.8));R(o+3,-.55+.05*sin(r+l)-.5*D.al-(D.fi?Math.random()*.06:0),l*.12,l*.32);}
       m.updateMatrixWorld(true);
-      D.ma=uz.map((g,i)=>{g.parent.getWorldQuaternion(q0);eu.set(-(D.ap||0)+(mu?.9:0)-(D.fi?Math.random()*.05:0),D.yaw+(D.ay??D.ca)+(i?-.03:.03),0);g.quaternion.copy(q0.invert()).multiply(new T.Quaternion().setFromEuler(eu));g.updateMatrixWorld(true);v.set(0,.2,1.95).applyMatrix4(g.matrixWorld);return[v.x,v.y,v.z];});
+      D.ma=uz.map((g,i)=>{g.parent.getWorldQuaternion(q0);eu.set(-(D.ap||0)+(mu?.9:0)-(D.fi?Math.random()*.05:0),D.yaw+D.ay+(i?-.03:.03),0);g.quaternion.copy(q0.invert()).multiply(new T.Quaternion().setFromEuler(eu));g.updateMatrixWorld(true);v.set(0,.2,1.95).applyMatrix4(g.matrixWorld);return[v.x,v.y,v.z];});
       D.pt=PT.map(([b,k,c])=>{v.setFromMatrixPosition(h[b].matrixWorld);return[v.x,v.y,v.z,k,!!c];});
       v.set(0,-.2,2.2).applyMatrix4(h[8].matrixWorld);D.pt.push([v.x,v.y,v.z,1.4]);
     },

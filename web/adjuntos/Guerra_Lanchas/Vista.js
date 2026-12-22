@@ -216,14 +216,14 @@ export function VI1(cv,context,nivel,MD){
       U.uF.value=E.f;U.uO.value=E.o;U.uRv.value=E.rv;U.uR.value.set(E.r.x||0,E.r.z||0,E.r.f,E.r.u||0);U.uG.value.set(E.g.x||0,E.g.z||0,E.g.s||0,E.g.f);
       U.uT.value=E.t%TT0;U.uC.value=c.c;U.uV.value=c.v;U.uL.value=c.l;U.uY.value=E.y;
       const y=LP(LP(.46,.15,c.w),.42,oc);sol.set(-.38,y,-.8*(1-.1*c.w)).normalize();
-      const h=U.uNc.value.setRGB(.66,.79,.91);h.lerp(co.setRGB(.80,.545,.55),c.w).lerp(co.setRGB(.355,.435,.495),oc).lerp(co.setRGB(.70,.75,.78),c.n*.6*(1-oc*.5));
+      const h=U.uNc.value.setRGB(.66,.79,.91);h.lerp(co.setRGB(.80,.545,.55),c.w).lerp(co.setRGB(.355,.435,.495),oc);
       U.uH.value.copy(h);U.uZ.value.setRGB(.13,.29,.56).lerp(co.setRGB(.24,.27,.45),c.w).lerp(co.setRGB(.15,.185,.24),oc);
       U.uSc.value.setRGB(3,2.75,2.3).lerp(co.setRGB(3.2,1.55,.7),c.w).multiplyScalar(1-.86*oc).lerp(co.setRGB(.07,.1,.17),c.k);
       h.lerp(co.setRGB(.0075,.0145,.034),c.k);U.uH.value.copy(h);U.uZ.value.lerp(co.setRGB(.003,.007,.02),c.k);cu.night.value=c.k;U.uB.value=1-.94*c.k;
       U.uFk.value=SM(.25,.8,c.k);const cp=C.position;FL.sort((a,b)=>hypot(a.x-cp.x,a.z-cp.z)-hypot(b.x-cp.x,b.z-cp.z));const nf=c.k>.25?min(FL.length,nv?8:4):0;U.uFn.value=nf;for(let i=0;i<nf;i++){const b=FL[i],s=sin(b.yaw),d=cos(b.yaw);U.uFa.value[i].set(b.x+s*3.9,b.z+d*3.9,s,d);}FL.length=0;
-      U.uNd.value=.0017+.0105*c.n**1.3+.0022*c.l+.0052*c.k;ES.fog.color.copy(h).lerp(co.setRGB(.02,.031,.056),c.k*.95);ES.fog.density=U.uNd.value;
+      U.uNd.value=.0008;ES.fog.color.copy(h).lerp(co.setRGB(.02,.031,.056),c.k*.95);ES.fog.density=U.uNd.value;
       LS.color.copy(U.uSc.value).multiplyScalar(1.15);LS.intensity=1;LH.intensity=(1.35-.35*oc)*(1-.93*c.k)+E.y*3;LH.color.copy(h).lerp(co.setRGB(1,1,1),.3).lerp(co.setRGB(.5,.68,1),c.k);
-      cu.clock.value=E.t%7200;cu.warm.value=Math.round(c.w*50)/50;cu.storm.value=Math.round(oc*50)/50;cu.haze.value=Math.round((1+c.n)*20)/20;
+      cu.clock.value=E.t%7200;cu.warm.value=Math.round(c.w*50)/50;cu.storm.value=Math.round(oc*50)/50;
       R.toneMappingExposure=1+E.y*.8;
       sac=max(0,sac-dt*1.6);const j=sac*sac;
       C.position.set(cam.x+(Math.random()-.5)*j,cam.y+(Math.random()-.5)*j,cam.z+(Math.random()-.5)*j);C.lookAt(cam.ax,cam.ay,cam.az);

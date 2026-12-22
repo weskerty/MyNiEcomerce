@@ -17,7 +17,7 @@ export function SN1(){
     },
     ambiente(E,b,r,j){
       if(!A)return;const t=A.currentTime,v=b&&!b.muerto?Math.abs(b.v):0;
-      mo.frequency.setTargetAtTime(38+v*4.2+(b?.tu?22:0),t,.12);mf.frequency.setTargetAtTime(210+v*26,t,.15);mg.gain.setTargetAtTime(j&&b&&!b.muerto?.05+min(.09,v*.006):0,t,.15);
+      mo.frequency.setTargetAtTime(38+v*4.2+(b?.tu?22:0),t,.12);mf.frequency.setTargetAtTime(210+v*26,t,.15);mg.gain.setTargetAtTime(j&&b&&b.tu&&!b.muerto?.05+min(.09,v*.006):0,t,.15);
       ll.g.gain.setTargetAtTime(E.c.l*.11,t,.6);vi.g.gain.setTargetAtTime(.025+E.c.v*.07+v*.002,t,.5);rg.g.gain.setTargetAtTime(r*.9+E.g.f*.25,t,.4);
     },
     tiro(d){const n=performance.now();if(n-ut<35)return;ut=n;soplo(.3*at(d),.09,2400,500,'bandpass');nota(.12*at(d),.06,190,70,'square');},
