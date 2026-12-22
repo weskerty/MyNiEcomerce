@@ -1,6 +1,6 @@
 import{SL_N1,SL_R1,SL_PV,SL_NW,SL_AV}from'./Salas.js';
 import*as Z from'./Zonas.js';
-import{CZ1}from'./Capas.js';
+import{CZ1}from'./Atras.js';
 
 const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=10,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
 const Z0=Object.keys(Z.ZP)[0],LK=Object.keys(Z.ZP).filter(k=>k.length>2);
