@@ -208,7 +208,7 @@ export async function LN1(J){
   LO(J,'contextmenu',e=>e.preventDefault());
   LO(cv,'pointerdown',e=>{
     if(modo!=='juego')return;
-    if(e.pointerType==='mouse'){e.preventDefault();H.in?.blur();if(!AT()&&!RT.n)return agarra();if(e.button===0)RT.f=1;else if(e.button===2)RT.t=1;return;}
+    if(e.pointerType==='mouse'){e.preventDefault();H.in?.blur();if(!AT()){agarra();if(!RT.n)return;}if(e.button===0)RT.f=1;else if(e.button===2)RT.t=1;return;}
     RT.id=e.pointerId;RT.x=e.clientX;RT.y=e.clientY;cv.setPointerCapture(e.pointerId);
   });
   LO(document,'mousedown',e=>{if(!AT()||modo!=='juego')return;if(e.button===0)RT.f=1;else if(e.button===2)RT.t=1;});
