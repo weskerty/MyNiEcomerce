@@ -1,7 +1,7 @@
 import * as T from '../../js/lib/Three/three.module.min.js';
 import{atmosphere}from'./Cielo.js';
 import{MD1,PZ,LA1,IS1}from'./Modelos.js';
-import{OL,GN,GT,TM,RE,CL,SM,LP,AZ}from'./Mundo.js';
+import{OL,GN,GT,RE,CL,SM,LP,AZ}from'./Mundo.js';
 export{MD1};
 const{sin,cos,PI,max,min,hypot,floor}=Math,F=x=>{const s=String(+x.toFixed(6));return/[.e]/.test(s)?s:s+'.';};
 export const CO=['#e23b3b','#f2a81d','#38b24a','#9b5de5','#f15bb5','#2f6fde','#ff7b29','#19b5a5'];
@@ -110,7 +110,7 @@ export function VI1(cv,context,nivel,MD){
       #include <colorspace_fragment>
     }`});
 
-  const mCol=new T.MeshLambertMaterial({vertexColors:true}),IS=IS1(MD,ru,U.uT),LA=LA1(MD,ru);ES.add(IS.Z);
+  const mCol=new T.MeshLambertMaterial({vertexColors:true}),IS=IS1(MD,ru,U.uT),LA=LA1(MD,ru,U.uT);ES.add(IS.Z);
   const EE=new T.Scene(),ce=new T.Mesh(cielo.geometry,cielo.material),PM=new T.PMREMGenerator(R);EE.add(ce);let am=null,ao=-9,aw=-9,tl=0;
 
   const N=700,pp=new Float32Array(N*3),pc=new Float32Array(N*4),ps=new Float32Array(N),PT=Array.from({length:N},()=>({t:0}));let ip=0;
@@ -123,9 +123,8 @@ export function VI1(cv,context,nivel,MD){
   const pts=new T.Points(gP,mP);pts.frustumCulled=false;pts.layers.set(1);pts.renderOrder=95;ES.add(pts);
 
   const iB=new T.InstancedMesh(new T.BoxGeometry(.1,.1,2.6),new T.MeshBasicMaterial({color:new T.Color(3,2,.7)}),220),iC=new T.InstancedMesh(new T.IcosahedronGeometry(.27,1),new T.MeshLambertMaterial({color:0x16181a}),40);
-  const gBa=PZ().tubo(.5,.5,1.3,0,0,0,'#d9412b',PI/2,0,12).tubo(.53,.53,.14,0,0,.3,'#f4f4f4',PI/2,0,12).tubo(.53,.53,.14,0,0,-.3,'#f4f4f4',PI/2,0,12).fin(),iF=new T.InstancedMesh(gBa,mCol,12);
-  const gBo=PZ().tubo(.5,.7,1,0,.2,0,'#e4572e',0,0,8).tubo(.1,.3,1.6,0,1.4,0,'#f5f5f5',0,0,6).fin(),nB=48,iO=new T.InstancedMesh(gBo,mCol,nB);
-  for(const i of[iB,iC,iF,iO]){i.frustumCulled=false;ES.add(i);}iB.layers.set(1);
+  const gBa=PZ().tubo(.5,.5,1.3,0,0,0,'#d9412b',PI/2,0,12).tubo(.53,.53,.14,0,0,.3,'#f4f4f4',PI/2,0,12).tubo(.53,.53,.14,0,0,-.3,'#f4f4f4',PI/2,0,12).fin(),iF=new T.InstancedMesh(gBa,mCol,16);
+  for(const i of[iB,iC,iF]){i.frustumCulled=false;ES.add(i);}iB.layers.set(1);
   const LL=1100,lp=new Float32Array(LL*6),q0=AZ(5);for(let i=0;i<LL;i++){const x=q0()*60,y=q0()*34,z=q0()*60;lp.set([x,y,z,x,y,z],i*6);}
   const la=new Float32Array(LL*2);for(let i=0;i<LL;i++)la[i*2+1]=1;
   const gL2=new T.BufferGeometry();gL2.setAttribute('position',new T.BufferAttribute(lp,3));gL2.setAttribute('k',new T.BufferAttribute(la,1));
@@ -168,7 +167,8 @@ export function VI1(cv,context,nivel,MD){
       for(let i=0;i<n-1;i++)for(let j=0;j<2;j++){const a=i*3+j;ix.push(a,a+3,a+1,a+1,a+3,a+4);}
       g.setIndex(ix);b.es=new T.Mesh(g,mEst);b.es.frustumCulled=false;b.es.layers.set(1);b.es.renderOrder=2;b.et=[];ES.add(b.es);
     },
-    quitar(b){ES.remove(b.m,b.es);b.es.geometry.dispose();},
+    nombre:(b,t)=>LA.nombre(b,t),
+    quitar(b){ES.remove(b.m,b.es);LA.quita(b);b.es.geometry.dispose();},
     pintar(b,t){
       b.m.position.set(b.x,b.y-.05,b.z);b.gt.rotation.y=b.ay||0;b.gc.rotation.x=-(b.ap||0);LA.lod(b,hypot(b.x-C.position.x,b.z-C.position.z),nv);b.m.rotation.set(b.pi||0,b.yaw,b.ro||0);
       b.m.visible=!b.muerto&&!b.fuera&&(!b.inv||(t*8|0)%2===0);
@@ -211,7 +211,6 @@ export function VI1(cv,context,nivel,MD){
       for(const q of Q){v3.set(q.x,q.y,q.z);if(q.k){if(b<40)iC.setMatrixAt(b++,m4.makeTranslation(q.x,q.y,q.z));}else if(a<220){qt.setFromUnitVectors(v4.set(0,0,1),co3.set(q.vx,q.vy,q.vz).normalize());iB.setMatrixAt(a++,m4.compose(v3,qt,uno));}}
       iB.count=a;iC.count=b;iB.instanceMatrix.needsUpdate=iC.instanceMatrix.needsUpdate=true;
       B.forEach((o,i)=>{const y=M.agua(o.x,o.z,E);eu.set(.2*sin(E.t%600*1.7+i),i,.25*sin(E.t%600*1.3+i*2));iF.setMatrixAt(i,m4.compose(v3.set(o.x,y+.15,o.z),qt.setFromEuler(eu),v4.setScalar(o.v?1.25:0)));});iF.count=B.length;iF.instanceMatrix.needsUpdate=true;
-      for(let i=0;i<nB;i++){const w=i/nB*2*PI,x=cos(w)*(TM-10),z=sin(w)*(TM-10);iO.setMatrixAt(i,m4.makeTranslation(x,M.agua(x,z,E),z));}iO.instanceMatrix.needsUpdate=true;
       for(let i=0;i<N;i++){const p=PT[i];if(p.t<=0){ps[i]=0;pc[i*4+3]=0;continue;}p.t-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const f=max(0,p.t/p.t0);pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;pc[i*4]=p.c[0];pc[i*4+1]=p.c[1];pc[i*4+2]=p.c[2];pc[i*4+3]=p.a*f;ps[i]=p.s*(1+p.cr*(1-f));}
       gP.attributes.position.needsUpdate=gP.attributes.c.needsUpdate=gP.attributes.s.needsUpdate=true;
       if((tl-=dt)<0){tl=.35;IS.lod(cam.x,cam.z,nv);}

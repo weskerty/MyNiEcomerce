@@ -31,10 +31,15 @@ export function MU1(sem){
   };
   const islas=[];
   for(let i=0;i<900&&islas.length<17;i++){
-    const ch=islas.length>10,R=ch?9+r()*7:26+r()*34,x=(r()*2-1)*(TM-R-22),z=(r()*2-1)*(TM-R-22);
+    const ch=islas.length>10||i>350,R=ch?9+r()*7:26+r()*34,ga=r()*2*PI,gd=sqrt(r())*(TM-R-32),x=cos(ga)*gd,z=sin(ga)*gd;
     if(islas.every(q=>hypot(q.x-x,q.z-z)>q.r+R+(ch?26:44)))islas.push({x,z,r:R,h:ch?2.5+r()*3:9+r()*18,f:r()*99,c:!ch&&r()<.5});
   }
-  const G=new Float32Array(GN*GN),P=GT/(GN-1);
+  const G=new Float32Array(GN*GN),P=GT/(GN-1),PL=y=>y*(.22+.78*SM(0,6,abs(y)));
+  const borde=(x,z)=>{
+    const e=hypot(x,z)-TM+6-15*NO(x*.021+7,z*.021);if(e<-32)return-99;if(e<0)return e*.46;
+    const c=1-abs(NO(x*.011,z*.011)),k=1-abs(NO(x*.034+5,z*.034));
+    return e*.1+SM(4,60,e)*(9+15*k*k+5*NO(x*.09,z*.09))+SM(35,330,e)*(20+84*c*c*(.7+.5*NO(x*.005+3,z*.005))+17*k*k);
+  };
   for(let j=0;j<GN;j++)for(let i=0;i<GN;i++){
     const x=i*P-GT/2,z=j*P-GT/2;
     const b=-15+3*NO(x*.02,z*.02);let y=b;
@@ -47,15 +52,17 @@ export function MU1(sem){
       const e=1-abs(NO(x*.055+q.f,z*.055));
       y=max(y,b+(q.h-b)*f+f*q.h*(.16*NO(x*.09,z*.09)+.26*(e*e-.4)+.05*NO(x*.23,z*.23)));
     }
-    G[i+j*GN]=y*(.22+.78*SM(0,6,abs(y)));
+    G[i+j*GN]=PL(max(y,borde(x,z)));
   }
+  const mon=(x,z)=>PL(max(-15,borde(x,z)));
   const alt=(x,z)=>{
+    if(abs(x)>GT/2-2||abs(z)>GT/2-2)return mon(x,z);
     x=CL((x+GT/2)/P,0,GN-1.001);z=CL((z+GT/2)/P,0,GN-1.001);
     const i=x|0,j=z|0,k=i+j*GN;x-=i;z-=j;
     return LP(LP(G[k],G[k+1],x),LP(G[k+GN],G[k+GN+1],x),z);
   };
   const hondo=(x,z,R,m)=>{for(let i=0;i<10;i++){const a=i*PI/5;if(alt(x+cos(a)*R,z+sin(a)*R)>m)return false;}return alt(x,z)<m;};
-  const M={sem,G,islas,alt,hondo,NO};
+  const M={sem,G,islas,alt,mon,hondo,NO};
 
   const bl=k=>{
     const q=AZ(HA(sem+'c'+k)),t=TN[floor(q()*TN.length)],o=TI[t];
@@ -121,7 +128,7 @@ export function MU1(sem){
     const g=E.g;
     if(g.f>0){const d=(x*g.x+z*g.z-g.s-5)/13,p=9*g.f*exp(-d*d);o.x+=g.x*p;o.z+=g.z*p;}
     const d=hypot(x,z);
-    if(d>TM-14){const p=min(26,(d-TM+14)*.9);o.x-=x/d*p;o.z-=z/d*p;}
+    if(d>TM+12){const p=min(26,(d-TM-12)*.9);o.x-=x/d*p;o.z-=z/d*p;}
   };
   M.lugar=(q,ev,E)=>{
     let m=null,b=-1;
