@@ -1,0 +1,40 @@
+{
+ "name": "Che😻Agana",
+ "subtitle": "Che😻Agana.com",
+ "iconURL": "https://cheagana.com/web/recursos/iconos/ICON-APP.png",
+ "website": "https://cheagana.com",
+ "tintColor": "#2E7D32",
+ "apps": [
+  {
+   "name": "Che😻Agana",
+   "bundleIdentifier": "com.cheagana",
+   "developerName": "Che Agana",
+   "subtitle": "Sin gastar saldo y con apps mas rapidas",
+   "localizedDescription": "Sin gastar saldo y con apps mas rapidas y con mas funciones.",
+   "iconURL": "https://cheagana.com/web/recursos/iconos/ICON-APP.png",
+   "category": "utilities",
+   "versions": [
+    {
+     "version": "2.20",
+     "buildVersion": "20",
+     "date": "2026-12-22",
+     "downloadURL": "https://github.com/weskerty/InfoWeb/releases/download/v2.20/CheAgana.ipa",
+     "size": 29441987,
+     "minOSVersion": "16.0"
+    }
+   ],
+   "appPermissions": {
+    "entitlements": [
+     "com.apple.security.application-groups"
+    ],
+    "privacy": {
+     "NSCameraUsageDescription": "Para usar la camara en las apps de cheagana.com",
+     "NSMicrophoneUsageDescription": "Para usar el microfono en las apps de cheagana.com",
+     "NSLocationWhenInUseUsageDescription": "Para mostrar lo que esta cerca tuyo",
+     "NSPhotoLibraryAddUsageDescription": "Para guardar fotos y videos",
+     "NSLocalNetworkUsageDescription": "Para conectar directo con equipos de tu red"
+    }
+   }
+  }
+ ]
+}
