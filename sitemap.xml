@@ -191,6 +191,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cheagana.com/A/Musica</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cheagana.com/A/Recortar_Estados_Divide_Videos_para_que_entren_en</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
