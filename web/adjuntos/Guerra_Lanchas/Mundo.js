@@ -89,7 +89,7 @@ export function MU1(sem){
   const DC=new Map(),din=k=>{
     if(DC.has(k))return DC.get(k);
     const q=AZ(HA(sem+'d'+k));let o=null;for(let n=0;n<200&&!o;n++){const x=(q()*2-1)*200,z=(q()*2-1)*200,R=n<120?28:18;if(hondo(x,z,R,-6)&&hondo(x,z,R/2,-6))o={x,z};}
-    if(o){o.i=k*600+30+q()*400;o.a=q()*2*PI;}DC.set(k,o);return o;
+    if(o){o.i=k*600+30+q()*400;o.a=q()*2*PI;o.g=(k+HA(sem))&1;}DC.set(k,o);return o;
   };
   M.estado=(t,o)=>{
     o=o||{f:[],r:{},g:{},d:{}};
@@ -100,7 +100,7 @@ export function MU1(sem){
     r.f=0;r.av=false;
     if(q&&u>-6&&u<62){r.x=q.x;r.z=q.z;r.u=max(0,u);r.f=SM(0,9,u)*(1-SM(53,62,u));r.av=u<9;r.k=q.i;}
     const d=o.d,h=din(floor(t/600)),e=h?t-h.i:-99;
-    d.k=0;d.f=0;if(h&&e>-7&&e<DT){d.k=h.i;d.x=h.x;d.z=h.z;d.a=h.a;d.u=e;d.f=SM(0,5,e)*(1-SM(DT-6,DT,e));}
+    d.k=0;d.f=0;if(h&&e>-7&&e<DT){d.k=h.i;d.x=h.x;d.z=h.z;d.a=h.a;d.g=h.g;d.u=e;d.f=SM(0,5,e)*(1-SM(DT-6,DT,e));}
     const g=o.g,w=ola(floor(t/230)),v=w?t-w.i:-99;
     g.f=0;g.av=false;
     if(w&&v>-6&&v<42){g.x=sin(w.a);g.z=cos(w.a);g.s=-420+20*max(0,v);g.f=SM(0,3,v)*(1-SM(38,42,v));g.av=v<9;g.k=w.i;}

@@ -1,9 +1,10 @@
 import * as T from '../../js/lib/Three/three.module.min.js';
 import{atmosphere}from'./Cielo.js';
-import{MD1,PZ,LA1,IS1}from'./Modelos.js';
+import{TN1}from'./Tirano.js';
+import{MD1,MD2,PZ,LA1,IS1}from'./Modelos.js';
 import{DN1}from'./Dino.js';
 import{OL,GN,GT,RE,CL,SM,LP,AZ}from'./Mundo.js';
-export{MD1};
+export{MD1,MD2};
 const{sin,cos,PI,max,min,hypot,floor}=Math,F=x=>{const s=String(+x.toFixed(6));return/[.e]/.test(s)?s:s+'.';};
 export const CO=['#e23b3b','#f2a81d','#38b24a','#9b5de5','#f15bb5','#2f6fde','#ff7b29','#19b5a5'];
 const NV=[{r:[72,96],e:0,p:1,a:0,s:0},{r:[112,150],e:384,p:1.35,a:1,s:0},{r:[150,208],e:640,p:1.75,a:1,s:1536}];
@@ -117,7 +118,7 @@ export function VI1(cv,context,nivel,MD){
     }`});
 
   const mCol=new T.MeshLambertMaterial({vertexColors:true}),IS=IS1(MD,ru,U.uT),LA=LA1(MD,ru,U.uT),DN=DN1(ru);ES.add(IS.Z,DN.m);
-  const FA=m=>{
+  let TR=null;const FA=m=>{
     const f=m.onBeforeCompile,k='fa'+f;
     m.onBeforeCompile=(s,r)=>{f.call(m,s,r);s.uniforms.uFa=U.uFa;s.uniforms.uFn=U.uFn;s.uniforms.uFk=U.uFk;s.fragmentShader=FG+s.fragmentShader.replace('#include <opaque_fragment>','if(uFn>0)outgoingLight+=diffuseColor.rgb*faro(cameraPosition-(vec4(vViewPosition,0.)*viewMatrix).xyz)*FAC*(.4+.6*max(dot(normal,normalize(vViewPosition)),0.));\n#include <opaque_fragment>');};
     m.customProgramCacheKey=()=>k;
@@ -184,7 +185,8 @@ export function VI1(cv,context,nivel,MD){
       for(let i=0;i<n-1;i++)for(let j=0;j<2;j++){const a=i*3+j;ix.push(a,a+3,a+1,a+1,a+3,a+4);}
       g.setIndex(ix);b.es=new T.Mesh(g,mEst);b.es.frustumCulled=false;b.es.layers.set(1);b.es.renderOrder=2;b.et=[];ES.add(b.es);
     },
-    dino(D,t){DN.m.visible=D.on;if(D.on)DN.pose(D,t);},
+    tirano(d){TR=TN1(d);FA(TR.mat);FA(TR.mU);TR.mat.envMap=TR.mU.envMap=am&&am.texture;ES.add(TR.m);},
+    dino(D,t){const r=TR&&D.g;DN.m.visible=D.on&&!r;if(TR)TR.m.visible=D.on&&!!r;if(!r)D.ma=null;if(D.on)(r?TR:DN).pose(D,t,hypot(D.x-C.position.x,D.z-C.position.z),nv);},
     nombre:(b,t)=>LA.nombre(b,t),
     quitar(b){ES.remove(b.m,b.es);LA.quita(b);b.es.geometry.dispose();},
     pintar(b,t){
@@ -235,7 +237,7 @@ export function VI1(cv,context,nivel,MD){
       for(let i=0;i<N;i++){const p=PT[i];if(p.t<=0){ps[i]=0;pc[i*4+3]=0;continue;}p.t-=dt;p.vy-=p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.z+=p.vz*dt;const f=max(0,p.t/p.t0);pp[i*3]=p.x;pp[i*3+1]=p.y;pp[i*3+2]=p.z;pc[i*4]=p.c[0];pc[i*4+1]=p.c[1];pc[i*4+2]=p.c[2];pc[i*4+3]=p.a*f;ps[i]=p.s*(1+p.cr*(1-f));}
       gP.attributes.position.needsUpdate=gP.attributes.c.needsUpdate=gP.attributes.s.needsUpdate=true;
       if((tl-=dt)<0){tl=.35;IS.lod(cam.x,cam.z,nv);}
-      if(Math.abs(oc-ao)>.22||Math.abs(c.w-aw)>.25||Math.abs(c.k-ak)>.19){ao=oc;aw=c.w;ak=c.k;const v=am;am=PM.fromScene(EE,0,1,3000);DN.mat.envMap=LA.mat.envMap=LA.ban.envMap=LA.vi.envMap=am.texture;if(v)v.dispose();}
+      if(Math.abs(oc-ao)>.22||Math.abs(c.w-aw)>.25||Math.abs(c.k-ak)>.19){ao=oc;aw=c.w;ak=c.k;const v=am;am=PM.fromScene(EE,0,1,3000);if(TR)TR.mat.envMap=TR.mU.envMap=am.texture;DN.mat.envMap=LA.mat.envMap=LA.ban.envMap=LA.vi.envMap=am.texture;if(v)v.dispose();}
       if(rt){
         C.updateMatrixWorld();CE.position.copy(C.position);CE.position.y*=-1;C.getWorldDirection(v3);v3.y*=-1;CE.up.set(0,1,0);CE.lookAt(v4.copy(CE.position).add(v3));CE.updateMatrixWorld();CE.projectionMatrix.copy(C.projectionMatrix);CE.projectionMatrixInverse.copy(C.projectionMatrixInverse);
         U.uM.value.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1).multiply(CE.projectionMatrix).multiply(CE.matrixWorldInverse);
@@ -245,7 +247,7 @@ export function VI1(cv,context,nivel,MD){
     },
     sacude(k){sac=min(1.4,max(sac,k));},
     pantalla(x,y,z,o){v3.set(x,y,z).project(C);o.x=(v3.x*.5+.5)*W;o.y=(-v3.y*.5+.5)*H;o.v=v3.z<1&&Math.abs(v3.x)<1.1&&Math.abs(v3.y)<1.1;return o;},
-    fin(){if(rt)rt.dispose();ES.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.dispose&&o.isInstancedMesh)o.dispose();});IS.fin();LA.fin();DN.fin();if(am)am.dispose();PM.dispose();[mAgua,mEst,mCol,mP,mL,mH,mO,cielo.material,ru,alt].forEach(m=>m.dispose());R.setSize(1,1,false);R.dispose();}
+    fin(){if(rt)rt.dispose();ES.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.dispose&&o.isInstancedMesh)o.dispose();});IS.fin();LA.fin();DN.fin();if(TR)TR.fin();if(am)am.dispose();PM.dispose();[mAgua,mEst,mCol,mP,mL,mH,mO,cielo.material,ru,alt].forEach(m=>m.dispose());R.setSize(1,1,false);R.dispose();}
   };
   const co=new T.Color(),co3=new T.Vector3(),TT0=600,FL=[],PL=[new T.Plane(new T.Vector3(0,1,0),.4)],NP=[];
   X.nivelar(nivel);

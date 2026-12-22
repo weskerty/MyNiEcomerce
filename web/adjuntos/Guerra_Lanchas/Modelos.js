@@ -2,10 +2,9 @@ import*as T from'../../js/lib/Three/three.module.min.js';
 import{AZ,HA,SM,GT,GN}from'./Mundo.js';
 const{sin,cos,PI,max,min,hypot,sqrt,abs}=Math,U=u=>new URL(u,import.meta.url).href,ES=2.25;
 
-export async function MD1(){
+async function CA1(f,L){
   const ld=new T.TextureLoader(),tx={};
-  const L=[['hojas',1,0],['arena',1,1],['pasto',1,1],['piedra',1,1],['roca',1,1],['pasto_n',0,1],['piedra_n',0,1],['roca_n',0,1],['espuma',0,1]];
-  const[b]=await Promise.all([fetch(U('modelos.bin')).then(r=>{if(!r.ok)throw Error('modelos');return r.arrayBuffer();}),...L.map(async([n,s,w])=>{const t=tx[n]=await ld.loadAsync(U(n+'.webp'));if(s)t.colorSpace=T.SRGBColorSpace;if(w)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;})]);
+  const[b]=await Promise.all([fetch(U(f+'.bin')).then(r=>{if(!r.ok)throw Error('modelos');return r.arrayBuffer();}),...L.map(async([n,s,w])=>{const t=tx[n]=await ld.loadAsync(U(n+'.webp'));if(s)t.colorSpace=T.SRGBColorSpace;if(w)t.wrapS=t.wrapT=T.RepeatWrapping;t.anisotropy=4;})]);
   const n=new DataView(b).getUint32(0,true),g={};
   for(const h of JSON.parse(new TextDecoder().decode(new Uint8Array(b,4,n)))){
     const o=4+n,c=h.c,p=new Uint16Array(b,o+h.p,c*4),q=new Int8Array(b,o+h.q,c*4),k=new Uint8Array(b,o+h.k,c*4),P=new Float32Array(c*3),N=new Float32Array(c*3),C=new Float32Array(c*3),X=new Float32Array(c),e=new T.BufferGeometry();
@@ -16,6 +15,7 @@ export async function MD1(){
   }
   return{g,tx};
 }
+export const MD1=()=>CA1('modelos',[['hojas',1,0],['arena',1,1],['pasto',1,1],['piedra',1,1],['roca',1,1],['pasto_n',0,1],['piedra_n',0,1],['roca_n',0,1],['espuma',0,1]]),MD2=()=>CA1('tirano',[['tirano',1,1],['tirano_n',0,1],['uzi',1,1]]).then(m=>{for(const k in m.tx)m.tx[k].flipY=false;return m;});
 
 export function PZ(){
   const p=[],n=[],c=[],x=[];

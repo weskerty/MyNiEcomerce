@@ -17,8 +17,8 @@ export function DN1(ru){
   };
   const lomo=[.028,.062,.07],panza=[.42,.43,.34],roja=[.3,.05,.05];
   const piel=k=>{const t=SM(-.4,-.85,k);return lomo.map((v,i)=>LP(v,panza[i],t));};
-  tubo(CU,110,26,pe,(z,k)=>z>11.5&&k<-.3?roja:piel(k));
-  tubo(MA,26,16,z=>[H,Q,SM(11.3,10.6,z),1-SM(11.3,10.6,z)],(z,k)=>k>.2?roja:piel(k-.5));
+  tubo(CU,74,18,pe,(z,k)=>z>11.5&&k<-.3?roja:piel(k));
+  tubo(MA,18,10,z=>[H,Q,SM(11.3,10.6,z),1-SM(11.3,10.6,z)],(z,k)=>k>.2?roja:piel(k-.5));
   const cono=(x,y,z,r,h,d,k,w,ap=1)=>{const o=p.length/3;for(let i=0;i<6;i++){const a=i/6*2*PI;V(x+cos(a)*r*ap,y,z+sin(a)*r,k,w);}const t=V(x+d[0]*h,y+d[1]*h,z+d[2]*h,k,w);for(let i=0;i<6;i++)d[1]>0?ix.push(o+i,t,o+(i+1)%6):ix.push(o+i,o+(i+1)%6,t);};
   const di=[.85,.82,.68];
   for(const l of[1,-1])for(let i=0;i<10;i++){const z=11.85+i*.215,u=perf(CU,z),d=perf(MA,z-.1);cono(l*u[0]*.86,-u[2]*.45,z,.055,.3+.16*(i%3===1),[l*.12,-1,0],di,[H,H,1,0]);if(i<9)cono(l*d[0]*.86,0,z-.1,.05,.28+.14*(i%3===0),[l*.12,1,0],di,[Q,Q,1,0]);}
@@ -26,7 +26,7 @@ export function DN1(ru){
   for(const l of[1,-1]){
     const g=new T.SphereGeometry(.1,10,8).toNonIndexed().attributes.position,w=[H,H,1,0];for(let i=0;i<g.count;i++){const x=g.getX(i);ix.push(V(l*.53+x,.36+g.getY(i),11.75+g.getZ(i),x*l>.074?[.01,.01,.01]:[.75,.32,.03],w));}
     for(const[f,z,e,b]of[[0,2.3,1,13],[1,-2.3,.82,15]]){
-      const o=p.length/3,B=b+(l<0?1:0),n=12,m=12;
+      const o=p.length/3,B=b+(l<0?1:0),n=8,m=8;
       for(let i=0;i<=n;i++){const s=i/n,h=(1.05*(1-s)**.35*(.72+.75*s))*e+.02,x=1.3+5*s*e,g=.34*(1-s)**.8+.02,r=SM(0,.2,s);for(let j=0;j<=m;j++){const a=j/m*2*PI;V(l*x,-.45-.25*s+sin(a)*g*(1-.4*max(0,-cos(a))),z-2.4*s*s*e+cos(a)*h,piel(sin(a)*.7+.1),[3,B,1-r,r]);}}
       for(let i=0;i<n;i++)for(let j=0;j<m;j++){const q=o+i*(m+1)+j,r=q+m+1;l>0?ix.push(q,r,q+1,q+1,r,r+1):ix.push(q,q+1,r,q+1,r+1,r);}
     }

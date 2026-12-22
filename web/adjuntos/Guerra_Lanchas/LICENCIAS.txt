@@ -1,3 +1,10 @@
+Tyrant King - Tyrannosaurus, Marcel Schanz, https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449
+UZI, creationwasteland, https://sketchfab.com/3d-models/uzi-fde60adc8aff4c61b6a8bea1f9e0743f
+Los dos con licencia CC BY 4.0, https://creativecommons.org/licenses/by/4.0/
+Cambios: menos triangulos, texturas mas chicas, huesos y animacion agregados.
+
+----------------------------------------
+
 Sierra Water by Rehan
 https://patch.gg/rehan/sierra-water
 Codigo MIT, arte CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
