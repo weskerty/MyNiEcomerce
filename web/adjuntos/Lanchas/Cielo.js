@@ -138,7 +138,7 @@ const cloudBase=/* glsl */`
 const fragmentShader=/* glsl */`
   varying vec3 rd;
   uniform vec3 lightDir,solar;
-  uniform float clock,warm,storm,haze;
+  uniform float clock,warm,storm,haze,night;
   uniform sampler2D weather,scattering;
 
   // Henyey-Greenstein phase density per steradian.
@@ -249,7 +249,14 @@ const fragmentShader=/* glsl */`
     sky=mix(sky,vec3(1.09,1.2,1.24),airlight*hazeBase*.86);
     sky*=1.-dry*(1.-hazeBase)*.43;
     sky+=solar*glow*(.91*pow(face,151.)+23.*disk*(1.-storm));
-    gl_FragColor=vec4(mix(horizon,sky,smoothstep(-.015,.035,d.y)),1.);
+    sky=mix(horizon,sky,smoothstep(-.015,.035,d.y));
+    if(night>0.){
+      vec3 q=d*150.,ce=floor(q);float r=fract(sin(dot(ce,vec3(12.9898,78.233,37.719)))*43758.5453);
+      float st=step(.9955,r)*smoothstep(.45,.08,length(q-ce-.5))*smoothstep(.02,.3,h)*trans*(.35+.65*fract(r*9173.));
+      float lu=smoothstep(.99945,.99965,mu);
+      sky=mix(sky,min(sky,vec3(1.5))*vec3(.011,.019,.042)+(st*1.1+lu*1.6+.05*pow(face,90.))*vec3(.85,.93,1.),night);
+    }
+    gl_FragColor=vec4(sky,1.);
     #include <tonemapping_fragment>
     #include <colorspace_fragment>
   }
@@ -258,7 +265,7 @@ const fragmentShader=/* glsl */`
 export function atmosphere(sunDir,low=false) {
   const table=scatteringTable(low);
   const uniforms={
-    lightDir:{value:sunDir},clock:{value:0},warm:{value:0},storm:{value:0},haze:{value:1},
+    lightDir:{value:sunDir},clock:{value:0},warm:{value:0},storm:{value:0},haze:{value:1},night:{value:0},
     weather:{value:weatherMap(low?256:512)},scattering:{value:table.lookup},
     solar:{value:table.direct}
   };

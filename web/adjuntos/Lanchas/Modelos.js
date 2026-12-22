@@ -95,7 +95,7 @@ export function LA1(M,ru,uT){
     nueva(b){
       const v=V[b.col]||(V[b.col]={a:tin(M.g.lancha,b.col),b:tin(M.g.lancha2,b.col),t:torre(CL2(b.col)),f:bandera(CL2(b.col))}),G=new T.Group(),h=new T.Mesh(v.b,mat),vd=new T.Mesh(M.g.vidrio,vi),tu=new T.Group(),ca=new T.Mesh(cn,mat);
       h.scale.setScalar(ES);vd.scale.setScalar(ES);tu.position.set(0,.84,2.75);ca.position.y=.55;tu.add(new T.Mesh(v.t,mat),ca);const ab=new T.Mesh(cb,mat);ab.position.y=.8;const fl=new T.Mesh(v.f,ban);fl.position.y=.8;
-      G.add(h,tu,ab,fl,vd);G.traverse(m=>{m.castShadow=m.isMesh&&m!==vd;m.receiveShadow=m.isMesh&&m!==vd;});vd.renderOrder=3;const cv=document.createElement('canvas');cv.width=512;cv.height=96;const tn=new T.CanvasTexture(cv);tn.colorSpace=T.SRGBColorSpace;tn.anisotropy=4;const no=new T.Mesh(POP,new T.MeshStandardMaterial({map:tn,transparent:true,roughness:.35,metalness:.25,envMapIntensity:.6,polygonOffset:true,polygonOffsetFactor:-2}));no.scale.setScalar(ES);G.add(no);b.gn=no;b.gt0=null;
+      G.add(h,tu,ab,fl,vd);G.traverse(m=>{m.castShadow=m.isMesh&&m!==vd;m.receiveShadow=m.isMesh&&m!==vd;});vd.renderOrder=3;const cv=document.createElement('canvas');cv.width=512;cv.height=96;const tn=new T.CanvasTexture(cv);tn.colorSpace=T.SRGBColorSpace;tn.anisotropy=4;const no=new T.Mesh(POP,new T.MeshStandardMaterial({map:tn,emissive:0xffffff,emissiveMap:tn,emissiveIntensity:.16,transparent:true,roughness:.35,metalness:.25,envMapIntensity:.6,polygonOffset:true,polygonOffsetFactor:-2}));no.scale.setScalar(ES);G.add(no);b.gn=no;b.gt0=null;
       G.rotation.order='YXZ';Object.assign(b,{m:G,gt:tu,gc:ca,gh:h,gv:v});
     },
     lod(b,d,n){b.gh.geometry=b.id==='yo'||d<(n>1?60:n?30:0)?b.gv.a:b.gv.b;},

@@ -20,7 +20,7 @@ export function RD1(o){
     PL.forEach((t,p)=>{if(!A.has(p)&&Date.now()-t>4000){PL.delete(p);E('sale',p);AN(1);}});
   };
   const HK=c=>{
-    const p=c.peer;CN.set(p,c);c.t0=c.ts=Date.now();
+    const p=c.peer;CN.set(p,c);c.t0=c.ts=Date.now();E('conecta',p,c);
     c.fr=c.pc.createDataChannel('r',{negotiated:true,id:2,ordered:false,maxRetransmits:0});
     c.fr.binaryType='arraybuffer';
     c.fr.onmessage=e=>FI(p,new Uint8Array(e.data));
@@ -66,7 +66,7 @@ export function RD1(o){
     const c=CN.get(p);if(!c||!d||typeof d!=='object')return;
     c.ts=Date.now();
     if('$q' in d){const r=performance.now()-d.$q;c.rtt=c.rtt?c.rtt*.7+r*.3:r;}
-    else if('$v' in d){VZ.set(p,Array.isArray(d.$v)?d.$v.slice(0,64):[]);c.send({$q:d.$p});UP();}
+    else if('$v' in d){VZ.set(p,Array.isArray(d.$v)?d.$v.slice(0,MX).filter(q=>typeof q==='string'&&/^[0-9a-f]{64}$/.test(q)):[]);c.send({$q:d.$p});UP();}
     else if('$t' in d){const q=OP(d.$t);if(q)q.send({$f:p,$d:d.$d});}
     else if('$f' in d){if(PL.has(d.$f))E('dato',d.$f,d.$d,p);}
     else if('$m' in d)E('dato',p,d.$m);

@@ -29,6 +29,7 @@ export function SN1(){
     alarma(){[0,.35,.7].forEach(d=>nota(.13,.28,620,430,'square',d));},
     trueno(){soplo(.75,2.6,420,40);},
     pausa(h){if(A)h?A.suspend():A.resume();},
+    get salida(){return A&&{c:A,g:G};},
     get mudo(){return md;},set mudo(v){md=v;try{localStorage.setItem('LN_S',v?'0':'1');}catch(e){}if(G)G.gain.value=v?0:.7;if(!v)S.inicia();},
     fin(){if(A)A.close();A=null;}
   };
