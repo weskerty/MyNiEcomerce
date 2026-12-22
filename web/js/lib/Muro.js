@@ -28,10 +28,10 @@ const CSS=`.MU{text-align:left}.MU *{box-sizing:border-box}
 .MU textarea{width:100%;max-width:none;min-height:80px;resize:vertical;margin:0 0 8px}
 .MU_F{max-width:560px;margin:0 auto 14px}
 .MU_E{text-align:center;padding:36px 14px;color:rgba(var(--W1),.55)}
-dialog.MU{box-sizing:border-box;padding:16px;max-width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto}
+dialog.MU{box-sizing:border-box;--DP:16px;max-width:min(600px,calc(100vw - 24px));max-height:calc(100dvh - 40px);overflow-y:auto}
 dialog.MU .MU_N{cursor:auto;margin-bottom:8px}
 dialog.MU .MU_N.r{margin-left:18px;background:rgba(var(--W1),.04)}
-.MU_X{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;font-weight:600}
+.MU_X{margin-bottom:10px;font-weight:600}
 .MU [hidden]{display:none!important}`;
 
 export function MU1(B,o){
@@ -198,8 +198,8 @@ export function MU1(B,o){
     const RR=m=>{h=m;q.textContent='Respondes a '+NM(m)+' #'+m.p.slice(-4);c.t.focus();};
     z.setAttribute('role','status');
     d.i=n.i;d.s=z;d.u=()=>{const r=RP(n.i);r.forEach(m=>{m.d=m.d||CA(m,RR);});if(l.childElementCount!==r.length||[...l.children].some((e,i)=>e!==r[i].d))l.replaceChildren(...r.map(m=>m.d));};
-    const x=BN('✕',()=>d.close(),'k'),y=mk('div','MU_X','Comentarios');x.setAttribute('aria-label','Cerrar');y.append(x);
-    d.append(ST.cloneNode(true),y,CA(n,RR),l,z,q,c);d.u();HD=d;
+    const x=BN('✕',()=>d.close());x.dataset.x=1;x.setAttribute('aria-label','Cerrar');
+    d.append(ST.cloneNode(true),x,mk('div','MU_X','Comentarios'),CA(n,RR),l,z,q,c);d.u();HD=d;
     d.addEventListener('close',()=>{P.x('mu-h');n.Q=null;RP(n.i).forEach(m=>{m.d=null;});if(HD===d)HD=null;});
     d.showModal();
     RT(n.g).then(r=>{if(HD===d)P.s('mu-h',r,()=>[{kinds:[1,5,7],'#e':[n.i,...RP(n.i).map(m=>m.i)].slice(0,80),limit:300}],IN);});

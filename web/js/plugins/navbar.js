@@ -124,8 +124,7 @@ body.low-perf .cb-d[open]{animation:none}
 .cb-mhl{display:flex;align-items:baseline;gap:10px;min-width:0}
 .cb-h1{font:700 1.3rem var(--font-h)}
 .cb-mhN{font-size:.85rem;color:var(--RD_MF);white-space:nowrap}
-.cb-mx{width:36px;height:36px;flex-shrink:0;border:1px solid var(--RD_L);border-radius:10px;background:var(--RD_BT);color:var(--RD_F);font-size:1rem;cursor:pointer;transition:background-color .15s}
-.cb-mx:hover{background:var(--RD_BH)}
+.cb-mx{flex-shrink:0;align-self:flex-start;margin:-18px -20px 0 0}
 .cb-mb{flex:1 1 auto;min-height:0;display:flex;flex-direction:column;gap:14px;overflow-y:auto;overscroll-behavior:contain;padding:16px 16px 20px}
 .cb-mu{padding:10px 14px;border:1px solid rgba(251,191,36,.3);border-radius:12px;background:rgba(251,191,36,.08);font-size:.85rem;line-height:1.5;color:var(--RD_F2)}
 .cb-mu a{color:var(--warn);font-weight:600;text-decoration:underline}
