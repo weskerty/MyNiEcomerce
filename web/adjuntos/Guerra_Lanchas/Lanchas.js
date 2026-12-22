@@ -19,8 +19,8 @@ export async function LN1(J){
 
   J.replaceChildren();
   const cv=el('canvas','LN_C'),hu=el('div','LN_H'),me=el('div','LN_M'),cg=el('div','LN_K');
-  cg.append(el('b','','🚤 Lanchas'),el('span','LN_G','Cargando'));
-  const cre=()=>{const p=el('p','LN_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Lancha, arboles, cielo, espuma y remolino de ',a('Sierra Water',LG),' por Rehan, con cambios. Codigo ',a('MIT y textos completos','/web/adjuntos/Lanchas/LICENCIAS.txt'),', arte ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Texturas ',a('Poly Haven','https://polyhaven.com/license'),' CC0. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
+  cg.append(el('b','','🚤 Guerra de Lanchas'),el('span','LN_G','Cargando'));
+  const cre=()=>{const p=el('p','LN_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Lancha, arboles, cielo, espuma y remolino de ',a('Sierra Water',LG),' por Rehan, con cambios. Codigo ',a('MIT y textos completos','/web/adjuntos/Guerra_Lanchas/LICENCIAS.txt'),', arte ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Texturas ',a('Poly Haven','https://polyhaven.com/license'),' CC0. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
   const vd=document.getElementById('bg-video');vd?.pause();
   const FIN=()=>{
@@ -370,12 +370,12 @@ export async function LN1(J){
   let lj=0;const caja=(...a)=>{lj=0;const d=el('div','LN_CA');d.append(...a);me.replaceChildren(d);me.classList.add('on');return d;};
   let lis=null;
   const menu=(t,esp)=>{
-    if(fin)return;lis=null;if(esp)return caja(el('h2','','🚤 Lanchas'),el('p','',t),el('div','LN_ES'));
+    if(fin)return;lis=null;if(esp)return caja(el('h2','','🚤 Guerra de Lanchas'),el('p','',t),el('div','LN_ES'));
     const an=ini;ini='';const q=el('p','LN_Q');q.append('Jugas como ',el('b','',pf?pf.n:'invitado'),' ',BT(pf?'Cambiar':'✏️ Poner apodo',apodo,'LN_L'));
     lis=el('div','LN_LI');const co=el('input');co.placeholder='Codigo de sala';co.maxLength=8;co.autocapitalize='characters';co.autocomplete='off';co.value=an;co.setAttribute('aria-label','Codigo de sala');
     const un=()=>{const c=co.value.trim().toUpperCase();if(!RC.test(c))return co.focus();juega(r=>r.entrar(c,false),'Entrando a la sala '+c);};co.onkeydown=e=>{if(e.key==='Enter')un();};
     const f=el('div','LN_F');f.append(co,BT('Unirse',un));
-    caja(el('h2','','🚤 Lanchas'),...(t?[el('p','LN_ER',t)]:[]),q,BT('▶ Jugar',()=>juega(r=>r.jugar(),'Buscando partida'),'RD_B1 LN_GR'),BT('🔒 Crear sala',()=>juega(r=>r.entrar(RD_C(),false,true),'Creando sala')),f,lis,BT('⚙️ Opciones y creditos',opciones,'LN_L'));
+    caja(el('h2','','🚤 Guerra de Lanchas'),...(t?[el('p','LN_ER',t)]:[]),q,BT('▶ Jugar',()=>juega(r=>r.jugar(),'Buscando partida'),'RD_B1 LN_GR'),BT('🔒 Crear sala',()=>juega(r=>r.entrar(RD_C(),false,true),'Creando sala')),f,lis,BT('⚙️ Opciones y creditos',opciones,'LN_L'));
     red().then(r=>!fin&&modo==='menu'&&lis&&r.ver(l=>pinta(l))).catch(()=>{});
   };
   const pinta=l=>{if(!lis)return;l=l.filter(x=>x.n<x.m).slice(0,5);lis.replaceChildren(...(l.length?[el('p','','Partidas abiertas')]:[]),...l.map(x=>BT(x.c+' · '+x.n+' de '+x.m,()=>juega(r=>r.entrar(x.c,true),'Entrando a la sala '+x.c))));};

@@ -29,12 +29,18 @@ export async function MO1(o){
     if(V>0||BL(m.p)||RX1.test(m.x)||c.z&&m.t<=c.z||!(m.r||m.t>Math.max(T0,c.v||0))||/^[zb]$/.test(c.k)&&!MN1(m,S.n))return;
     const y=c.k+'-'+c.i,a=AV.get(y)||{n:0,m};
     a.n++;a.c=c;if(m.t>=a.m.t)a.m=m;AV.set(y,a);
-    if(!AT)AT=setTimeout(()=>{
-      AT=0;const t=Date.now();HK=Math.min(5,HK+(t-HL)/12e3);HL=t;
-      AV.forEach(({n,c,m},y)=>{if(HK<1)return HZ.add(y);HK--;const p=PV1(c);o.tx('H:'+JSON.stringify({t:p?m.n:c.n||c.i,b:(p?'':m.n+': ')+cut(PM(m),300)+(n>1?' (+'+(n-1)+')':''),u:S.r+'#~'+y}));});
-      AV.clear();
-      if(HZ.size&&!HS)HS=setTimeout(()=>{HS=0;o.tx('H:'+JSON.stringify({t:'Secret Chat',b:HZ.size+' chats con mensajes nuevos',u:S.r}));HZ.clear();},6e4);
-    },900);
+    if(!AT)AT=setTimeout(HA,900);
+  }
+  function HA(){
+    AT=0;const t=Date.now();HK=Math.min(5,HK+(t-HL)/12e3);HL=t;
+    AV.forEach(({n,c,m},y)=>{if(HK<1)return HZ.add(y);HK--;const p=PV1(c);o.tx('H:'+JSON.stringify({t:p?m.n:c.n||c.i,b:(p?'':m.n+': ')+cut(PM(m),300)+(n>1?' (+'+(n-1)+')':''),u:S.r+'#~'+y}));});
+    AV.clear();
+    if(HZ.size&&!HS)HS=setTimeout(HR,6e4);
+  }
+  function HR(){
+    clearTimeout(HS);HS=0;
+    if(HZ.size)o.tx('H:'+JSON.stringify({t:'Secret Chat',b:HZ.size+' chats con mensajes nuevos',u:S.r}));
+    HZ.clear();
   }
 
   function SU(i,f,h){
@@ -189,7 +195,7 @@ export async function MO1(o){
     },
     fin(){
       if(X)return;
-      X=1;clearInterval(TI);clearTimeout(HS);
+      X=1;clearInterval(TI);if(AT){clearTimeout(AT);HA();}HR();
       if(P.l().length)S.t=NW();
       if(NB)NB.fin();if(MM)MM.fin();
       P.fin();GG();
