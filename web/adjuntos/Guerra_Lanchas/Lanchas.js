@@ -3,12 +3,12 @@ import{VI1,CO,MD1}from'./Vista.js';
 import{SN1}from'./Sonido.js';
 import{RD1,RD_C,RD_T}from'../../js/lib/Red.js';
 import{VZ1}from'../../js/lib/Voz.js';
-import{SL_N1,SL_U1}from'../../js/lib/Salas.js';
+import{SL_N1}from'../../js/lib/Salas.js';
+import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,random:RN}=Math;
-const IH=/^[0-9a-f]{64}$/,RC=/^[A-Z0-9]{4,8}$/,LG='https://patch.gg/rehan/sierra-water',MB=4,DT=1/60;
+const RC=/^[A-Z0-9]{4,8}$/,LG='https://patch.gg/rehan/sierra-water',MB=4,DT=1/60;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
-const LI=(s,n)=>String(s??'').replace(/[\s\u200b-\u200f\u202a-\u202e\u2066-\u2069]+/g,' ').trim().slice(0,n);
 const NT={despejado:'☀️ Despejado',viento:'💨 Viento',atardecer:'🌅 Atardecer',lluvia:'🌧️ Lluvia',tormenta:'⛈️ Tormenta',niebla:'🌫️ Niebla',noche:'🌙 Noche'};
 
 export async function LN1(J){
@@ -315,8 +315,7 @@ export async function LN1(J){
   const dato=(p,d)=>{
     if(!d||typeof d!=='object')return;const g=GE.get(p);if(!g)return;
     if(d.k==='y'){
-      g.q=d.q|0;const e=d.e;
-      if(e&&N&&typeof e.content==='string'&&e.content.startsWith('lanchas:'+p+':')&&IH.test(e.pubkey)){try{if(N.verifyEvent(e)){g.n=LI(e.content.slice(9+p.length),24)+' #'+e.pubkey.slice(-4);g.p=e.pubkey;}}catch(x){}}
+      g.q=d.q|0;const v=AM_V(N,d.e,'lanchas',p);if(v){g.n=v.n+' #'+v.p.slice(-4);g.p=v.p;}
       if(d.r&&d.r.v>rec.v&&d.r.v<1000)rec={v:d.r.v|0,n:LI(d.r.n,34)};
     }else if(d.k==='g'){
       const b=d.b?B.get(d.b):yo;if(!b||!b.mio||!(d.d>0))return;const a=LC(d.a);if(a!==p&&!/^b\d$/.test(a))return;dano(b,min(60,+d.d),a);
@@ -326,11 +325,8 @@ export async function LN1(J){
     else if(d.k==='b'){const f=Number.isInteger(d.i)&&BA[d.i];if(f){if(d.x&&f.v&&f.k===d.n)estalla(f);TO.set(f.i,d.n);}}
     else if(d.k==='t'){const n=performance.now();if(n-(g.ch||0)<700)return;g.ch=n;const t=LI(d.t,120);if(t){nota(nom(p)+': '+t,'ch');}}
   };
-  const ficha=()=>{let e=null;if(pf&&N&&R)try{e=N.finalizeEvent({kind:20007,created_at:T()|0,tags:[],content:'lanchas:'+R.yo+':'+pf.n},pf.s);}catch(x){}return{k:'y',q:V.nivel,e,r:rec.v?rec:0};};
-  const quien=async()=>{
-    const n=LI(LS('cw_n'),24),k=LS('cw_k')||'';pf=null;if(!n||!IH.test(k))return;
-    try{N=N||await SL_N1();pf={n,s:Uint8Array.from(k.match(/../g),x=>parseInt(x,16))};}catch(e){pf={n,s:null};}
-  };
+  const ficha=()=>({k:'y',q:V.nivel,e:AM_F(pf,'lanchas',R.yo),r:rec.v?rec:0});
+  const quien=async()=>{pf=await AM_Y().catch(()=>null);};
   const red=async()=>{
     if(R)return R;await window.__PL;N=N||await SL_N1();
     R=RD1({j:'lanchas4',max:8,conecta:(p,c)=>VZ.une(p,c),
@@ -381,22 +377,23 @@ export async function LN1(J){
   const pinta=l=>{if(!lis)return;l=l.filter(x=>x.n<x.m).slice(0,5);lis.replaceChildren(...(l.length?[el('p','','Partidas abiertas')]:[]),...l.map(x=>BT(x.c+' · '+x.n+' de '+x.m,()=>juega(r=>r.entrar(x.c,true),'Entrando a la sala '+x.c))));};
   const apodo=()=>{
     const i=el('input');i.maxLength=24;i.placeholder='Tu apodo';i.value=LS('cw_n')||'';
-    const ok=async()=>{const x=LI(i.value,24);if(!x)return i.focus();if(!IH.test(LS('cw_k')||''))LS('cw_k',[...crypto.getRandomValues(new Uint8Array(32))].map(b=>b.toString(16).padStart(2,'0')).join(''));LS('cw_n',x);await quien();menu();};
+    const ok=async()=>{const x=LI(i.value,24);if(!x)return i.focus();AM_G(x);await quien();menu();};
     i.onkeydown=e=>{if(e.key==='Enter')ok();};caja(el('h2','','Tu apodo'),el('p','','Es el mismo de Secret Chat y Notas Anonimas'),i,BT('Guardar',ok),BT('Volver',()=>menu(),'LN_L'));i.focus();
   };
   const cierra=()=>{lj=0;me.replaceChildren();me.classList.remove('on');agarra();};
   const jugadores=()=>{
-    SU();let sf={};try{sf=JSON.parse(LS('mu_f'))||{};}catch(e){}
+    SU();
     caja(el('h2','','🧑 Jugadores'),...(GE.size?[]:[el('p','','Todavia no hay otras personas')]),...[...GE].map(([p,g])=>{
       const d=el('div','LN_JG'),m=BT('',()=>{VZ.MU.has(p)?VZ.MU.delete(p):VZ.MU.add(p);jugadores();});m.textContent=VZ.MU.has(p)?'🔇':'🔊';m.setAttribute('aria-label',VZ.MU.has(p)?'Escuchar':'Silenciar');d.append(el('span','',nom(p)),m);
-      if(g.p)d.append(BT(sf[g.p]?'Siguiendo':'👤 Seguir',()=>{let s={};try{s=JSON.parse(LS('mu_f'))||{};}catch(e){}if(s[g.p])delete s[g.p];else s[g.p]=[g.n.slice(0,-6),''];LS('mu_f',JSON.stringify(s));jugadores();}));return d;
-    }),el('p','LN_CR','Seguir: ves sus notas publicas en Notas Anonimas, Siguiendo. Solo se puede con quien tiene apodo.'),BT('Volver',cierra,'RD_B1 LN_GR'));lj=1;
+      if(g.p)d.append(BT(AM_S(g.p)?'Siguiendo':'👤 Seguir',()=>{AM_C(g.p,g.n.slice(0,-6));jugadores();}));return d;
+    }),el('p','LN_CR','Seguir: ves sus notas en Notas Anonimas y lo podes invitar a jugar. Solo se puede con quien tiene apodo.'),BT('Volver',cierra,'RD_B1 LN_GR'));lj=1;
   };
+  const invita=()=>{SU();caja(el('h2','','📨 Sala '+sala),AM_P(sala,'Guerra de Lanchas'),BT('Volver',cierra,'RD_B1 LN_GR'));};
   const opciones=()=>{
     SU();    const ju=modo==='juego',s=el('select');[['a','Automatica'],['0','Baja'],['1','Media'],['2','Alta']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;s.append(o);});s.value=LS('LN_Q')??'a';s.setAttribute('aria-label','Calidad');
     s.onchange=()=>{const a=s.value==='a';LS('LN_Q',a?null:s.value);mz={n:0,s:0,t:0,f:0};if(!a){V.escalar(1);V.nivelar(+s.value);}};
     const l=el('label','LN_F');l.append(el('span','','Calidad'),s);const c=()=>ju?cierra():menu();
-    const a=[];if(ju&&!solo){const b=BT('📨 Invitar (sala '+sala+')',async()=>{try{await navigator.clipboard.writeText(SL_U1(sala));b.textContent='Enlace copiado';}catch(e){b.textContent='Codigo: '+sala;}});a.push(b);}
+    const a=[];if(ju&&!solo){a.push(BT('📨 Invitar',invita));}
     const m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
     caja(el('h2','',ju?'Sala '+(solo?'sin conexion':sala):'Opciones'),BT(ju?'Seguir':'Volver',c,'RD_B1 LN_GR'),...a,l,m,...(ju?[BT('Salir de la partida',()=>{vuelve();menu();})]:[]),el('p','LN_CR','WASD o flechas: mover · Raton: apuntar · Clic o Espacio: metralla · Clic derecho o Shift: turbo · Q y E: canones de los costados, mira hacia ese lado para calcular la distancia · Enter: chat · M: microfono · Esc: soltar el raton. Los barriles recargan turbo, pero si alguien les dispara explotan y danan a los cercanos. En telefono desliza el dedo para apuntar'),cre());
   };

@@ -6,6 +6,11 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://cheagana.com/A/Espia_Descubre_quien_es_el_Espia</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cheagana.com/A/Guerra_Lanchas</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -41,22 +46,12 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cheagana.com/A/Espia_Descubre_quien_es_el_Espia</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://cheagana.com/A/Flappy_Esquivar_Obstaculos</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://cheagana.com/A/Torre</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://cheagana.com/A/ViveTanks</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
