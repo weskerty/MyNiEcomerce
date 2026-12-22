@@ -28,6 +28,7 @@ export function SN1(){
     punto(){[523,659,784].forEach((f,i)=>nota(.16,.22,f,f,'triangle',i*.09));},
     alarma(){[0,.35,.7].forEach(d=>nota(.13,.28,620,430,'square',d));},
     rugido(d){const v=1.5*at(d*.45);soplo(v*.7,1.5,520,130,'bandpass');nota(v*.4,1.5,115,42,'sawtooth');nota(v*.3,1.3,171,58,'square',.05);},
+    bocina(d){if(!A)return;const n=A.currentTime,v=.3*at(d*.4),g=A.createGain(),f=A.createBiquadFilter();if(v<.004)return;f.type='lowpass';f.frequency.value=1100;g.gain.setValueAtTime(0,n);g.gain.linearRampToValueAtTime(v,n+.05);g.gain.setValueAtTime(v,n+.75);g.gain.linearRampToValueAtTime(0,n+1);f.connect(g).connect(G);for(const h of[185,233,277]){const o=A.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(h*.94,n);o.frequency.linearRampToValueAtTime(h,n+.08);o.connect(f);o.start(n);o.stop(n+1);}},
     trueno(){soplo(.75,2.6,420,40);},
     pausa(h){if(A)h?A.suspend():A.resume();},
     get salida(){return A&&{c:A,g:G};},

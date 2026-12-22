@@ -50,7 +50,7 @@ export function DN1(ru){
   return{m,mat,
     pose(D,t){
       const s=min(1,abs(D.v)/12),a=D.mb,q=a>0?SM(0,.45,a)*(1-SM(.5,.68,a))*D.mk:0,e=a>0?SM(.5,.68,a)*(1-SM(.85,1.35,a))*D.mk:0,r=t*(1.6+s*1.5),mu=D.mu||0;
-      m.position.set(D.x,D.y,D.z);m.rotation.set(-.06*sin(r*.5)+mu*.25,D.yaw,.05*sin(r*.7)-D.gi*.16+mu*1.5);
+      m.position.set(D.x,D.y,D.z);m.rotation.set(-.06*sin(r*.5)+mu*.25-D.sb,D.yaw,.05*sin(r*.7)-D.gi*.16+mu*1.5);
       for(let i=4;i<=10;i++){const j=i-4,su=j<4?-.4+j*.04:.24+.04*(j-4),x=su-(j<4?.1:-.12)*q;h[i].rotation.set(LP(x,j<2?-.17:j<4?.1:.02,e)+.025*sin(r*.8-j*.6)-mu*(x-.1),D.ca/7+.035*sin(r*.6-j*.5),0);}
       h[H].rotation.set(.42+.25*q-.36*e-mu*.4,D.ca*.1,.06*sin(r*.4));mb.rotation.x=.06+.04*sin(r*.5)+.75*q+.55*e*(1-SM(.68,.8,a))+mu*.5;
       for(let i=0;i<3;i++)h[i].rotation.set(0,(.1+.12*s)*sin(r-(2-i)*.8+PI)+D.gi*.14,0);
