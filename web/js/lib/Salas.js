@@ -1,6 +1,7 @@
 let OF=0;
 export const SL_MS=()=>Date.now()+OF,SL_NW=()=>SL_MS()/1e3|0,SL_T0=Promise.race([(globalThis.__ENV?.cf||fetch('https://cheagana.com/cdn-cgi/trace').then(r=>r.text()).then(t=>({ts:(/ts=([\d.]+)/.exec(t)||[])[1],t:Date.now()}))).then(o=>{if(o.ts)OF=o.ts*1e3-o.t;}),new Promise(r=>setTimeout(r,3000))]).catch(()=>{});
 const TE=s=>new TextEncoder().encode(s),NW=SL_NW,TG=(v,k)=>(v.tags.find(t=>t[0]===k)||[])[1];
+export const SL_AV=p=>'https://picsum.photos/seed/'+String(p).slice(0,16)+'/64/64.webp';
 export const SL_PV=['relay.damus.io','nos.lol','relay.primal.net','offchain.pub','nostr.mom','no.str.cr','relay.ditto.pub'];
 export const SL_ICE1={iceServers:[{urls:['stun:stun.cloudflare.com:3478','stun:stun.l.google.com:19302']}]};
 
