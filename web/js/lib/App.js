@@ -181,9 +181,10 @@
       const f=new FormData();
       f.append('title',s.title);f.append('text',s.text);
       for(const [i,x] of s.files.entries()){
-        const r=await fetch('https://appassets.androidplatform.net/'+s.id+'/'+i);
-        if(!r.ok)throw new Error(x.n);
-        f.append('files',new File([await r.blob()],x.n,{type:x.t}));
+        const p=[];
+        if(s.k)for(let o=0;;o+=Z){const c=U64(await TX(s.k,'r',''+i,''+o));p.push(c);if(c.length<Z)break;}
+        else{const r=await fetch('https://appassets.androidplatform.net/'+s.id+'/'+i);if(!r.ok)throw new Error(x.n);p.push(await r.blob());}
+        f.append('files',new File(p,x.n,{type:x.t}));
       }
       if(!sw.controller)await new Promise(r=>sw.addEventListener('controllerchange',r,{once:true}));
       await fetch('/_share',{method:'POST',body:f});
