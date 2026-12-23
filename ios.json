@@ -15,11 +15,11 @@
    "category": "utilities",
    "versions": [
     {
-     "version": "2.24",
-     "buildVersion": "24",
+     "version": "2.25",
+     "buildVersion": "25",
      "date": "2026-12-23",
-     "downloadURL": "https://github.com/weskerty/InfoWeb/releases/download/v2.24/CheAgana.ipa",
-     "size": 29446142,
+     "downloadURL": "https://github.com/weskerty/InfoWeb/releases/download/v2.25/CheAgana.ipa",
+     "size": 59112455,
      "minOSVersion": "16.0"
     }
    ],
@@ -32,7 +32,8 @@
      "NSMicrophoneUsageDescription": "Para usar el microfono en las apps de cheagana.com",
      "NSLocationWhenInUseUsageDescription": "Para mostrar lo que esta cerca tuyo",
      "NSPhotoLibraryAddUsageDescription": "Para guardar fotos y videos",
-     "NSLocalNetworkUsageDescription": "Para conectar directo con equipos de tu red"
+     "NSLocalNetworkUsageDescription": "Para conectar directo con equipos de tu red",
+     "NSBluetoothAlwaysUsageDescription": "Para chatear con quien esta cerca, sin internet"
     }
    }
   }
