@@ -34,6 +34,7 @@ document.head.append(st);
 let S={},U={},P={},TS;
 const E=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const Q=s=>S.r.querySelector(s);
+const TN1=s=>s.replace(/\D/g,'').replace(/^(?:595)?0?(9\d{8})$/,'595$1');
 const NZ=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase();
 const CK=k=>{const m=document.cookie.match(new RegExp('(?:^|; )'+k+'=([^;]*)'));return m?decodeURIComponent(m[1]):null};
 const SK=(k,v)=>document.cookie=`${k}=${encodeURIComponent(v)};path=/;max-age=7776000;SameSite=Strict${location.protocol==='https:'?';Secure':''}`;
@@ -280,7 +281,7 @@ function UI(){
   MO('in');
   fi.onsubmit=async e=>{
     e.preventDefault();
-    const m=fi.dataset.m,tel=fs.t.value.replace(/\D/g,''),p=fs.p.value;
+    const m=fi.dataset.m,tel=TN1(fs.t.value),p=fs.p.value;
     if(m==='in'){const{ok,d}=await WT(A('login',{telefono:tel,password:p}));if(!ok)return T(d.error||'Error','err');fi.reset();return IN(tel,d)}
     if(p!==fs.p2.value)return T('Las contrasenas no coinciden','warn');
     const r=await VF({tipo:m==='reg'?'alta':'clave',telefono:tel,password:p});
@@ -296,7 +297,7 @@ function UI(){
   };
   ft.onsubmit=async e=>{
     e.preventDefault();const f=ft.elements;
-    if(await VF({tipo:'numero',token:U.tk,password:f.p.value,telefonoNuevo:f.t.value.replace(/\D/g,'')})){ft.reset();T('Cambio solicitado')}
+    if(await VF({tipo:'numero',token:U.tk,password:f.p.value,telefonoNuevo:TN1(f.t.value)})){ft.reset();T('Cambio solicitado')}
   };
   Q('[data-out]').onclick=async()=>{await A('logout');OUT()};
   Q('[data-v=pub] input').oninput=e=>{P.q=e.target.value;P.pg=0;PR()};
