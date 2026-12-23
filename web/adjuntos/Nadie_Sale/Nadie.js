@@ -133,11 +133,11 @@ export async function NS1(J){
     const tar=!llego&&T()-ES.t0>12;caj='';lj=0;me.replaceChildren();me.classList.remove('on');
     const L=[yoI(),...gente().map(b=>b.id)].sort(),p=PO.ini[L.indexOf(yoI())%PO.ini.length],q=M.cerca(p[0],p[1],2);
     yo=Object.assign(quieto(),{id:'yo',j:1,hp:100,bat:100,est:100,x:q[0],z:q[1],luz:true});yo.y=M.alt(yo.x,yo.z)??.05;if(tar){yo.muerto=yo.mira=true;yo.luz=false;}
-    mir=null;cd={mat:T()+30,pie:T()+8,tr:T()+15};for(const b of B.values()){b.muerto=b.esc=false;b.bf.length=0;}if(jf!=='yo')O.nace();
+    mir=null;TA.ag=TA.co=0;pone();cd={mat:T()+30,pie:T()+8,tr:T()+15};for(const b of B.values()){b.muerto=b.esc=false;b.bf.length=0;}if(jf!=='yo')O.nace();
     J.classList.add('NS_JU');J.classList.toggle('NS_AS',soyA());agarra();llego=1;
     if(tar)aviso('La partida ya empezo, miras hasta la proxima',5000);
     else if(soyA())aviso('🔪 Sos el ASESINO. Que nadie llegue a la iglesia. Los monstruos tambien te atacan',7000);
-    else aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C agacha (sin linterna, te esconde)',7000);
+    else aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C agacharse y esconderse',7000);
     voces();
   };
   const acaba=()=>{
@@ -158,7 +158,8 @@ export async function NS1(J){
     if(yo.hp<100&&performance.now()-(yo.go||0)>9000)yo.hp=min(100,yo.hp+dt*1.6);
     if(ES.sal&&yo.z<PO.meta&&!yo.esc&&ES.as!==yoI()){yo.esc=true;yo.luz=false;SO.bien();aviso('⛪ Te salvaste',5000);todos({k:'v'});}
   };
-  const linterna=()=>{if(ES?.f!=='juego'||yo.muerto||yo.esc||yo.oculto)return;if(!yo.luz&&yo.bat<4)return aviso('🔋 Sin bateria',1200);yo.luz=!yo.luz;SO.clic();};
+  const linterna=()=>{if(ES?.f!=='juego'||yo.muerto||yo.esc||yo.oculto)return;if(!yo.luz&&yo.bat<4)return aviso('🔋 Sin bateria',1200);yo.luz=!yo.luz;yo.la=false;SO.clic();};
+  const agacha=()=>{if(ES?.f!=='juego'||yo.muerto||yo.esc||yo.oculto)return;if(!TA.ag&&yo.fus)return aviso('Con el fusible no puedes agacharte',1500);TA.ag^=1;if(TA.ag){TA.co=0;yo.la=yo.luz;yo.luz=false;}else{if(yo.la&&yo.bat>0)yo.luz=true;yo.la=false;}pone();};
 
   const opcU=()=>{
     if(!yo||yo.muerto||yo.esc||ES.f!=='juego')return null;if(yo.oculto)return{t:'Salir del armario',f:sale};
@@ -281,7 +282,7 @@ export async function NS1(J){
     SU();const ju=modo!=='menu',m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
     caja('opc',el('h2','',ju?(solo?'Sin conexion':'Sala '+sala):'Opciones'),BT(ju?'Seguir':'Volver',()=>ju?cierra():menu(),'RD_B1 NS_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),elige('Calidad',[['a','Automatica'],['0','Baja'],['1','Media'],['2','Alta']],LS('NS_Q')??'a',v=>{const a=v==='a';LS('NS_Q',a?null:v);mz={n:0,s:0,t:0,f:0};if(!a){V.escalar(1);V.nivelar(+v);}}),m,...(ju?[BT('Salir de la sala',()=>{vuelve();menu();})]:[]),
       el('p','NS_CR','Misiones: conectar los cables en el Departamento 2, girar las 2 valvulas de los Backrooms casi a la vez, sacar el fusible de la Boveda, llevarlo al generador del hall y abrir el porton. Despues corran a la iglesia. Agachado y con la linterna apagada los monstruos no te ven, salvo que estes muy cerca; a Luison no lo enganas, te huele. Los robots ven igual con o sin luz, pero solo hacia adelante. Si cierras una puerta y te quedas al lado, el monstruo golpea y al rato se va. Si escuchas que te dicen mirame, no mires: es La Dama y solo ataca si la miras. Los robots solo cuidan su lugar: si un monstruo te sigue, llevalo hasta ellos.'),
-      el('p','NS_CR','WASD: mover · Raton: mirar · E o clic: usar (mantener en valvulas y generador) · F o clic derecho: linterna · Shift: correr · C: agacharse, haces menos ruido · Enter: chat · M: microfono · Esc: soltar el raton. Asesino: Q matar · G piedra · T trabar puerta · R cortar la luz'),
+      el('p','NS_CR','WASD: mover · Raton: mirar · E o clic: usar (mantener en valvulas y generador) · F o clic derecho: linterna · Shift: correr · C: agacharse o pararse (apaga la linterna y la vuelve a prender), haces menos ruido · Enter: chat · M: microfono · Esc: soltar el raton. Asesino: Q matar · G piedra · T trabar puerta · R cortar la luz'),
       el('p','NS_CR','🎮 Mando: palancas mover y mirar · X usar · Cuadrado linterna · L2 o L3 correr · O agacharse · Triangulo microfono · Asesino: R1 matar, L1 piedra, cruceta arriba trabar, cruceta abajo cortar la luz'),cre());
   };
 
@@ -300,14 +301,14 @@ export async function NS1(J){
   LO(window,'mouseup',()=>{RT.b=0;});
   LO(cv,'pointermove',e=>{if(e.pointerId===RT.id&&e.pointerType!=='mouse'){girar(e.clientX-RT.x,e.clientY-RT.y,.0058);RT.x=e.clientX;RT.y=e.clientY;}});
   for(const f of['pointerup','pointercancel'])LO(cv,f,e=>{if(e.pointerId===RT.id)RT.id=null;});
-  const TK=['KeyW','KeyA','KeyS','KeyD','KeyE','ShiftLeft','ShiftRight','KeyC','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'],UN={KeyE:usa,Space:usa,KeyF:linterna,KeyQ:AS.ma,KeyG:AS.pi,KeyT:AS.tr,KeyR:AS.co,KeyM:()=>voz()};
+  const TK=['KeyW','KeyA','KeyS','KeyD','KeyE','ShiftLeft','ShiftRight','ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'],UN={KeyE:usa,Space:usa,KeyF:linterna,KeyC:agacha,KeyQ:AS.ma,KeyG:AS.pi,KeyT:AS.tr,KeyR:AS.co,KeyM:()=>voz()};
   LO(window,'keydown',e=>{
     if(modo==='menu'||/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName)||e.ctrlKey||e.metaKey)return;if(e.code==='Escape'&&caj==='cables')return cierra();if(me.classList.contains('on')||ES?.f!=='juego')return;
     if(e.code==='Enter'){e.preventDefault();return charla();}if(TK.includes(e.code)||UN[e.code])e.preventDefault();if(!e.repeat)UN[e.code]?.();if(TK.includes(e.code))TE.add(e.code);
   });
   LO(window,'keyup',e=>TE.delete(e.code));LO(window,'blur',()=>{TE.clear();RT.b=0;TA.x=TA.y=0;});
   LO(document,'visibilitychange',()=>{TE.clear();ul=0;mz.f=mz.s=0;SO.pausa(document.hidden);});
-  const PA=MN1({menu:()=>me.classList.contains('on')?me:null,conecta:()=>{},pulsa:i=>{if(i===9)return opciones();if(modo!=='juego'||ES?.f!=='juego')return;if(i===8)return jugadores();if(yo?.muerto||yo?.esc){if(i===0)otro(1);return;}({0:usa,2:linterna,3:()=>voz(),1:()=>{TA.ag^=1;},5:AS.ma,4:AS.pi,12:AS.tr,13:AS.co})[i]?.();}});
+  const PA=MN1({menu:()=>me.classList.contains('on')?me:null,conecta:()=>{},pulsa:i=>{if(i===9)return opciones();if(modo!=='juego'||ES?.f!=='juego')return;if(i===8)return jugadores();if(yo?.muerto||yo?.esc){if(i===0)otro(1);return;}({0:usa,2:linterna,3:()=>voz(),1:agacha,5:AS.ma,4:AS.pi,12:AS.tr,13:AS.co})[i]?.();}});
 
   const H={ti:el('div','NS_RE'),mi:el('div','NS_RA'),no:el('div','NS_NO'),av:el('div','NS_AV'),ba:el('div','NS_BA'),pu:el('div','NS_PU'),us:el('div','NS_US'),vi:el('div','NS_VI'),as:el('div','NS_HA')};
   const BR=(t,n,c)=>{const d=el('div','NS_BR '+c),p=el('div','NS_PI'),i=el('i'),s=el('span','',t);d.title=n;p.append(i);d.append(s,p);H.ba.append(d);return d;},BV=(d,v)=>d.style.setProperty('--v',v.toFixed(3));
@@ -320,7 +321,7 @@ export async function NS1(J){
   const voces=()=>{const ju=ES?.f==='juego'&&yo;for(const p of GE.keys()){const b=B.get(p);if(!b||b.fuera||ju&&b.muerto)VZ.lejos(p);else if(ju)VZ.lugar(p,b.x-cam.x,b.z-cam.z,cam.yaw);else VZ.lugar(p,0,0,0);}if(yo)yo.hab=VZ.on&&VZ.habla();bv.classList.toggle('ha',!!(VZ.on&&VZ.habla()));};
   const pal=el('div','NS_PA'),nub=el('i'),bts=el('div','NS_BT');pal.append(nub);hu.append(pal,bts);
   const bu=bb('NS_Tu','✋','Usar',null);bu.addEventListener('pointerdown',e=>{e.preventDefault();try{bu.setPointerCapture(e.pointerId);}catch(x){}if(yo?.muerto||yo?.esc)return otro(1);RT.b=1;usa();});for(const f of['pointerup','pointercancel','lostpointercapture'])bu.addEventListener(f,()=>{RT.b=0;});
-  const bg=(c,t,n,k)=>{const b=bb(c,t,n,()=>{TA[k]^=1;if(TA[k])TA[k==='co'?'ag':'co']=0;pone();});return b;},bco=bg('NS_Tc','🏃','Correr','co'),bag=bg('NS_Ta','🧎','Agacharse','ag'),pone=()=>{bco.classList.toggle('on',!!TA.co);bag.classList.toggle('on',!!TA.ag);};
+  const bg=(c,t,n,k)=>{const b=bb(c,t,n,()=>{if(k==='ag')return agacha();TA.co^=1;pone();});return b;},bco=bg('NS_Tc','🏃','Correr','co'),bag=bg('NS_Ta','🧎','Agacharse','ag'),pone=()=>{bco.classList.toggle('on',!!TA.co);bag.classList.toggle('on',!!TA.ag);};
   bts.append(bu,bb('NS_Tl','🔦','Linterna',linterna),bco,bag);
   const mv=e=>{const r=pal.getBoundingClientRect(),q=r.width/2;let x=(e.clientX-r.left-q)/q,y=(e.clientY-r.top-q)/q;const n=hypot(x,y);if(n>1){x/=n;y/=n;}const z=v=>abs(v)<.12?0:CL((abs(v)-.12)/.7,0,1)*Math.sign(v);TA.x=z(x);TA.y=z(-y);nub.style.transform=`translate(${x*q*.6}px,${y*q*.6}px)`;};
   pal.addEventListener('pointerdown',e=>{e.preventDefault();pal.setPointerCapture(e.pointerId);mv(e);});pal.addEventListener('pointermove',e=>{if(pal.hasPointerCapture(e.pointerId))mv(e);});for(const f of['pointerup','pointercancel'])pal.addEventListener(f,()=>{TA.x=TA.y=0;nub.style.transform='';});
@@ -373,7 +374,7 @@ export async function NS1(J){
     if(n-t1>250&&modo!=='menu'){t1=n;const a=jf;jf=jefe();if(a!==jf){if(jf==='yo'&&ES?.f==='juego')O.hereda(ES.sal);if(caj==='espera'||ES?.f==='espera'&&!caj)espera();else if(caj==='fin')acaba();}if(jf==='yo'&&ES&&ju)reglas();if(jf==='yo'&&ES&&n-te>2500){te=n;todos({k:'e',e:ES});}voces();}
     if(ju){
       yo.fus=ES.fu.e===1&&LC(ES.fu.p)==='yo';yo.at=max(0,yo.at-dt*1.6);const k=(...c)=>c.some(x=>TE.has(x))?1:0,c={x:0,y:0,co:0,ag:0};
-      if(li&&!yo.oculto&&!ab&&!H.in){c.x=CL(k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')+TA.x+(pm?.x||0),-1,1);c.y=CL(k('KeyW','ArrowUp')-k('KeyS','ArrowDown')+TA.y-(pm?.y||0),-1,1);c.co=k('ShiftLeft','ShiftRight')||TA.co||pm?.b?.[6]>.3||pm?.b?.[10];c.ag=k('KeyC')||TA.ag;}
+      if(li&&!yo.oculto&&!ab&&!H.in){c.x=CL(k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')+TA.x+(pm?.x||0),-1,1);c.y=CL(k('KeyW','ArrowUp')-k('KeyS','ArrowDown')+TA.y-(pm?.y||0),-1,1);c.co=k('ShiftLeft','ShiftRight')||TA.co||pm?.b?.[6]>.3||pm?.b?.[10];if(TA.ag&&(yo.fus||c.co&&!yo.cp))agacha();yo.cp=c.co;c.ag=TA.ag;}
       ac=min(.1,ac+dt);while(ac>=1/60){ac-=1/60;if(li&&!yo.oculto)mov(c);}
       if(li)vida(dt);us=li&&!ab?opcU():null;const ma=RT.b||k('KeyE','Space')||pm?.b?.[0]>.3;gira=-1;if(us?.m&&us.f&&ma){const h=min(.5,ms/1e3);usT+=h;gira=us.g??-1;if(usT>=us.m){usT=-.6;us.f();}else if(floor(usT/.45)!==floor((usT-h)/.45))SO.valvula();}else usT=0;
     }
