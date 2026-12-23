@@ -77,16 +77,17 @@ export async function LN1(J){
   const sale=(p,k)=>k&&R&&!solo?R.a(p,k):0;
   const todos=d=>{if(R&&!solo&&modo==='juego')R.todos(d);};
   const duel=b=>b.bot?jf:b.id;
+  let vt=0;const vb=(m,f)=>{const n=performance.now();if(!f&&n<vt)return;vt=n+[].concat(m).reduce((a,b)=>a+b,0);navigator.vibrate?.(m);};
   const dano=(b,d,a)=>{
     if(b.muerto||b.inv>0)return;
     if(!b.mio){const o=duel(b);if(o!=='yo')sale(o,{k:'g',b:b.bot?b.id:0,d,a:a==='yo'?R.yo:a});return;}
     b.hp-=d;if(a)b.ul={a,t:performance.now()};b.go=1;
-    if(b===yo){V.sacude(.25+d*.012);if(d>10)SO.golpe();navigator.vibrate?.(min(80,d*4));PA.vibra(d/25,min(300,60+d*8));}
+    if(b===yo){V.sacude(.25+d*.012);if(d>10)SO.golpe();vb(d>10?min(350,120+d*5):50,d>10);PA.vibra(d/25,min(300,60+d*8));}
     if(b.hp<=0)muere(b,a||(b.ul&&performance.now()-b.ul.t<10000?b.ul.a:null));
   };
   const LC=k=>R&&k===R.yo?'yo':k,GL=k=>k==='yo'&&R?R.yo:k;
   const muere=(b,a,x)=>{
-    if(b.muerto)return;b.hp=0;b.muerto=performance.now();b.ba=0;
+    if(b.muerto)return;b.hp=0;b.muerto=performance.now();b.ba=0;if(b===yo)vb([300,80,450],1);
     todos({k:'m',v:GL(b.id),a:a?GL(a):0,x:x?1:0});cayo(b,a,x);
   };
   const cayo=(b,a,x)=>{
@@ -324,7 +325,7 @@ export async function LN1(J){
     const l=[...B.values()].filter(b=>!b.fuera).sort((a,b)=>b.ba-a.ba||(a.id<b.id?-1:1));
     for(const b of l)if(!b.bot&&b.ba>rec.v){rec={v:b.ba,n:nom(b.id)};}
     H.rec.textContent=rec.v?'👑 Record de la sala: '+rec.n+' · '+rec.v:'👑 Record de la sala: nadie todavia';
-    H.ra.replaceChildren(...l.map((b,i)=>{const d=el('div',b===yo?'yo':'');const p=el('i');p.style.background=b.col;d.append(p,el('span','',(i+1)+'. '+nom(b.id)),...(b.vo?[el('span','v','🔊')]:[]),el('b','',b.ba));return d;}));
+    H.no.style.setProperty('--n',l.length);H.ra.replaceChildren(...l.map((b,i)=>{const d=el('div',b===yo?'yo':'');const p=el('i');p.style.background=b.col;d.append(p,el('span','',(i+1)+'. '+nom(b.id)),...(b.vo?[el('span','v','🔊')]:[]),el('b','',b.ba));return d;}));
     H.mr.classList.toggle('on',!!yo.muerto);if(yo.muerto)H.mr.textContent='Reapareces en '+max(1,Math.ceil(3-(performance.now()-yo.muerto)/1e3));
     H.mu.classList.toggle('on',performance.now()-az<140);H.pu.classList.toggle('la',!!MI.l);
     const x=H.mi.getContext('2d'),P=v=>(v/TM/2+.5)*128;x.clearRect(0,0,128,128);x.drawImage(mini.c,0,0);
