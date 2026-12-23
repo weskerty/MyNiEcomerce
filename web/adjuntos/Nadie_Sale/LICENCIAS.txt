@@ -1,0 +1,31 @@
+Nadie Sale - cheagana.com
+
+Modelos 3D de Sketchfab, todos con licencia CC BY 4.0
+https://creativecommons.org/licenses/by/4.0/
+Cambios: menos poligonos, texturas mas chicas, partes sacadas o combinadas, huesos y movimientos nuevos.
+
+- Abandoned Horror City - Night Street For Game, de PolyNeast
+  https://sketchfab.com/3d-models/abandoned-horror-city-night-street-for-game-d5531eaf5759476db548fd44daa1022a
+- Apartments, de SrMonteiro
+  https://sketchfab.com/3d-models/apartments-6b81c0e9b2b34f9f892670a673f254db
+- Backrooms VR, de carlcapu9
+  https://sketchfab.com/3d-models/backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed
+- Modular Vintage Living Room, de Renend Studio
+  https://sketchfab.com/3d-models/modular-vintage-living-room-game-ready-pbr-d83c3f837bae4c9aa52fafc476500386
+- Biped robot, de Willy Decarpentrie
+  https://sketchfab.com/3d-models/biped-robot-801d2a245e4a4405a0c2152b35b5e486
+- Combat Robot, de ILUSHANDRO
+  https://sketchfab.com/3d-models/combat-robot-55fe65bbb4074979ac0cb44850df4ddc
+- Skinless Hound, de Pigcraft
+  https://sketchfab.com/3d-models/skinless-hound-exposed-muscle-beast-571d10257011423fa4c4d450e36b350c
+- Smily horror monster, de Bento
+  https://sketchfab.com/3d-models/smily-horror-monster-3d3fc31eddaa409a8f2df564823154e1
+- Terrifying Hooded Horror Woman, de PurplePoint
+  https://sketchfab.com/3d-models/terrifying-hooded-horror-woman-f59d17be392f4494a5b85d927df48ffd
+- Tyrant King (Tyrannosaurus), de Marcel Schanz
+  https://sketchfab.com/3d-models/tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449
+- Uzi, de creationwasteland
+  https://sketchfab.com/3d-models/uzi-fde60adc8aff4c61b6a8bea1f9e0743f
+
+Three.js, licencia MIT
+https://github.com/mrdoob/three.js/blob/dev/LICENSE
