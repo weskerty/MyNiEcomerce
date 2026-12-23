@@ -4,11 +4,12 @@ export const TI={
   risa:{n:'Risa',vp:1.3,vc:3.5,ve:10,oi:.8,da:26,al:1.3,ag:110,q:2,gi:4.6,zo:[8,24,20,39],ca:[13.5,24.9]},
   dama:{n:'La Dama',vp:1.2,vc:4.3,ve:15,oi:0,da:40,al:1.3,ag:130,q:2,gi:5,zo:[-5,7,38,57],ca:[2.5,53]},
   luison:{n:'Luison',vp:1.9,vc:4.5,ve:10,oi:1.7,da:32,al:1.5,ag:170,q:2,gi:5.2,zo:[-50,24,22,58],ca:[-40,33]},
+  ciego:{n:'El Paciente',mo:'risa',ci:1,vp:1.1,vc:4.1,ve:2,oi:2.1,da:30,al:1.3,ag:130,q:2,gi:5,zo:[-29,-10,39.5,55.5],ca:[-19,51]},
   kp:{n:'KP Saurio',vp:1.2,vc:2.7,ve:18,oi:1,da:45,al:2.4,ag:420,q:4,gi:2.4,zo:[-68,-36,18.5,37],ca:[-60,30],ti:[3.4,.13,1.5,2.2]},
   guardia:{n:'Guardia',ro:1,vp:1.1,vc:1.9,ve:14,oi:1,da:0,al:0,vi:300,q:2,gi:2.6,ti:[7,.15,1.7,.45]},
   jefe:{n:'Custodio',ro:1,vp:.8,vc:1.3,ve:16,oi:1,da:0,al:0,vi:950,q:4,gi:1.6,ti:[6,.1,2.2,.6]}};
-export const LM=[['luison'],['dama'],['risa'],['kp'],['guardia',[-17.5,37.4,PI/2]],['guardia',[23.2,34,PI]],['jefe',[-77,24.5,PI/2]]];
-const FI=[[0,-46],[8,20.8],[-3,-26],[2,-60],[-5,-12],[4.9,-37],[0,-70]];
+export const LM=[['luison'],['dama'],['risa'],['kp'],['guardia',[-17.5,37.4,PI/2]],['guardia',[23.2,34,PI]],['jefe',[-77,24.5,PI/2]],['ciego']];
+const FI=[[0,-46],[8,20.8],[-3,-26],[2,-60],[-5,-12],[4.9,-37],[0,-70],[-4,-34]];
 
 export function MO1(M,{golpe,suena,abre}){
   const L=LM.map(([t,p],i)=>({i,t,T:TI[t],x:0,z:0,yaw:0,v:0,st:0,te:0,da:0,hp:TI[t].vi||0,at:0,cd:0,fi:0,ob:null,vo:0,go:null,ru:null,rt:0,ab:0,es:t==='kp'?.26:1,p:p||null,ay:0,ap:0,ap1:0,at0:0}));
@@ -77,9 +78,9 @@ export function MO1(M,{golpe,suena,abre}){
   };
   const mira=(m,V,luz,dt)=>{
     m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;let b=null,n=1e9;const T=m.T,f=(o,R,at)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
-    for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:m.t!=='luison'&&escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
+    for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:T.ci?(j.agacha?1.1:j.v>.5||j.hab?3.4:1.8):m.t!=='luison'&&escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
     if(T.ro)for(const o of L)if(!o.T.ro&&o.st<2)f(o,T.ve,.8);
-    if(b){const nu=m.ob!==b||m.vo<=0;m.ob=b;m.vo=T.ro?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
+    if(b){const nu=m.ob!==b||m.vo<=0;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
     else if(m.ob&&m.vo<=0){m.go=[m.ob.x,m.ob.z,2];m.ru=null;m.ob=null;}
     if(m.ob&&(m.ob.muerto||m.ob.esc||m.ob.st>1)){m.ob=null;m.vo=0;}
   };

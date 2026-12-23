@@ -4,9 +4,12 @@ export const HA=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.ch
 export const PU=[
   {n:'Salida',ej:'x',x:0,z:22,w:3.2,h:2.4,t:1},{n:'Boveda',ej:'z',x:-68.8,z:18.9,w:1.7,h:2.5,t:2},
   {n:'Backrooms',ej:'z',x:-7,z:28,w:2.2,h:2.3,t:0},{n:'Departamentos',ej:'z',x:7,z:28.1,w:1.8,h:2.2,t:0},{n:'Casona',ej:'x',x:0,z:34,w:2,h:2.2,t:0},
-  {n:'Tunel',ej:'z',x:-5.05,z:37.9,w:1.4,h:2.2,t:0},{n:'Pasillo',ej:'z',x:5.35,z:37.9,w:1.4,h:2.2,t:0},{n:'Tunel',ej:'z',x:-30.7,z:36.8,w:1.4,h:2.2,t:0}];
+  {n:'Tunel',ej:'z',x:-5.05,z:37.9,w:1.4,h:2.2,t:0},{n:'Pasillo',ej:'z',x:5.35,z:37.9,w:1.4,h:2.2,t:0},{n:'Tunel',ej:'z',x:-30.7,z:36.8,w:1.4,h:2.2,t:0},{n:'Hospital',ej:'x',x:-12,z:38.8,w:1.4,h:2.2,t:0},{n:'Hospital',ej:'x',x:-27.5,z:38.8,w:1.4,h:2.2,t:0}];
 export const PO={panel:[19.35,21.4],valA:[-66.4,18.75],valB:[-52,37.4],gen:[-6.1,30.6],pal:[2.5,22.4],fus:[[-79.6,33],[-71,36.6],[-75,30]],meta:-72.6,ini:[[-2,31],[2,31],[-2,29],[2,29],[0,32.6],[0,30],[-4.8,28],[4.8,29.5]]};
 
+const IZ=[['p',-28,-11,40,55],['p',-66,-33,20,36],['p',8,23,27.5,28.9],['p',-5,7,38,56],['p',-27,-9,23,33],['b',-28,-11,40,55],['b',-66,-33,20,36],['b',11,21,20,26],['v',-6,6,23,33],['v',-28,-7,36.3,38.3],['v',-28,-11,46,55],['v',-60,-33,20,36],['v',-5,7,38,56],['v',22.6,24,30,38]],LZ=[[-29,-10,45.6,47.6],[-29,-7,36.3,38.3],[22.6,23.9,30,37],[7,21,37.2,38.6],[-24,-9,24,32],[-50,-34,20,36],[-28,-19,48.5,55],[-5,5,23,33],[-16,-11,40,45]];
+export const IT=IZ.length,cosas=(M,s)=>{const q=AZ(s),P=(a,b,c,d,k)=>{let r=null;for(let i=0;i<240;i++){const x=a+q()*(b-a),z=c+q()*(d-c),j=M.K(x,z);if(!M.va[j]||M.DF[j]<2||k&&M.DF[j]>3)continue;r=[M.X(j),M.Z(j)];break;}r??=M.cerca((a+b)/2,(c+d)/2,2);r[2]=(M.alt(r[0],r[1])??0)+.02;return r;};return{it:IZ.map(([t,...z])=>({t,p:P(...z,1)})),la:LZ.map(z=>P(...z))};};
+export const zona=(x,z)=>z<20.4&&x>-25?z<-72.6?'Iglesia':'Calle':x<-68.8?'Boveda':x<-30.7?'Backrooms':z>38.8&&x<-9?'Hospital':z>35.8&&x<-5?'Tunel':x<-7?'Backrooms':z<34.1&&x<7?'Hall':x>5.3&&z>36.8&&z<39||x>22.1?'Pasillo':x>7&&z<36?'Departamentos':'Casona';
 export function MP1(g,rl){
   const{x:X0,z:Z0,c:C,nx:NX,nz:NZ}=g,GR=new Uint8Array(NX*NZ),OV=new Uint8Array(NX*NZ),DF=new Uint8Array(NX*NZ);
   for(let i=0,k=0;i<rl.length;i+=2){GR.fill(rl[i+1],k,k+rl[i]);k+=rl[i];}
