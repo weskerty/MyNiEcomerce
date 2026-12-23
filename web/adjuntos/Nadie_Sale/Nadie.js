@@ -9,7 +9,7 @@ import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js
 import{MN1}from'../../js/lib/Mando.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor,random:RN}=Math,NF=Number.isFinite;
-const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie3',DV=14,EN=['pu','tr','va','it','co','cp'];
+const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie4',DV=14,EN=['pu','tr','va','it','co','cp'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const SK='https://sketchfab.com/3d-models/';
 const CR=[['Calle','PolyNeast','abandoned-horror-city-night-street-for-game-d5531eaf5759476db548fd44daa1022a'],['Departamentos','SrMonteiro','apartments-6b81c0e9b2b34f9f892670a673f254db'],['Backrooms','carlcapu9','backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed'],['Casona','Renend Studio','modular-vintage-living-room-game-ready-pbr-d83c3f837bae4c9aa52fafc476500386'],['Guardia','Willy Decarpentrie','biped-robot-801d2a245e4a4405a0c2152b35b5e486'],['Custodio','ILUSHANDRO','combat-robot-55fe65bbb4074979ac0cb44850df4ddc'],['Luison','Pigcraft','skinless-hound-exposed-muscle-beast-571d10257011423fa4c4d450e36b350c'],['Risa','Bento','smily-horror-monster-3d3fc31eddaa409a8f2df564823154e1'],['La Dama','PurplePoint','terrifying-hooded-horror-woman-f59d17be392f4494a5b85d927df48ffd'],['KP Saurio','Marcel Schanz','tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'],['Uzi','creationwasteland','uzi-fde60adc8aff4c61b6a8bea1f9e0743f']];
@@ -173,15 +173,16 @@ export async function NS1(J){
     PU.forEach((p,i)=>{if(p.t)return;const e=p.w/2,x=p.ej==='x'?CL(yo.x,p.x-e,p.x+e):p.x,z=p.ej==='z'?CL(yo.z,p.z-e,p.z+e):p.z,l=(p.ej==='x'?yo.z-p.z:yo.x-p.x)>0,c=yo.cr??={};if(c[i]&&c[i].l!==l&&hypot(x-yo.x,z-yo.z)<1)c[i].t=t+2;c[i]={l,t:c[i]?.t||0};P(x,z,1.7,ES.pu[i]>1?{t:'🔒 Trabada '+Math.ceil(max(0,ES.tr[i]-t))+' s'}:{t:ES.pu[i]?'Abrir':'Cerrar',f:()=>accion('yo','pu',i),pr:ES.pu[i]?0:c[i].t>t?1.5:-.6},ES.pu[i]?.3:-1.1);});
     if(!fu)AR.forEach((a,i)=>P(a.x,a.z,1.35,gente().some(b=>b.oculto===i+1)?{t:'Ocupado'}:{t:'Esconderse',f:()=>entra(i)},.55));
     if(!ES.luz)P(...PO.panel,1.8,{pr:.6,t:'Conectar los cables',f:cables});
+    if(!ES.bov)P(PU[1].x,PU[1].z,2,{pr:-1,t:'🔒 Boveda: se abre con las 2 valvulas'});
     if(!ES.bov)[PO.valA,PO.valB].forEach((v,i)=>P(...v,1.8,{pr:.5,...(ES.va[i]>t?{t:'Abierta '+Math.ceil(ES.va[i]-t)+' s, falta la otra'}:{t:'Girar la valvula',m:1.8,g:i,f:()=>accion('yo','va',i)})}));
     if(ES.fu.e===0)P(ES.fu.x,ES.fu.z,1.7,{pr:.5,t:'Levantar el fusible',f:()=>accion('yo','fu')});
     if(fu)P(...PO.gen,2.1,{pr:1,t:'Poner el fusible',m:2,f:()=>accion('yo','po')});
     if(!ES.sal)P(...PO.pal,1.8,{pr:.5,...(!ES.ki?{t:'Escribir el codigo',f:teclado}:ES.luz&&ES.fu.e===2?{t:'Abrir el porton',m:2.5,f:()=>accion('yo','sal')}:{t:'Sin energia: falta '+[...(ES.luz?[]:['la luz']),...(ES.fu.e===2?[]:['el fusible'])].join(' y ')})});
-    CS.it.forEach(({t:k,p},i)=>{if(ES.it[i])return;P(p[0],p[1],1.6,{pr:.2,...(k==='p'?yo.bat>92?{t:'🔋 Pilas, ya tenes carga'}:{t:'Cambiar las pilas',f:()=>junta(i,k)}:k==='b'?yo.hp>95?{t:'🩹 Botiquin, no te hace falta'}:{t:'Curarse',m:1.6,f:()=>junta(i,k)}:yo.bo>1?{t:'🍾 Ya llevas 2'}:{t:'Levantar la botella',f:()=>junta(i,k)})});});
+    CS.it.forEach(({t:k,p},i)=>{if(ES.it[i])return;P(p[0],p[1],1.6,{pr:.2,...(k==='b'?yo.hp>95?{t:'🩹 Botiquin, no te hace falta'}:{t:'Curarse',m:1.6,f:()=>junta(i,k)}:yo.bo>1?{t:'🍾 Ya llevas 2'}:{t:'Levantar la botella',f:()=>junta(i,k)})});});
     if(!L.length&&fu)return{t:'Soltar el fusible',f:()=>accion('yo','su')};
     return L.sort((a,b)=>a.d-b.d)[0]||null;
   };
-  const junta=(i,k)=>{if(ES.it[i])return;if(jf!=='yo')ES.it[i]=1;accion('yo','ob',i);if(k==='p'){yo.bat=100;SO.clic();aviso('🔋 Pilas nuevas',1500);}else if(k==='b'){yo.hp=min(100,yo.hp+60);SO.papel();aviso('🩹 Mejor',1500);}else{yo.bo++;SO.vaso();aviso(J.classList.contains('NS_TO')?'🍾 Tirala para distraerlos':'🍾 G para tirarla y distraerlos',2500);}};
+  const junta=(i,k)=>{if(ES.it[i])return;if(jf!=='yo')ES.it[i]=1;accion('yo','ob',i);if(k==='b'){yo.hp=min(100,yo.hp+60);SO.papel();aviso('🩹 Mejor',1500);}else{yo.bo++;SO.vaso();aviso(J.classList.contains('NS_TO')?'🍾 Tirala para distraerlos':'🍾 G para tirarla y distraerlos',2500);}};
   const teclado=()=>{SU();let s='';const v=el('div','NS_TV'),g=el('div','NS_TG'),er=el('p','',Object.keys(yo.cg).length<4?'Los 4 numeros estan pintados en las paredes: Casona, Hospital, Departamentos y Backrooms':'Ya tenes los 4'),pi=()=>{v.textContent=(s+'____').slice(0,4).split('').join(' ');},no=el('p','NS_CR','Tus notas: '+[0,1,2,3].map(i=>yo.cg[i]??'?').join(' '));
     for(const n of[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'])g.append(BT(String(n),()=>{SO.tecla();if(n==='⌫')s=s.slice(0,-1);else if(n!=='OK'){if(s.length<4)s+=n;}else if(s.length===4){if(+s===+ES.co.join('')){accion('yo','cod',+s);return cierra();}accion('yo','cod',+s);SO.mal();vb(120);er.textContent='Codigo incorrecto, eso hizo mucho ruido';s='';}pi();}));
     pi();caja('teclado',el('h2','','🔢 Porton'),er,no,v,g,BT('Volver',cierra));};
