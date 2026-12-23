@@ -41,7 +41,7 @@ export function SN1(){
     paso(o,f,k){const n=performance.now();if(o){if(n-tp<25)return;tp=n;}const[v,p]=lug(o,k?14:6);soplo(f*v,k?.2:.09,k?240:620,k?50:160,'lowpass',p);if(k)nota(f*v*.8,.2,70,34,'sine',p);},
     voz(t,o){const[v,p]=lug(o,15);VO[t]?.(v*.8,p);},
     susurro(o){const[v,p]=lug(o,16);for(let i=0;i<5;i++)soplo(v*.35,.22,3200,1700,'bandpass',p,i*.2+RN()*.08);},
-    ciego(t,o){const[v,p]=lug(o,14);nota(v*.4,.8,t==='luison'?420:1150,t==='luison'?160:500,'sawtooth',p);soplo(v*.4,.7,1800,500,'bandpass',p);},
+    golpea(o){const[v,p]=lug(o,16);soplo(v*.9,.22,420,60,'lowpass',p);nota(v*.6,.2,92,40,'triangle',p);nota(v*.15,.25,310,180,'sawtooth',p,.03);},
     tiro(o){const[v,p]=lug(o,26);soplo(v*.5,.1,2600,420,'bandpass',p);nota(v*.3,.08,170,55,'square',p);},
     roto(o){const[v,p]=lug(o,24);soplo(v,1.2,1500,50,'lowpass',p);nota(v*.4,1.6,520,40,'sawtooth',p);},
     golpe(){soplo(.6,.22,800,110);nota(.4,.2,130,45,'triangle');},

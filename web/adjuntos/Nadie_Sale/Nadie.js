@@ -9,7 +9,7 @@ import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js
 import{MN1}from'../../js/lib/Mando.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor,random:RN}=Math,NF=Number.isFinite;
-const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie1',DV=14,EN=['pu','tr','va'];
+const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie2',DV=14,EN=['pu','tr','va'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const SK='https://sketchfab.com/3d-models/';
 const CR=[['Calle','PolyNeast','abandoned-horror-city-night-street-for-game-d5531eaf5759476db548fd44daa1022a'],['Departamentos','SrMonteiro','apartments-6b81c0e9b2b34f9f892670a673f254db'],['Backrooms','carlcapu9','backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed'],['Casona','Renend Studio','modular-vintage-living-room-game-ready-pbr-d83c3f837bae4c9aa52fafc476500386'],['Guardia','Willy Decarpentrie','biped-robot-801d2a245e4a4405a0c2152b35b5e486'],['Custodio','ILUSHANDRO','combat-robot-55fe65bbb4074979ac0cb44850df4ddc'],['Luison','Pigcraft','skinless-hound-exposed-muscle-beast-571d10257011423fa4c4d450e36b350c'],['Risa','Bento','smily-horror-monster-3d3fc31eddaa409a8f2df564823154e1'],['La Dama','PurplePoint','terrifying-hooded-horror-woman-f59d17be392f4494a5b85d927df48ffd'],['KP Saurio','Marcel Schanz','tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'],['Uzi','creationwasteland','uzi-fde60adc8aff4c61b6a8bea1f9e0743f']];
@@ -83,10 +83,10 @@ export async function NS1(J){
     if(!saca&&ES.fu.e===1&&LC(ES.fu.p)===o.id&&d>20)suelta(o);
   };
   const oye=(s,m,b)=>{
-    if(s==='tiro')return;if(s==='vio'||s==='alto')SO.voz(m.t,m);else if(s==='ciego')SO.ciego(m.t,m);else if(s==='huye')SO.voz(m.t,m);else if(s==='roto')SO.roto(m);else if(s==='susurro')SO.susurro(m);else if(s==='mirame')SO.mirame(m);
+    if(s==='tiro')return;if(s==='vio'||s==='alto')SO.voz(m.t,m);else if(s==='golpea'){const q=PU[b?.id];if(q){SO.golpea(q);const x=q.ej==='x';if(yo&&!yo.muerto&&hypot(yo.x-CL(yo.x,q.x-(x?q.w/2:0),q.x+(x?q.w/2:0)),yo.z-CL(yo.z,q.z-(x?0:q.w/2),q.z+(x?0:q.w/2)))<1.6){pel=max(pel,.35);vb(45);aviso('🚪 Aguantas la puerta, no te alejes',1300);}}}else if(s==='huye')SO.voz(m.t,m);else if(s==='roto')SO.roto(m);else if(s==='susurro')SO.susurro(m);else if(s==='mirame')SO.mirame(m);
     if(s==='alto'&&b&&(b===yo||b.id===yoI()))aviso('🤖 ALTO. Zona custodiada',1800);
   };
-  O=MO1(M,{golpe,suena:(s,m,b)=>{oye(s,m,b);if(s!=='tiro')todos({k:'s',s,i:m.i,b:b?.j?(b===yo?yoI():b.id):0});},abre:i=>{if(ES.pu[i]===1){ES.pu[i]=0;marca();}}});
+  O=MO1(M,{golpe,suena:(s,m,b)=>{oye(s,m,b);if(s!=='tiro')todos({k:'s',s,i:m.i,b:s==='golpea'?b.id:b?.j?(b===yo?yoI():b.id):0});},abre:i=>{if(ES.pu[i]===1){ES.pu[i]=0;marca();}}});
   O.ce=i=>ES?ES.pu[i]:0;O.nace();
   const suelta=o=>{ES.fu={e:0,p:'',x:o.x,z:o.z};marca();};
 
@@ -105,7 +105,7 @@ export async function NS1(J){
   const accion=(p,a,i)=>{
     if(jf!=='yo'){if(p==='yo')R?.a(jf,{k:'a',a,i});return;}
     if(ES?.f!=='juego')return;const t=T(),g=p==='yo'?yoI():p,as=ES.as===g,o=p==='yo'?yo:B.get(p);if(!o||o.muerto||o.esc)return;
-    if(a==='pu'&&PU[i]&&!PU[i].t&&ES.pu[i]<2&&cerca(p,[PU[i].x,PU[i].z],3)){ES.pu[i]=ES.pu[i]?0:1;O.ruido(PU[i].x,PU[i].z,6);marca();}
+    if(a==='pu'&&PU[i]&&!PU[i].t&&ES.pu[i]<2&&cerca(p,[PU[i].x,PU[i].z],3)&&(ES.pu[i]||![...O.L.filter(m=>m.st<3),...gente().filter(b=>!b.muerto),yo].some(q=>[-.25,0,.25].some(e=>M.en(i,q.x+e,q.z)||M.en(i,q.x,q.z+e))))){ES.pu[i]=ES.pu[i]?0:1;O.ruido(PU[i].x,PU[i].z,6);marca();}
     else if(a==='tr'&&as&&PU[i]&&!PU[i].t&&ES.pu[i]<2&&cerca(p,[PU[i].x,PU[i].z],4)&&t>(ro.tr||0)){ro.tr=t+25;ES.pu[i]=2;ES.tr[i]=t+20;marca();}
     else if(a==='cor'&&as&&ES.luz&&!ES.sal&&t>ES.lu2){ES.luz=0;ES.lu2=t+90;marca();}
     else if(a==='luz'&&!ES.luz&&cerca(p,PO.panel,3)){ES.luz=1;ES.lu2=max(ES.lu2,t+60);marca();}
@@ -137,7 +137,7 @@ export async function NS1(J){
     J.classList.add('NS_JU');J.classList.toggle('NS_AS',soyA());agarra();llego=1;
     if(tar)aviso('La partida ya empezo, miras hasta la proxima',5000);
     else if(soyA())aviso('🔪 Sos el ASESINO. Que nadie llegue a la iglesia. Los monstruos tambien te atacan',7000);
-    else aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C agacha',7000);
+    else aviso(J.classList.contains('NS_TO')?'Palanca para moverte, desliza para mirar. ✋ usa, 🔦 linterna, 🏃 corre, 🧎 agacha':'WASD mover · Raton mira · E o clic usa · F linterna · Shift corre · C agacha (sin linterna, te esconde)',7000);
     voces();
   };
   const acaba=()=>{
@@ -163,7 +163,7 @@ export async function NS1(J){
   const opcU=()=>{
     if(!yo||yo.muerto||yo.esc||ES.f!=='juego')return null;if(yo.oculto)return{t:'Salir del armario',f:sale};
     const s=sin(yo.yaw),k=cos(yo.yaw),L=[],P=(x,z,r,o,mi=.35)=>{const a=x-yo.x,b=z-yo.z,d=hypot(a,b);if(d<r&&(d<.5||(a*s+b*k)/d>mi))L.push({d:d-(o.pr||0),...o});},t=T(),fu=ES.fu.e===1&&LC(ES.fu.p)==='yo';
-    PU.forEach((p,i)=>{if(p.t)return;const e=p.w/2,x=p.ej==='x'?CL(yo.x,p.x-e,p.x+e):p.x,z=p.ej==='z'?CL(yo.z,p.z-e,p.z+e):p.z;P(x,z,1.7,ES.pu[i]>1?{t:'🔒 Trabada '+Math.ceil(max(0,ES.tr[i]-t))+' s'}:{t:ES.pu[i]?'Abrir':'Cerrar',f:()=>accion('yo','pu',i)},.3);});
+    PU.forEach((p,i)=>{if(p.t)return;const e=p.w/2,x=p.ej==='x'?CL(yo.x,p.x-e,p.x+e):p.x,z=p.ej==='z'?CL(yo.z,p.z-e,p.z+e):p.z,l=(p.ej==='x'?yo.z-p.z:yo.x-p.x)>0,c=yo.cr??={};if(c[i]&&c[i].l!==l&&hypot(x-yo.x,z-yo.z)<1)c[i].t=t+2;c[i]={l,t:c[i]?.t||0};P(x,z,1.7,ES.pu[i]>1?{t:'🔒 Trabada '+Math.ceil(max(0,ES.tr[i]-t))+' s'}:{t:ES.pu[i]?'Abrir':'Cerrar',f:()=>accion('yo','pu',i),pr:ES.pu[i]?0:c[i].t>t?1.5:-.6},ES.pu[i]?.3:-1.1);});
     if(!fu)AR.forEach((a,i)=>P(a.x,a.z,1.35,gente().some(b=>b.oculto===i+1)?{t:'Ocupado'}:{t:'Esconderse',f:()=>entra(i)},.55));
     if(!ES.luz)P(...PO.panel,1.8,{pr:.6,t:'Conectar los cables',f:cables});
     if(!ES.bov)[PO.valA,PO.valB].forEach((v,i)=>P(...v,1.8,{pr:.5,...(ES.va[i]>t?{t:'Abierta '+Math.ceil(ES.va[i]-t)+' s, falta la otra'}:{t:'Girar la valvula',m:1.8,g:i,f:()=>accion('yo','va',i)})}));
@@ -222,7 +222,7 @@ export async function NS1(J){
     else if(d.k==='g'){if(p===jf&&NF(d.d)&&d.d>0)dano(min(60,d.d),d.m|0,d.s);}
     else if(d.k==='k'){const b=B.get(p);if(ES?.f==='juego'&&ES.as===p&&b&&!b.muerto&&n-(g.ma||0)>25e3&&yo&&!yo.esc&&!yo.mira&&!yo.oculto&&hypot(b.x-yo.x,b.z-yo.z)<4.5){g.ma=n;yo.hp=0;pel=1;SO.golpe();muere('el asesino');}}
     else if(d.k==='p'){if(ES?.f==='juego'&&ES.as===p&&n-(g.pi||0)>6e3&&Array.isArray(d.q)&&d.q.length===4&&d.q.every(NF)&&abs(d.q[0])<95&&abs(d.q[1])<95&&abs(d.q[3])<1){g.pi=n;tira(d.q);}}
-    else if(d.k==='s'){const m=O.L[d.i];if(p===jf&&m&&typeof d.s==='string')oye(d.s,m,typeof d.b==='string'?{id:d.b}:null);}
+    else if(d.k==='s'){const m=O.L[d.i];if(p===jf&&m&&typeof d.s==='string')oye(d.s,m,typeof d.b==='string'||Number.isInteger(d.b)?{id:d.b}:null);}
     else if(d.k==='v'){if(yo&&ES?.f==='juego'&&n-(g.sa||0)>5e3){g.sa=n;nota('⛪ '+nom(p)+' llego a la iglesia');}}
     else if(d.k==='t'){if(n-(g.ch||0)<700||B.get(p)?.muerto&&ES?.f==='juego'&&!yo?.muerto)return;g.ch=n;const t=LI(d.t,120);if(t)nota(nom(p)+': '+t,'ch');}
   };
@@ -280,7 +280,7 @@ export async function NS1(J){
   const opciones=()=>{
     SU();const ju=modo!=='menu',m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
     caja('opc',el('h2','',ju?(solo?'Sin conexion':'Sala '+sala):'Opciones'),BT(ju?'Seguir':'Volver',()=>ju?cierra():menu(),'RD_B1 NS_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),elige('Calidad',[['a','Automatica'],['0','Baja'],['1','Media'],['2','Alta']],LS('NS_Q')??'a',v=>{const a=v==='a';LS('NS_Q',a?null:v);mz={n:0,s:0,t:0,f:0};if(!a){V.escalar(1);V.nivelar(+v);}}),m,...(ju?[BT('Salir de la sala',()=>{vuelve();menu();})]:[]),
-      el('p','NS_CR','Misiones: conectar los cables en el Departamento 2, girar las 2 valvulas de los Backrooms casi a la vez, sacar el fusible de la Boveda, llevarlo al generador del hall y abrir el porton. Despues corran a la iglesia. La linterna en la cara hace retroceder a Luison, La Dama y Risa, no a KP Saurio ni a los robots. Si escuchas que te dicen mirame, no mires: es La Dama y solo ataca si la miras. Los robots solo cuidan su lugar: si un monstruo te sigue, llevalo hasta ellos.'),
+      el('p','NS_CR','Misiones: conectar los cables en el Departamento 2, girar las 2 valvulas de los Backrooms casi a la vez, sacar el fusible de la Boveda, llevarlo al generador del hall y abrir el porton. Despues corran a la iglesia. Agachado y con la linterna apagada los monstruos no te ven, salvo que estes muy cerca; a Luison no lo enganas, te huele. Los robots ven igual con o sin luz, pero solo hacia adelante. Si cierras una puerta y te quedas al lado, el monstruo golpea y al rato se va. Si escuchas que te dicen mirame, no mires: es La Dama y solo ataca si la miras. Los robots solo cuidan su lugar: si un monstruo te sigue, llevalo hasta ellos.'),
       el('p','NS_CR','WASD: mover · Raton: mirar · E o clic: usar (mantener en valvulas y generador) · F o clic derecho: linterna · Shift: correr · C: agacharse, haces menos ruido · Enter: chat · M: microfono · Esc: soltar el raton. Asesino: Q matar · G piedra · T trabar puerta · R cortar la luz'),
       el('p','NS_CR','🎮 Mando: palancas mover y mirar · X usar · Cuadrado linterna · L2 o L3 correr · O agacharse · Triangulo microfono · Asesino: R1 matar, L1 piedra, cruceta arriba trabar, cruceta abajo cortar la luz'),cre());
   };
@@ -311,7 +311,7 @@ export async function NS1(J){
 
   const H={ti:el('div','NS_RE'),mi:el('div','NS_RA'),no:el('div','NS_NO'),av:el('div','NS_AV'),ba:el('div','NS_BA'),pu:el('div','NS_PU'),us:el('div','NS_US'),vi:el('div','NS_VI'),as:el('div','NS_HA')};
   const BR=(t,n,c)=>{const d=el('div','NS_BR '+c),p=el('div','NS_PI'),i=el('i'),s=el('span','',t);d.title=n;p.append(i);d.append(s,p);H.ba.append(d);return d;},BV=(d,v)=>d.style.setProperty('--v',v.toFixed(3));
-  H.hp=BR('❤️','Vida','v');H.es=BR('🏃','Aire','f');H.bt=BR('🔋','Linterna','c');H.ut=el('span');H.up=el('i');H.us.append(H.ut,H.up);
+  H.hp=BR('❤️','Vida','v');H.es=BR('🏃','Aire','f');H.bt=BR('🔋','Linterna','c');H.oc=el('span','NS_OC','🫥 Oculto');H.ba.append(H.oc);H.ut=el('span');H.up=el('i');H.us.append(H.ut,H.up);
   const bb=(c,t,n,f)=>{const b=el('button','NS_B '+c,t);b.setAttribute('aria-label',n);b.onclick=f;return b;},bv=bb('NS_BV no','🎤','Microfono',()=>voz());
   hu.append(H.vi,H.ti,H.mi,H.no,H.av,H.ba,H.pu,H.us,H.as,bb('NS_BM','☰','Menu',()=>opciones()),bb('NS_BC','💬','Chat',()=>charla()),bv,bb('NS_BJ','🧑','Jugadores',()=>jugadores()));
   const HB=[['ma','🔪','Matar','Q'],['pi','🪨','Tirar piedra','G'],['tr','🔒','Trabar puerta','T'],['co','🌑','Cortar la luz','R']].map(([k,t,n,q])=>{const b=bb('NS_HB','',n,()=>AS[k]());b.append(el('span','',t),el('u','',q),el('i'));H.as.append(b);return[k,b];});
@@ -334,7 +334,7 @@ export async function NS1(J){
   const TX=(e,t)=>{if(e.textContent!==t)e.textContent=t;},MI=[0,1,2,3,4].map(()=>{const d=el('div');H.mi.append(d);return d;});
   const hud=()=>{
     if(ES?.f!=='juego'||!yo)return;const t=T(),q=max(0,ES.tf-t),as=soyA(),fu=ES.fu.e===1,mf=fu&&LC(ES.fu.p)==='yo';
-    TX(H.ti,(ES.sal?'🚨 ':'⏳ ')+floor(q/60)+':'+String(floor(q%60)).padStart(2,'0'));H.ti.classList.toggle('al',q<60);BV(H.hp,yo.hp/100);BV(H.es,yo.est/100);BV(H.bt,yo.bat/100);H.hp.classList.toggle('al',yo.hp<35);H.es.classList.toggle('al',!!yo.can);H.bt.classList.toggle('al',yo.bat<15);
+    TX(H.ti,(ES.sal?'🚨 ':'⏳ ')+floor(q/60)+':'+String(floor(q%60)).padStart(2,'0'));H.ti.classList.toggle('al',q<60);BV(H.hp,yo.hp/100);BV(H.es,yo.est/100);BV(H.bt,yo.bat/100);H.oc.classList.toggle('on',yo.agacha&&!yo.luz);H.hp.classList.toggle('al',yo.hp<35);H.es.classList.toggle('al',!!yo.can);H.bt.classList.toggle('al',yo.bat<15);
     const v=ES.va.map(x=>x>t?Math.ceil(x-t):0),L=ES.sal?['⛪ Corre a la iglesia, al final de la calle']:[(ES.luz?'✅ ':'💡 ')+'Volver la luz: Departamento 2',(ES.bov?'✅ ':'🔧 ')+'2 valvulas en Backrooms'+(ES.bov?'':v[0]||v[1]?' · '+(v[0]||v[1])+' s':''),(ES.fu.e===2?'✅ ':'🔋 ')+(mf?'Lleva el fusible al generador del hall':fu?'Alguien lleva el fusible':'Fusible de la Boveda al generador'),'🚪 Abrir el porton del hall'];
     if(as)L.unshift('🔪 Sos el asesino');MI.forEach((d,i)=>{TX(d,L[i]||'');d.hidden=!L[i];});
     const vv=yo.muerto||yo.esc,m=mir&&B.get(mir);TX(H.ut,vv?(m?'👁️ '+nom(mir)+' · toca para cambiar':yo.esc?'Te salvaste':'Moriste'):us?(us.m&&us.f?'Mantene · ':'')+us.t:'');H.us.classList.toggle('on',!!H.ut.textContent);H.us.classList.toggle('no',!vv&&!us?.f);H.us.style.setProperty('--v',us?.m?min(1,usT/us.m):0);H.pu.classList.toggle('on',!!us?.f);
