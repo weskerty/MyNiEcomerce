@@ -212,10 +212,14 @@
   (async()=>{
     while(!window.__CS)await new Promise(r=>setTimeout(r,100));
     const p=window.__CS;
-    p.addEventListener('message',e=>{const d=String(e.data);if(d.startsWith('C:'))RS(JSON.parse(d.slice(2)));if(d.startsWith('N:H:'))AT1(JSON.parse(d.slice(4)));});
+    p.addEventListener('message',e=>{const d=String(e.data);if(d.startsWith('C:'))RS(JSON.parse(d.slice(2)));if(d.startsWith('N:H:'))AT1(JSON.parse(d.slice(4)));if(d==='V:u'||d==='V:d')dispatchEvent(new CustomEvent('volumen',{detail:d[2]}));});
     p.start();p.postMessage('C:');
     if(JSON.parse(window.__APP.cfg()).am)window.EM1(/low|dark/.test(localStorage.perf)?'0':'1');
   })();
+  let VB=0;
+  window.VB1=o=>{if(!o===!VB)return;VB=o?1:0;window.__CS?.postMessage('V:'+VB);};
+  document.addEventListener('contentUnload',()=>window.VB1(0));
+  if(JSON.parse(window.__APP.cfg()).os==='ios')navigator.vibrate=p=>{window.__CS?.postMessage('Y:'+[].concat(p).slice(0,20).map(n=>Math.max(0,+n||0)).join(','));return true;};
   if(JSON.parse(window.__APP.cfg()).tv){
     const st=document.createElement('style'),Q='a[href],button,input,select,textarea,video[controls],[tabindex]:not([tabindex="-1"])';
     st.textContent=':focus{outline:3px solid #fff!important;outline-offset:2px}';
