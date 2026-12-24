@@ -3,7 +3,7 @@
 
 ### SPA sencillo pero veloz
 
-Tamaño HTML/CSS/JS: 7.8MB · Imagenes: 43.8MB · Video/audio: 8.3MB · Fuentes: 3.0MB · JSON/texto: 1.7MB · Binarios: 9.8MB · Total: 74.3MB\
+Tamaño HTML/CSS/JS: 7.9MB · Imagenes: 43.8MB · Video/audio: 8.3MB · Fuentes: 3.0MB · JSON/texto: 1.7MB · Binarios: 9.8MB · Total: 74.4MB\
 A/: 1.6MB
 
 **Uso actual:** expositor de artículos. Para que gente con interes ambiental levante sus tiendas ecologicas facilmente.

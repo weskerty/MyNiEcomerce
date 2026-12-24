@@ -1,0 +1,11 @@
+Ratas en Fuga - cheagana.com
+
+Ideas y reglas (sin copiar archivos):
+- Lix, de Simon Naarmann, CC0, https://github.com/SimonN/LixD
+- openlem3d, de Daniel Lehmann, MIT, https://github.com/danlehmann/openlem3d
+
+Rata, ratonera y texturas: Poly Haven, CC0, https://polyhaven.com/license (menos poligonos y texturas mas chicas; lista completa en las licencias de Caca)
+
+Three.js, licencia MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE
+
+Codigo, niveles y sonidos: propios de cheagana.com
