@@ -19,7 +19,7 @@ export function SN1(){
       if(!A)return;const t=A.currentTime;go.g.gain.setTargetAtTime(q.agua?.1:.035,t,.5);mo.g.gain.setTargetAtTime(q.roza*.09,t,.05);mo.b.frequency.setTargetAtTime(q.e==='r'?1700:520,t,.05);va.g.gain.setTargetAtTime(q.vapor*.2,t,.1);
       ns-=dt;if(ns<0){ns=1.2+RN()*3.4;const f=700+RN()*900;nota(.05,.07,f,f*1.9);nota(.022,.1,f*1.2,f*2,'sine',.16);}
       if(q.zum>0){cp-=dt;if(cp<0){cp=.09;nota(.035*q.zum,.1,205+RN()*25,190+RN()*20,'sawtooth');}}
-      if(!mu||A.state!=='running')return;if(tm<t)tm=t+.1;
+      if(!mu||q.sm||A.state!=='running')return;if(tm<t)tm=t+.1;
       while(tm<t+.25){const k=S.k=(S.k||0)+1,b=(k>>3)%8,p=k%8,d=tm-t,o=q.jefe?1.12:1;if(p===0||p===3||p===6)nota(.2,.26,BA[b]*o,BA[b]*o*.98,'triangle',d,MG);if(p%4===2){soM(.05,.05,d);}if((k*7+(k>>4)*3)%5===0){const f=220*2**((ME[(k*5+(k>>3))%8])/12)*o;nota(.055,.24,f,f,'square',d,MG);}if(q.jefe&&p%2===0)nota(.1,.09,BA[b]*2,BA[b]*2,'sawtooth',d,MG);tm+=q.jefe?.13:.19;}
     },
     salto(k,e){ch(.3,e==='d'?.6:1);if(k===0&&RN()<.35){const f=95+RN()*60;nota(.2,.16+RN()*.12,f,f*.6,'sawtooth');}else if(k===1)nota(.12,.12,500,1300);else if(k===4)nota(.09,.3,1400,1380,'triangle');else if(k===2)soplo(.2,.3,300,90);},

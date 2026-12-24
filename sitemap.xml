@@ -26,6 +26,11 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://cheagana.com/A/Ratas_en_Fuga</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://cheagana.com/A/RE_outbreak_Web_Online</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>

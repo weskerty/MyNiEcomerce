@@ -4,6 +4,7 @@ export{MD1};
 const{sin,cos,PI,abs,min,max,floor,hypot,exp,random:RN}=Math,BS='/web/adjuntos/Caca/',C=16,NR=64,V3=T.Vector3;
 const MA=[null,['barro','barron',.16],['t3','n3',.12],['t6','n6',.125],['t9','n9',.2]];
 const CA=[[[1,0,0],[0,1,0],[0,0,1]],[[-1,0,0],[0,0,1],[0,1,0]],[[0,1,0],[0,0,1],[1,0,0]],[[0,-1,0],[1,0,0],[0,0,1]],[[0,0,1],[1,0,0],[0,1,0]],[[0,0,-1],[0,1,0],[1,0,0]]];
+const TE=[['t4',[1,1,1],[2,1.75,1.5],'t6',.62],['t2',[1,.95,.9],[1.9,1.5,1.2],'t7',.6],['t0',[.75,.8,.82],[1.7,1.6,1.5],'t6',.5],['t8',[1.7,1.6,1.5],[2.2,1.8,1.3],'t7',.7],['t1',[1.2,1.25,1.35],[1.6,1.65,1.7],'t5',.7]];
 export function VI1(cv,gl,niv,MO){
   const re=new T.WebGLRenderer({canvas:cv,context:gl});re.setClearColor(0x07090c,1);re.shadowMap.enabled=true;re.shadowMap.type=T.PCFSoftShadowMap;re.toneMapping=T.ACESFilmicToneMapping;re.toneMappingExposure=1.25;
   const es=new T.Scene(),ca=new T.PerspectiveCamera(50,1,.12,220),TL=new T.TextureLoader(),TX=new Map();es.fog=new T.Fog(0x07090c,60,170);
@@ -48,19 +49,21 @@ export function VI1(cv,gl,niv,MO){
   const ag=new T.Mesh(new T.PlaneGeometry(1,1,48,16),new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0}},vertexShader:'uniform float t;varying vec3 P;void main(){vec4 p=modelMatrix*vec4(position,1.);p.y+=sin(p.x*.8+t*1.7)*.09+sin(p.z*1.1+t*1.3)*.07;P=p.xyz;gl_Position=projectionMatrix*viewMatrix*p;}',fragmentShader:'uniform float t;varying vec3 P;void main(){vec2 q=P.xz;float a=0.;for(int i=0;i<3;i++){float f=float(i);q+=vec2(sin(q.y*1.3+t*.6+f),cos(q.x*1.1-t*.5+f*2.));a+=1./(.06+abs(sin(q.x)+cos(q.y)));}a=pow(a*.07,1.6);gl_FragColor=vec4(vec3(.03,.13,.1)+vec3(.25,.5,.35)*min(a,.9),.86);}'}));ag.rotation.x=-PI/2;es.add(ag);
   const ti=(t,c)=>{const e=document.createElement('canvas');e.width=256;e.height=64;const x=e.getContext('2d');x.font='700 42px sans-serif';x.textAlign='center';x.textBaseline='middle';x.lineWidth=7;x.strokeStyle='#000';x.strokeText(t,128,34);x.fillStyle=c;x.fillText(t,128,34);const s=new T.Sprite(new T.SpriteMaterial({map:new T.CanvasTexture(e),transparent:true}));s.scale.set(6,1.5,1);return s;};
   const O=new T.Object3D(),M4=new T.Matrix4(),v1=new V3(),v2=new V3(),ray=new T.Raycaster(),CO=new T.Color();O.rotation.order='YXZ';
+  const liq=new T.MeshBasicMaterial({color:0x1c4a36,transparent:true,opacity:.72,depthWrite:false});
   let ex=null,TR=[];
   const V={T,ca,es,
     medida(w,h){W=w;H=h;const r=min(devicePixelRatio||1,niv>1?1.6:niv?1.25:1)*e1;re.setPixelRatio(r);re.setSize(w,h,false);ca.aspect=w/h;ca.updateProjectionMatrix();},
     nivelar(n){niv=n;so.castShadow=n>0;V.medida(W,H);},escalar(k){e1=k;V.medida(W,H);},get niv(){return niv;},get e1(){return e1;},
     nivel1(l,trs){
-      L=l;if(mu){es.remove(mu);mu.traverse(o=>{if(o.geometry)o.geometry.dispose();});}mu=new T.Group();es.add(mu);CH.clear();su.clear();TR=[];px.fill(-999);
+      L=l;if(mu){es.remove(mu);mu.traverse(o=>{if(o.geometry)o.geometry.dispose();});}mu=new T.Group();es.add(mu);{const q=TE[L.te||0],k=n=>'n'+n.slice(1);pa.map=tx(q[0],1);pa.normalMap=tx(k(q[0]));pa.color.setRGB(...q[1]);MT[1].color.setRGB(...q[2]);MT[3].map=tx(q[3],1);MT[3].normalMap=tx(k(q[3]));MT[3].color.setScalar(q[3]==='t6'?1:1.7);}CH.clear();su.clear();TR=[];px.fill(-999);
       for(let z=0;z*C<L.D;z++)for(let y=0;y*C<L.H;y++)for(let x=0;x*C<L.W;x++)troz(x,y,z);
-      mu.add(plano(L.W+40,L.H+30,(a,b)=>[[a-20,b-2,-.3],[0,0,1]],pa));
+      mu.add(plano(L.W+50,L.H+50,(a,b)=>[[a-25,b-24,-.3],[0,0,1]],pa));
       if(L.m){mu.add(plano(L.W,L.H+4,(a,b)=>[[a,b,L.D+.05],[0,0,-1]],pa,1));mu.add(plano(L.D+1,L.H+4,(a,b)=>[[-.05,b,a-.3],[1,0,0]],pa,1));mu.add(plano(L.D+1,L.H+4,(a,b)=>[[L.W+.05,b,a-.3],[-1,0,0]],pa));}
+      for(const p of L.pz||[]){const w=p[2]-p[0]+1,h=p[3]-p[1]+.75,a=new T.Mesh(ag.geometry.clone(),ag.material);a.rotation.x=-PI/2;a.scale.set(w,L.D,1);a.position.set(p[0]+w/2,p[1]+h,L.D/2);mu.add(a);const b=new T.Mesh(new T.BoxGeometry(w,h,L.D-.1),liq);b.position.set(p[0]+w/2,p[1]+h/2,L.D/2);mu.add(b);}
       ag.scale.set(L.W,L.D,1);ag.position.set(L.W/2,L.ag+.75,L.D/2);
       for(const q of L.lu){const f=new T.Mesh(new T.SphereGeometry(.32,10,8),foc.clone());f.material.color.setRGB(...q[2].map(v=>.4+v));f.position.set(q[0],q[1]+.3,q[3]??.6);mu.add(f);const p=new T.Mesh(new T.ConeGeometry(.75,.6,14,1,true),hi);p.position.set(q[0],q[1]+.75,q[3]??.6);mu.add(p);}
-      {const[x,y,z,d]=L.in,g=new T.Group(),c=new T.Mesh(new T.CylinderGeometry(1.5,1.5,7,20,1,true),hi),a=new T.Mesh(new T.TorusGeometry(1.5,.22,8,24),hi);a.rotation.x=PI/2;a.position.y=-3.5;g.add(c,a);g.position.set(x+.5,y+6.4,z+.5);mu.add(g);}
-      {const[x,y,z]=L.ou;ex=new T.Group();const a=new T.Mesh(new T.TorusGeometry(1.7,.3,10,28),hi),d=new T.Mesh(new T.CircleGeometry(1.6,24),neg),r=new T.Mesh(new T.RingGeometry(1.35,1.6,28),new T.MeshBasicMaterial({color:0x55ff88}));d.position.z=.02;r.position.z=.05;const s=ti('SALIDA','#9dffb8');s.position.y=2.9;ex.add(a,d,r,s);ex.position.set(x+.5,y+1.5,L.m?z+.5:z-1.6);if(L.m)ex.rotation.y=-PI/2;d.material.side=2;mu.add(ex);}
+      for(const[x,y,z,d]of L.ins||[L.in]){const g=new T.Group(),c=new T.Mesh(new T.CylinderGeometry(1.5,1.5,7,20,1,true),hi),a=new T.Mesh(new T.TorusGeometry(1.5,.22,8,24),hi);a.rotation.x=PI/2;a.position.y=-3.5;g.add(c,a);g.position.set(x+.5,y+6.4,z+.5);mu.add(g);}
+      for(const[x,y,z]of L.ous||[L.ou]){ex=new T.Group();const a=new T.Mesh(new T.TorusGeometry(1.7,.3,10,28),hi),d=new T.Mesh(new T.CircleGeometry(1.6,24),neg),r=new T.Mesh(new T.RingGeometry(1.35,1.6,28),new T.MeshBasicMaterial({color:0x55ff88}));d.position.z=.02;r.position.z=.05;const s=ti('SALIDA','#9dffb8');s.position.y=2.9;ex.add(a,d,r,s);ex.position.set(x+.5,y+1.5,L.m?z+.5:z-1.6);if(L.m)ex.rotation.y=-PI/2;d.material.side=2;mu.add(ex);}
       MO.mousetrap.computeBoundingBox();const bb=MO.mousetrap.boundingBox,s=2/max(bb.max.x-bb.min.x,bb.max.z-bb.min.z);for(const t of L.tr){const m=new T.Mesh(MO.mousetrap,tra);m.scale.setScalar(s);m.position.set(t.x+.5,t.y-bb.min.y*s,t.z+.5);m.castShadow=true;mu.add(m);TR.push(m);}
       so.position.set(L.W/2-18,L.H+30,L.D+(L.m?12:34));
     },

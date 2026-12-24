@@ -1,11 +1,20 @@
 Ratas en Fuga - cheagana.com
 
+Niveles: la mayoria son adaptaciones de niveles de Lix, de sus autores (el nombre de cada uno sale al empezar el nivel), CC0
+https://github.com/SimonN/LixD - https://creativecommons.org/publicdomain/zero/1.0/
+Cambios: pasados a una grilla de celdas, con otras cantidades de herramientas y otro minimo a salvar
+
+Musica (recursos/audio), de Lix, CC0, https://www.lixgame.com
+- menulix: Mike Spanner
+- assembly-line, beach-and-sailboats, driving, foggy-streets-at-night, meadow-sunrise: Minim y mobius
+Cambios: volumen parejo y formato mp3
+
 Ideas y reglas (sin copiar archivos):
-- Lix, de Simon Naarmann, CC0, https://github.com/SimonN/LixD
+- Lix, de Simon Naarmann, CC0
 - openlem3d, de Daniel Lehmann, MIT, https://github.com/danlehmann/openlem3d
 
-Rata, ratonera y texturas: Poly Haven, CC0, https://polyhaven.com/license (menos poligonos y texturas mas chicas; lista completa en las licencias de Caca)
+Rata, ratonera y texturas: Poly Haven y ambientCG, CC0 (lista completa en las licencias de Caca)
 
 Three.js, licencia MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE
 
-Codigo, niveles y sonidos: propios de cheagana.com
+Codigo, niveles propios y sonidos: cheagana.com
