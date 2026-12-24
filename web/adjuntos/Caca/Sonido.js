@@ -24,7 +24,7 @@ export function SN1(){
     },
     salto(k,e){ch(.3,e==='d'?.6:1);if(k===0&&RN()<.35){const f=95+RN()*60;nota(.2,.16+RN()*.12,f,f*.6,'sawtooth');}else if(k===1)nota(.12,.12,500,1300);else if(k===4)nota(.09,.3,1400,1380,'triangle');else if(k===2)soplo(.2,.3,300,90);},
     cae(v){if(v<4)return;const k=min(1,(v-4)/16);ch(.12+.35*k,.8);},
-    modo(e){if(e==='p'){soplo(.16,.1,1500,500,'bandpass',0,4);nota(.1,.1,300,190);}else if(e==='r')nota(.1,.16,420,880);else if(e==='d'){nota(.2,.09,170,120,'square');soplo(.12,.05,3000,1500,'highpass');}},
+    modo(e){if(e==='p'){soplo(.16,.1,1500,500,'bandpass',0,4);nota(.1,.1,300,190);}else if(e==='n')nota(.1,.16,420,300);else if(e==='d'){nota(.2,.09,170,120,'square');soplo(.12,.05,3000,1500,'highpass');}},
     maiz(n){const f=620*2**(((n||0)%8)/12);nota(.12,.09,f,f*1.02,'triangle');nota(.09,.12,f*1.5,f*1.5,'triangle',.06);},
     pato(){for(let i=0;i<3;i++){nota(.2,.13,760,520,'sawtooth',i*.17);soplo(.05,.1,1800,1200,'bandpass',i*.17,5);}[523,659,784,1046].forEach((f,i)=>nota(.13,.25,f,f,'triangle',.55+i*.09));},
     dano(){soplo(.3,.16,700,140);nota(.25,.2,330,120,'square');},

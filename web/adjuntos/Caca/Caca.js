@@ -18,7 +18,7 @@ const ti=s=>floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0');
 
 export async function CA1(J){
   let fin=false,V=null,F=null,R=null,N=null,modo='menu',sala='',solo=true,id=0,ul=0,ac=0,th=0,ta=0,pf=null,mz={s:0,t:0,f:0},yo=null,nv=0,te=0,ini='',atras=null,ocup=false,PM=null,pau=false,ga=0,sh=0,lm=0,eN=0,vb=0,auto=null,vs=0,esc=0,pts=0,co=0,cot=0,fic=null,vaR=0;
-  const GE=new Map(),TK=new Set(),TA={x:0,y:0,s:0,e:'n'},SO=SN1(),VZ=VZ1({ctx:()=>SO.salida,on:()=>micro(),cerca:9,lejos:38}),cam={x:4,y:20,z:17,sx:0,sy:0},pt={},RE1={},MK=[],LI0=[];
+  const GE=new Map(),TK=new Set(),TA={x:0,y:0,s:0,e:'r'},SO=SN1(),VZ=VZ1({ctx:()=>SO.salida,on:()=>micro(),cerca:9,lejos:38}),cam={x:4,y:20,z:17,sx:0,sy:0},pt={},RE1={},MK=[],LI0=[];
   const LO=(e,f,g,o)=>{e.addEventListener(f,g,o);LI0.push(()=>e.removeEventListener(f,g,o));};
   const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v);}catch(e){return null;}};
   let PG={n:0,k:0,t:[],p:[],s:[],sec:0},dif=CL(+(LS('CA_D')??1)|0,0,3);const RR={};try{const p=JSON.parse(LS('CA_P'));if(p&&p.n>=0)PG={n:CL(p.n|0,0,UL-1),sec:p.sec?1:0,s:Array.isArray(p.s)?p.s.map(x=>+x||0):[],k:CL(p.k|0,0,4),t:Array.isArray(p.t)?p.t.map(x=>+x||0):[],p:Array.isArray(p.p)?p.p.map(x=>x&7):[]};}catch(e){}
@@ -71,8 +71,8 @@ export async function CA1(J){
     fin:()=>gana()
   };
   const tec=()=>{
-    const m=PA.on,t=TO();const k=t?{m:'la palanca',s:'⬆️',p:'🖐️',r:'🧈',d:'🪨',a:'palanca arriba'}:m?{m:'la palanca',s:'X',p:'R2',r:'L2',d:'R1',a:'palanca arriba'}:{m:'A y D',s:'Espacio',p:'Shift o J',r:'K',d:'L',a:'W'};
-    return{mover:'➡️ Movete\ncon '+k.m,saltar:'Salta con '+k.s+'\nmantener = mas alto',pegar:'🖐️ Pegajoso: '+k.p+'\ny '+k.a+' para trepar',resbalar:'🧈 Resbaloso: '+k.r+'\nentra en huecos chicos',romper:'🪨 Duro: salta y '+k.d+'\nrompe lo agrietado',enemigos:'Aplastalos\ncayendo encima',pesado:'🔴 Boton pesado:\nponte duro o usa la caja',lavandina:'☠️ La lavandina\nquema',vapor:'El vapor empuja\nduro casi nada',trampa:'La ratonera lanza\nduro no duele',agua:'Duro te hundis',rata:'La rata embiste\ny queda mareada',tunel:'🧈 Hueco chico',jabon:'🧼 Al jabon\nno te pegas',resorte:'🪨 Duro sobre la\nratonera: vuela alto',caer:'⬇️ Hay que bajar',palanca:'🔴 Busca el boton\nen la pared',techo:'🔴 Hay un boton\nen el techo',caja:'📦 Empuja la caja\nal boton',caja2:'📦 La caja aplasta',pinchos:'Los pinchos lastiman\nusa las tablas',lanza:'🔴 El rojo te tira\npara arriba',pelusas:'🧶 Aplasta las 3 pelusas\ndesde arriba',cadenas:'⛓️ Salta con ritmo:\nal caer = mas alto',lombriz:'🪱 Espera que se\nmeta la lombriz',engranajes:'⚙️ Giran: pegate\no salta a tiempo',balanza:'⚖️ Se inclinan\nno te quedes quieto',carro:'🛒 Subite y empuja',bola:'🧶 Aca vive algo grande',secreto:'🌟 Nivel secreto',sube:'⬆️ Sube!\nviene la marea',jefe:'🧻 Respira hondo'};
+    const m=PA.on,t=TO();const k=t?{m:'la palanca',s:'⬆️',p:'🖐️',r:'🧱',d:'🪨',a:'palanca arriba'}:m?{m:'la palanca',s:'X',p:'R2',r:'L2',d:'R1',a:'palanca arriba'}:{m:'A y D',s:'Espacio',p:'Shift o J',r:'K',d:'L',a:'W'};
+    return{mover:'➡️ Movete\ncon '+k.m,saltar:'Salta con '+k.s+'\nmantener = mas alto',pegar:'🖐️ Pegajoso: '+k.p+'\ny '+k.a+' para trepar',resbalar:'🧈 Entras en huecos chicos\nFirme para frenar: '+k.r,romper:'🪨 Duro: salta y '+k.d+'\nrompe lo agrietado',enemigos:'Aplastalos\ncayendo encima',pesado:'🔴 Boton pesado:\nponte duro o usa la caja',lavandina:'☠️ La lavandina\nquema',vapor:'El vapor empuja\nduro casi nada',trampa:'La ratonera lanza\nduro no duele',agua:'Duro te hundis',rata:'La rata embiste\ny queda mareada',tunel:'🧈 Hueco chico',jabon:'🧼 Al jabon\nno te pegas',resorte:'🪨 Duro sobre la\nratonera: vuela alto',caer:'⬇️ Hay que bajar',palanca:'🔴 Busca el boton\nen la pared',techo:'🔴 Hay un boton\nen el techo',caja:'📦 Empuja la caja\nal boton',caja2:'📦 La caja aplasta',pinchos:'Los pinchos lastiman\nusa las tablas',lanza:'🔴 El rojo te tira\npara arriba',pelusas:'🧶 Aplasta las 3 pelusas\ndesde arriba',cadenas:'⛓️ Salta con ritmo:\nal caer = mas alto',lombriz:'🪱 Espera que se\nmeta la lombriz',engranajes:'⚙️ Giran: pegate\no salta a tiempo',balanza:'⚖️ Se inclinan\nno te quedes quieto',carro:'🛒 Subite y empuja',bola:'🧶 Aca vive algo grande',secreto:'🌟 Nivel secreto',sube:'⬆️ Sube!\nviene la marea',jefe:'🧻 Respira hondo'};
   };
   const cuer=()=>{const v=yo?.o.visible;if(yo)V.tira(yo);yo=V.cuerpo(PG.k,1);if(v===false)yo.o.visible=false;};
   const arma=L=>{const f=OB1(FI1(L,(k,x,y,a)=>{if(F===f&&(modo==='juego'||k==='mapa'))EV[k]?.(x,y,a);}));f.di=vs?1:DF[dif][1];return f;};
@@ -89,7 +89,7 @@ export async function CA1(J){
     nv=CL(n|0,0,NN-1);ga=esc=0;ac=0;pts=co=cot=0;fic=null;const T1=tec();F=arma(NI[nv]());if(pre)pre(F);F.di=vs?1:DF[dif][1];
     if(vs)cierra();MK.length=0;V.nivel1(F,F.L.tx.map(([x,y,t])=>[x,y,T1[t]||t]));cuer();cam.x=F.j.x;cam.y=F.j.y;cam.q=0;te=0;if(vs)zonas();
     for(const g of GE.values()){if(g.b){V.tira(g.b);g.b=null;}g.bf=[];for(const m of g.mk||[])if(m[0]===nv)pone(m,g);}
-    for(const m of mis)if(m[0]===nv)pone(m,mis);H.je.classList.remove('on');TA.e='n';bots();
+    for(const m of mis)if(m[0]===nv)pone(m,mis);H.je.classList.remove('on');TA.e='r';bots();
     if(modo==='juego'&&!vs){const f=F;setTimeout(()=>modo==='juego'&&F===f&&aviso((nv<UL?nv+1+'. ':'')+TN[nv]+'\n'+HI[nv],4200),300);}
   };
   const zonas=()=>{const L=F.L,m=VQ(nv),z=(r,c,e)=>V.zona(...r,c,e);if(m==='fut')L.zo.forEach((r,i)=>{z(r,i<2?[.15,.4,1]:[1,.2,.15],.7);V.letra(i%2?'3':'7',(r[0]+r[2])/2,(r[1]+r[3])/2,5);});else if(m==='sumo')z(L.zo[0],[1,.25,.1],.5);else if(m==='carr'){z(L.me,[.3,1,.4],.8);V.letra('🏁',(L.me[0]+L.me[2])/2,(L.me[1]+L.me[3])/2+1.5,5);}};
@@ -119,17 +119,17 @@ export async function CA1(J){
   const ctl=()=>{
     if(modo!=='juego'||me.classList.contains('on'))return{x:0,y:0,e:'n',s:0};const k=(...c)=>c.some(x=>TK.has(x))?1:0,m=PM,b=m?.b||[];
     let x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')+TA.x+(m?.x||0)+(b[15]>.5?1:0)-(b[14]>.5?1:0),y=k('KeyW','ArrowUp')-k('KeyS','ArrowDown')+TA.y-(m?.y||0)-(b[13]>.5?1:0);
-    const e=k('KeyL','KeyC')||b[3]>.5||b[5]>.5?'d':k('KeyK','KeyX')||b[1]>.5||b[6]>.3?'r':k('ShiftLeft','ShiftRight','KeyJ','KeyZ')||b[2]>.5||b[7]>.3?'p':TA.e;
+    const e=k('KeyL','KeyC')||b[3]>.5||b[5]>.5?'d':k('KeyK','KeyX')||b[1]>.5||b[6]>.3?'n':k('ShiftLeft','ShiftRight','KeyJ','KeyZ')||b[2]>.5||b[7]>.3?'p':TA.e;
     return{x:CL(x,-1,1),y:CL(y,-1,1),e,s:k('Space')||TA.s||b[0]>.5||b[4]>.5?1:0};
   };
   bv.onclick=voz;bj.onclick=()=>jugadores();bm.onclick=()=>opciones();bc.onclick=()=>charla();
   const pal=el('div','CA_PA'),nub=el('i');pal.append(nub);const bts=el('div','CA_BT'),BO={};hu.append(pal,bts);
-  for(const[k,t,n]of[['s','⬆️','Saltar'],['p','🖐️','Pegajoso'],['r','🧈','Resbaloso'],['d','🪨','Duro']]){
+  for(const[k,t,n]of[['s','⬆️','Saltar'],['p','🖐️','Pegajoso'],['n','🧱','Firme'],['d','🪨','Duro']]){
     const b=Bt('CA_T'+k,t,n);BO[k]=b;bts.append(b);
-    b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}if(k==='s'){TA.s=1;b.classList.add('on');}else{TA.e=TA.e===k?'n':k;navigator.vibrate?.(12);bots();}});
+    b.addEventListener('pointerdown',e=>{e.preventDefault();try{b.setPointerCapture(e.pointerId);}catch(x){}if(k==='s'){TA.s=1;b.classList.add('on');}else{TA.e=TA.e===k?'r':k;navigator.vibrate?.(12);bots();}});
     if(k==='s')for(const f of['pointerup','pointercancel','lostpointercapture'])b.addEventListener(f,()=>{TA.s=0;b.classList.remove('on');});
   }
-  const bots=()=>{for(const k of['p','r','d'])BO[k]?.classList.toggle('on',TA.e===k);};
+  const bots=()=>{for(const k of['p','n','d'])BO[k]?.classList.toggle('on',TA.e===k);};
   const mv=e=>{const r=pal.getBoundingClientRect(),q=r.width/2;let x=(e.clientX-r.left-q)/q,y=(e.clientY-r.top-q)/q;const n=hypot(x,y);if(n>1){x/=n;y/=n;}const z=v=>abs(v)<.2?0:sign(v)*min(1,(abs(v)-.2)/.45);TA.x=z(x);TA.y=z(-y);nub.style.transform=`translate(${x*q*.6}px,${y*q*.6}px)`;};
   pal.addEventListener('pointerdown',e=>{e.preventDefault();pal.setPointerCapture(e.pointerId);mv(e);});pal.addEventListener('pointermove',e=>{if(pal.hasPointerCapture(e.pointerId))mv(e);});
   for(const f of['pointerup','pointercancel','lostpointercapture'])pal.addEventListener(f,()=>{TA.x=TA.y=0;nub.style.transform='';});
@@ -215,7 +215,7 @@ export async function CA1(J){
     if(ga)return;const ju=modo==='juego',s=el('select');[['a','Automatica'],['0','Baja'],['1','Media'],['2','Alta']].forEach(([v,t])=>{const o=el('option','',t);o.value=v;s.append(o);});s.value=LS('CA_Q')??'a';s.setAttribute('aria-label','Calidad');s.onchange=()=>{const a=s.value==='a';LS('CA_Q',a?null:s.value);mz={s:0,t:0,f:0};if(!a){V.escalar(1);V.nivelar(+s.value);}};
     const l=el('label','CA_F');l.append(el('span','','Calidad'),s);const sd=el('select');DF.forEach(([t],i)=>{const o=el('option','',t);o.value=i;sd.append(o);});sd.value=dif;sd.setAttribute('aria-label','Dificultad');sd.onchange=()=>{dif=CL(+sd.value|0,0,3);LS('CA_D',String(dif));if(F&&!vs)F.di=DF[dif][1];};const ld=el('label','CA_F');ld.append(el('span','','Dificultad'),sd);const c=()=>ju?cierra():menu(),so=()=>SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',mu=()=>SO.musica?'🎵 Musica prendida':'🎵 Musica apagada',m=BT(so(),()=>{SO.mudo=!SO.mudo;m.textContent=so();}),k=BT(mu(),()=>{SO.musica=!SO.musica;k.textContent=mu();});
     caja(el('h2','',ju?(solo?'Pausa':'Sala '+sala):'Opciones'),BT(ju?'Seguir':'Volver',c,'RD_B1 CA_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),...(ju&&vs?[BT('🗺️ Elegir arena',()=>arenas()),perso()]:ju?[BT('🧻 Volver al punto guardado',()=>{cierra();vuelta();}),BT('🔁 Empezar el nivel de nuevo',()=>{cierra();nivel(nv);}),BT('🚽 Elegir nivel',()=>niveles(()=>0)),perso()]:[]),l,...(vs?[]:[ld]),m,k,...(ju?[BT('Salir de la partida',()=>{const v=vs;vuelve();v?versus():menu();})]:[]),
-      el('p','CA_CR','A y D o flechas: mover · W y S: trepar · Espacio: saltar · Shift o J: pegajoso · K: resbaloso · L: duro · T: dejar marca 💩 · R: volver al punto · M: microfono · Enter: chat · Tab: jugadores'),el('p','CA_CR','🎮 Mando: X (A) salta · R2 o cuadrado: pegajoso · L2 o O: resbaloso · R1 o triangulo: duro · Cruceta arriba: marca · Start: menu · Select: jugadores'),cre());
+      el('p','CA_CR','A y D o flechas: mover · W y S: trepar · Espacio: saltar · Shift o J: pegajoso · K: firme, frena · L: duro · T: dejar marca 💩 · R: volver al punto · M: microfono · Enter: chat · Tab: jugadores'),el('p','CA_CR','🎮 Mando: X (A) salta · R2 o cuadrado: pegajoso · L2 o O: firme, frena · R1 o triangulo: duro · Cruceta arriba: marca · Start: menu · Select: jugadores'),cre());
   };
   function cre(){const p=el('p','CA_CR');p.append('Mapas del mundo 2, contrarreloj, secreto y arenas: ',lk('FreeGish','https://github.com/freegish/freegish'),' de Megagun, MrChuse, Sebastian Morr, alvinx, FrozenCow, Asmageddon y Lubos Novak, ',lk('CC BY-SA 3.0','https://creativecommons.org/licenses/by-sa/3.0/'),', adaptados · Texturas y modelos CC0: ',lk('Poly Haven','https://polyhaven.com/license'),' y ',lk('ambientCG','https://ambientcg.com/'),' · Three.js · ',lk('Licencias','/web/adjuntos/Caca/LICENCIAS.txt'));return p;}
   function lk(t,h){const a=el('a','',t);a.href=h;a.target='_blank';a.rel='noopener';return a;}
