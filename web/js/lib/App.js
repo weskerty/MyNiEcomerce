@@ -100,6 +100,7 @@
       async writeFile(n,b){N.set(n,nm(n));await up(nm(n),new Blob([b]));},
       async readFile(n){const s=atob(await TX(d,'r',nm(n))),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return u;},
       async save(n,t){await TX(d,'g',nm(n),t);},
+      async open(n,t){await TX(d,'b',nm(n),t);},
       async deleteFile(n){await TX(d,'d',nm(n));N.delete(n);},
       async listDir(){return (await TX(d,'l')).split('\n').map(name=>({name}));},
       async exec(a){

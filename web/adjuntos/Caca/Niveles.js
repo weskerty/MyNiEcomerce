@@ -1,3 +1,8 @@
+import{MP}from'./Mapas.js';
+const DE=s=>{const o=[];for(const m of s.matchAll(/(\d*)([a-z])/g))for(let i=+m[1]||1;i--;)o.push(m[2].charCodeAt(0)-97);return Uint8Array.from(o);};
+const FG=(k,n,te,f,e)=>()=>{const M=MP[k],[X,Y,w,h]=M.c,q=o=>typeof o==='number'?o:o;return NV(n,w,h,te,D=>{
+  const L=D.L;L.g.set(DE(M.g));if(M.a)L.a.set(DE(M.a));L.ini=M.i[0];L.in=M.i;L.lu=M.l;L.fg=1;for(let i=0;i<M.m.length;i+=2)D.o('maiz',M.m[i]+.5,M.m[i+1]+.5);Object.assign(L,e);if(L.zo)L.zo=L.zo.map(i=>M.r[i]).map(r=>[r[0]-X,r[1]-Y,r[2]-X,r[3]-Y]);
+  L.o=L.o.filter(o=>{const c=L.g[Math.floor(o.x)+Math.floor(o.y)*w];return o.k!=='maiz'||!(c>0&&c<5);});if(f)f({...D,X,Y,p:(x,y,...a)=>D.p(x-X,y-Y,...a),c:(x,y,...a)=>D.c(x-X,y-Y,...a),a:(x,y,...a)=>D.a(x-X,y-Y,...a),o:(k,x,y,e={})=>D.o(k,x-X,y-Y,{...e,...(e.an?{an:e.an.map(p=>[p[0]-X,p[1]-Y])}:{}),...(e.t0?{t:e.t0-Y}:{})}),pato:(x,y)=>D.pato(x-X,y-Y),l:(x,y,...a)=>D.l(x-X,y-Y,...a),t:(x,y,t)=>D.t(x-X,y-Y,t),d:(k,x,y,...a)=>D.d(k,x-X,y-Y,...a)});});};
 const NV=(n,w,h,te,f)=>{
   const g=new Uint8Array(w*h).fill(1),a=new Uint8Array(w*h),L={n,w,h,g,a,te,o:[],lu:[],de:[],tx:[],ini:[3,3]};
   const p=(x,y,W,H,c=1)=>{for(let j=y;j<y+H;j++)for(let i=x;i<x+W;i++)if(i>=0&&j>=0&&i<w&&j<h)g[i+j*w]=c;},c=(x,y,W,H)=>p(x,y,W,H,0);
@@ -23,8 +28,8 @@ export const NI=[
 }),
 ()=>NV('Las canerias',128,34,'c',({p,c,o,a,m,pato,l,d,t,ini,baja})=>{
   ini(4,23.5);c(2,22,12,7);c(2,29,3,3);pato(3.5,30);l(5,28);l(12,28);m(8,23,4);d('old_tyre',11,22.9,3);
-  baja(14,22,10,4);m(16,21,6,1.4,-1.4);l(19,20);
-  c(24,12,16,5);c(20,12,4,1);c(15,12,5,2);pato(16.5,12);l(17,13.4,.6);o('caja',29,13);o('boton',36,12,{id:'a',p:3,fija:1});o('puerta',40.5,14.5,{w:1,h:5,id:'a'});t(33,12,'pesado');l(32,16.3);
+  baja(14,22,8,4);c(22,12,2,6);m(16,21,5,1.4,-1.4);l(19,20);
+  c(24,12,16,5);c(18,12,4,1);c(12,12,6,3);pato(13.5,12);m(18.5,12.5,3);l(14,14.4,.8);t(22.4,12,'tunel');o('caja',29,13);o('boton',36,12,{id:'a',p:3,fija:1});o('puerta',40.5,14.5,{w:1,h:5,id:'a'});t(33,12,'pesado');l(32,16.3);
   c(40,12,1,5);c(41,12,18,6);c(44,8,12,4);a(44,8,12,2,2);o('plat',46,11.6,{dx:8,t:6});l(43,17);l(50,17,1,1);l(57,17);t(42,12,'lavandina');
   c(59,12,6,20);o('papel',60.4,12);o('vapor',62.5,20,{w:4,h:16,fy:46,a:3,b:1.6});t(59.5,12,'vapor');p(59,28,3,1);pato(60,29);l(62,14);l(62,24);m(62,16,6,0,2);
   c(65,26,10,5);l(70,30);o('mosca',71,28.5);m(67,27,5);
@@ -69,4 +74,106 @@ export const NI=[
   ini(5,5.5);c(2,4,8,6);l(5,9);o('papel',7.6,4);t(4,4,'jefe');m(3.4,8,3);
   c(10,4,34,20);l(14,22.8,1.2);l(22,22.8,1.2);l(32,22.8,1.2);l(40,22.8,1.2);p(10,12,3,1);p(41,12,3,1);l(18,10.5);l(27,10.5,1,0);l(36,10.5);l(12,8,.7);l(42,8,.7);pato(11,13);pato(42,13);o('jefe',27,15,{piso:4,a:10,b:44,te:23});
   o('puerta',44.5,7,{w:1,h:6,id:'jefe'});c(44,4,1,6);c(45,4,18,8);l(50,11,1.6,3);l(58,11,1.6,3);m(47,5,8);pato(54,9);p(52,8,5,1);o('salida',60,4);
+}),
+FG('sewer1','fg','f',({p,c,o,pato,t})=>{
+  p(208,113,4,1);c(229,65,7,6);p(229,64,7,1);o('salida',232.5,65);o('puerta',173.5,130.5,{w:1,h:3,id:'a',dy:1.4});p(169,128,1,1);o('boton',169.5,129,{id:'a',fija:1});
+  for(const[x,y]of[[191.5,110.5],[193.5,110.5],[191.5,111.5],[193.5,111.5],[191.5,112.5]])o('caja',x,y,{w:1,h:1,m:1});
+  pato(225.5,90);pato(157.5,124);pato(130.5,150.6);o('papel',146,126);o('papel',186,110);o('papel',214,117);o('cuca',142,126.35);o('cuca',197,110.35);t(118,155,'resbalar');t(147,126,'saltar');t(200,110,'pegar');t(219,117,'romper');t(110,156,'caer');
+}),
+FG('sewer2','fg','f',({p,c,o,pato,t})=>{
+  o('boton',67,213.5,{r:3,id:'a',fija:1});o('puerta',70.5,217.5,{w:1,h:5,id:'a'});o('puerta',36.5,196.5,{w:3,h:1,id:'b',mx:-5});o('boton',36.5,200,{r:2,id:'b',fija:1});p(28,196,7,1,0);
+  p(35,170,3,3);c(33,173,8,6);o('salida',37,173);o('cuca',88,215.35);o('cuca',96,215.35,{v:3});o('cuca',61.5,193.35);o('mosca',70,198);
+  pato(46.5,193);pato(73.5,225.4);pato(80.5,197);o('papel',56,211.02);o('papel',84,215);o('papel',72,197);t(62,211,'palanca');t(39,197,'techo');
+}),
+FG('sewer3','fg','k',({p,c,o,pato,t})=>{
+  o('puerta',163.5,156.5,{w:1,h:5,id:'a'});p(151,153,1,1);o('boton',151.5,154,{id:'a',p:3});o('caja',157.5,155,{w:1.4,h:1.4,m:2});p(113,170,1,1);o('boton',113.5,171,{id:'b',fija:1});o('puerta',59.5,161.5,{w:1,h:3,id:'b'});
+  for(const x of[120.5,137.5])o('rata',x,154.45);p(142,154,1,1);o('mosca',140,157);
+  o('salida',173,154);o('salida',46.5,160,{a:'sec'});pato(112.5,190.4);pato(56.5,160);pato(78.5,198.5);o('papel',62,204.02);o('papel',96,193);o('papel',100,169);o('papel',110,154);t(154,154,'caja');t(64,204,'agua');
+}),
+FG('sewer4','fg','f',({p,c,o,pato,t})=>{
+  for(const x of[64.5,72.5,78.5])o('colg',x,219.5,{w:4,h:.8,m:4,an:[[x-1.8,226],[x+1.8,226]]});
+  o('plat',136.5,217.5,{w:5,h:1,dx:-2.2,t:5});o('plat',129.5,213.5,{w:5,h:1,dx:2.2,t:5,f:.5});o('plat',136.5,209.5,{w:5,h:1,dx:-2.2,t:5,f:.25});o('plat',129.5,205.5,{w:5,h:1,dx:2.2,t:5,f:.75});
+  o('lanza',148,200.5,{w:6,h:1,v:26});o('salida',148,210.4);pato(88,224.3);pato(112.5,218.2);pato(145.5,205);o('papel',100,201);o('papel',118,218);t(58,221,'pinchos');t(137,201,'lanza');o('cuca',122,218.35);
+}),
+FG('sewer5','fg','p',({p,c,o,pato,t})=>{
+  p(92,63,8,1);o('puerta',145.5,100.5,{w:1,h:7,id:'x',dy:.9});o('plat',156.5,100.5,{w:1,h:7,dy:6,t:4.5});p(145,97,1,7,0);p(134,97,2,3);
+  o('rata',107.5,97.45);o('rata',150.5,97.45);o('area',141,99,{w:3,h:5,id:'x',fija:1});o('caja',170.5,91,{w:1.4,h:1.4,m:2});p(166,96,1,1);o('boton',166.5,97,{id:'b',p:3,fija:1});
+  o('puerta',135.5,115.5,{w:3,h:1,id:'b',mx:4});c(137,115,5,1);o('area',121.5,117.5,{w:5,h:3,id:'c',fija:1});
+  o('puerta',124.5,120.5,{w:12,h:1,id:'c',mx:-13});o('puerta',120.5,115.5,{w:3,h:1,id:'c',mx:-5});o('puerta',120.5,103.5,{w:3,h:1,id:'c',mx:-5});o('puerta',120.5,96.5,{w:3,h:1,id:'c',mx:-5});
+  for(const x of[121.5,125,128.5])o('cuca',x,121.35);c(125,36,9,6);p(125,35,9,1);o('salida',129.5,36);
+  pato(124.5,126);pato(171.5,90);pato(97.5,64);o('papel',104,97);o('papel',133,97);o('papel',163,97);o('papel',129,116);t(98,64,'jabon');t(160,97,'pesado');
+}),
+FG('sewer6','fg','o',({p,c,o,pato,t})=>{
+  o('puerta',90.5,134.5,{w:7,h:1,id:'a',mx:-8});p(78,134,9,1,0);p(77,134,1,1);o('area',98,131,{w:4,h:4,id:'a',fija:1});
+  for(const[x,y,w]of[[89.5,136.2,2],[91.7,136.2,2],[89.5,138.4,2],[91.7,138.4,2],[90.6,140.6,2]])o('caja',x,y,{w,h:w,m:9});
+  o('pelusa',110.5,137,{r:.9,v:5});o('pelusa',99.5,148,{r:.9,v:5.5});o('pelusa',112.5,155,{r:1,v:6});o('todos',0,0);p(110,131,4,1);o('puerta',114.5,150.5,{w:1,h:3,id:'todos'});c(114,149,8,4);p(114,148,9,1);p(114,153,9,1);o('salida',119,149);
+  pato(104,152);pato(117.3,140);pato(99,153.3);o('papel',84,129);t(100,129,'pelusas');
+}),
+FG('sewer7','fg','f',({p,c,o,pato,t,X,Y,L})=>{
+  for(let i=0;i<L.g.length;i++){const x=i%L.w+X,y=(i/L.w|0)+Y;if(y>98&&y<160&&(L.g[i]===3||L.g[i]>9))L.g[i]=L.g[i]===3?1:L.g[i]-4;}
+  for(const[x,y,h]of[[102.6,146,13],[81.6,137,13],[60.6,128,13]])o('vapor',x,y,{w:1.6,h,fy:62,a:3,b:.8});
+  for(const[x,y]of[[59,101.4],[66,103.6],[73,105],[80,105],[86.4,103]])o('colg',x,y,{w:4,h:.8,m:4,t0:113});
+  p(54,135,2,4);o('salida',100,93);pato(35.5,145);pato(127.5,229.5);pato(110.5,164);o('papel',117,159);o('papel',97,150);o('papel',76,141);o('papel',55,140);o('papel',50,93);t(120,228,'resbalar');t(98,150,'vapor');
+}),
+()=>NV('Las cadenas',132,36,'c',({p,c,o,a,m,pato,l,d,t,ini})=>{
+  ini(4,17.5);c(2,16,14,9);l(6,23);l(13,23);m(8,17,4);t(8,16,'cadenas');d('old_tyre',3,16,3);
+  c(16,6,46,19);a(16,6,46,4,2);for(const x of[19.5,26.5,33.5])o('colg',x,15.6,{w:4,t:25,m:4});l(23,23);l(33,23);l(42,23);l(52,23);m(19,18,3);m(26,18,3);m(33,18,3);o('mosca',30,20);
+  p(38,6,5,10);o('papel',40,16);pato(40.5,20.6);for(const[x,y]of[[47,15],[53,16],[58.6,17]])o('colg',x,y,{w:3,t:25,m:3});m(47,17.5,3,5.6,.8);
+  c(62,16,14,9);l(65,23);l(73,23);o('pelusa',72,17,{r:.8});m(64,17,4);t(63,16,'pelusas');d('trashbag',75,16,2.5);
+  c(76,8,24,17);p(76,8,24,1,4);o('puente',76,15.4,{n:10,l:24});l(82,23);l(94,23);l(88,11,.7,2);c(72,11,4,2);pato(73.3,11);m(80,17,7,2.4);o('mosca',88,20);o('lombriz',88,9,{l:3.4,p:3.6});
+  c(100,16,28,9);o('papel',102,16);o('lombriz',108,16,{p:3});o('lombriz',113,16,{p:3,f:.5});o('lombriz',118,16,{p:3});l(105,23);l(114,23);l(123,23);t(104,16,'lombriz');c(110,25,2,6);c(105,29,5,2);pato(106.5,29);l(108,30.4,.6);m(121,17,3);o('salida',125,16);
+}),
+()=>NV('Los engranajes',124,40,'p',({p,c,o,a,m,pato,l,d,t,ini})=>{
+  ini(4,11.5);c(2,10,12,9);l(6,17);m(7,11,4);t(6,10,'engranajes');
+  c(14,3,44,27);a(14,3,44,5);o('noria',21,9.6,{w:8,v:.45});o('noria',31,11.5,{w:8,v:-.45});o('noria',41,14,{w:8,v:.45});o('noria',50.6,17,{w:7,v:-.5});l(18,26);l(28,27);l(38,27);l(48,27);l(26,7,.7,1);l(46,7,.7,1);m(21,13,3,10,2.4);p(14,24,5,1);pato(16,25);o('mosca',36,20);
+  c(58,20,12,9);o('papel',60,20);l(64,27);m(62,21,4);o('cuca',66,20.35,{v:3});
+  c(70,10,30,19);p(70,10,30,1,4);for(const x of[74.5,82.5,90.5])o('gira',x,19.2,{w:6.4,m:8});p(96,10,4,10);l(76,27);l(86,27);l(96,27);l(82,13,.8,2);m(74,21.5,3,8);t(66,20,'balanza');c(100,22,4,3);pato(102,22);
+  c(96,4,5,16);p(96,18,4,2);c(96,20,8,2);c(100,8,4,14);p(100,14,3,1);l(101,17,.8);l(102,10,.8);o('mosca',102,12);
+  c(100,8,22,8);o('papel',106,8);for(let i=0;i<2;i++)o('pison',111+i*4.4,15.5,{w:2,h:5,dy:4.9,t:2.6,f:i*.5});l(106,14.6);l(113.2,14.8,.7);l(119,14.6);c(92,8,8,3);c(96,4,4,4);pato(93.4,8);l(95,10.4,.7);m(107,9,5,2.4);o('salida',119.6,8);
+}),
+()=>NV('El carro',152,40,'k',({p,c,o,a,m,pato,l,d,t,ini,baja})=>{
+  ini(4,25.5);c(2,24,18,9);l(7,31);l(16,31);m(7,25,4);o('carro',14,24);t(10,24,'carro');d('can_rusted',4,24,4);
+  baja(20,24,10,8);c(30,14,44,9);p(38,13,30,1,4);l(24,26);l(33,21);l(43,21);l(53,21);l(63,21);l(72,21);m(40,17,10,2.8);c(50,23,4,4);pato(52,24.4);p(68,14,6,1);p(71,15,3,1);l(52,25.6,.6);
+  c(74,16,22,10);o('papel',75.5,16);o('caja',81,17,{w:1.8,h:1.8,m:3});p(90,16,6,6);p(89,16,1,6,3);t(77,16,'caja2');l(78,24);l(88,24.6);m(91,23,3);c(82,26,2,4);c(84,28,5,2);pato(87,28);l(86,29.4,.6);
+  c(96,10,8,16);a(96,10,8,3,0);p(96,10,8,1,4);l(100,22);o('colg',100,21.4,{w:3,t:26});c(104,22,16,7);l(108,27);l(116,27);o('rata',112,22.45);o('papel',105.5,22);
+  p(118,22,2,1);c(120,10,12,19);l(126,27);l(126,15);o('pelusa',128,11,{r:.9,v:6});p(120,16,3,1);p(129,14,3,1);c(117,10,3,3);pato(118,10);m(121,17.2,2);m(129.6,15.2,2);
+  c(132,10,18,9);l(136,17);l(145,17);o('papel',133.5,10);o('lombriz',138,10);o('lombriz',142,10,{f:.5});m(136,11,4,2);o('salida',147,10);
+}),
+()=>NV('La bola de pelos',74,30,'o',({p,c,o,a,m,pato,l,d,t,ini})=>{
+  ini(5,7.5);c(2,6,9,7);l(6,12);o('papel',8,6);t(4,6,'bola');m(4,10,4);
+  c(11,6,38,17);p(18,10,5,1);p(37,10,5,1);p(27,14,6,1);p(12,6,1,1,0);l(15,21.6,1.3);l(25,21.6,1.3);l(35,21.6,1.3);l(45,21.6,1.3);l(20,13,.7,2);l(40,13,.7,2);
+  c(28,3,4,3);a(28,3,4,2,2);pato(30,15);pato(12.6,20);p(11,19,3,1);pato(47,20);p(46,19,3,1);m(18.5,11.5,4,1);m(37.5,11.5,4,1);m(27.5,15.5,5,1.1);
+  o('pelusa',42,8.2,{r:1.9,hp:5,jefe:1,v:7.5,ve:26});o('puerta',49.5,9,{w:1,h:6,id:'jefe'});c(49,6,1,6);c(50,6,20,9);l(56,13.4,1.6,3);l(65,13.4,1.6,3);m(52,7,9);o('salida',66,6);
+}),
+FG('co01','fg','f',({p})=>{},{mo:'co',ti:75}),
+FG('co02','fg','p',({p})=>{},{mo:'co',ti:120}),
+()=>NV('El silo',54,34,'c',({p,c,o,m,l,ini,L})=>{L.mo='co';L.ti=80;
+  ini(27,6);c(3,5,48,24);for(let i=0;i<4;i++){p(8+i*11,10+i%2*3,6,1);p(3+i*13,18+i%2*2,6,1);}p(25,15,4,1);p(26,5,2,3);o('trampa',14,5);o('trampa',40,5);o('colg',20,24,{w:4,t:29});o('colg',34,24,{w:4,t:29});o('mosca',12,22);o('mosca',42,22);
+  l(10,8);l(27,9);l(44,8);l(10,15);l(44,15);l(27,18);l(12,26);l(27,26);l(42,26);for(let i=0;i<4;i++){m(8.6+i*11,11.6+i%2*3,5,1.1);m(4+i*13,19.6+i%2*2,4,1.2);}m(18.8,25,3);m(32.8,25,3);m(25.4,16.6,3);m(5,6,4,2);m(43,6,4,2);
+}),
+FG('freegish','fg','b',({p,c,o,pato,t})=>{
+  o('noria',131.5,129.5,{w:4,v:.9});o('colg',111,131.5,{w:3.4,m:4,t0:135});o('salida',160.5,109);p(159,108,3,1);c(157,109,6,2);c(160,111,1,1);
+  for(const x of[158,166,174])o('cuca',x,120.35,{v:3});o('mosca',164,121.4);o('mosca',180,121.4);o('rata',176,112.45);o('pelusa',168,113.2,{r:.8});pato(107.5,126.02);pato(114,126.02);pato(129,130);p(106,126,8,1,0);t(118,126,'secreto');
+}),
+FG('2sumo1','fg','f',({o})=>{for(let i=0;i<6;i++)o('colg',119.5+i*3,123.5,{w:2.4,h:.8,m:4,t0:132.5});},{mo:'sumo',zo:[0]}),
+FG('2sumo2','fg','p',({o,p})=>{o('gira',121.5,123.4,{w:4.4,h:.8,m:8});o('gira',132.5,123.4,{w:4.4,h:.8,m:8});p(126,136,2,12);o('pison',127,137,{w:2,h:5,dy:12,t:7});p(126,130,2,18,0);},{mo:'sumo',zo:[0]}),
+FG('2duel1','fg','o',0,{mo:'duelo'}),
+FG('2duel2','fg','b',({o})=>{for(const x of[123.5,130.5])o('colg',x,127.6,{w:2.4,h:.8,m:3,an:[[x-1,130.6],[x+1,130.6]]});},{mo:'duelo'}),
+FG('2football1','fg','k',({o})=>o('pelota',127.5,128),{mo:'fut',zo:[0,1,2,3]}),
+FG('4football1','fg','p',({o})=>o('pelota',127.5,125),{mo:'fut',zo:[0,1,2,3]}),
+FG('2greed1','fg','f',({o})=>{for(const x of[124.3,128.7])o('colg',x,130.5,{w:3.4,h:.8,m:4,an:[[x-1.5,137.8],[x+1.5,137.8]]});},{mo:'codi',ti:75,co:[4.5,18.5,20]}),
+FG('2collection1','fg','b',0,{mo:'cole'}),
+FG('2collection2','fg','f',({o})=>{for(const x of[111.5,132.5,117.5,126.5])o('colg',x,x<114||x>130?140.5:137.5,{w:3,h:.8,m:4,an:[[x-1.4,146.8],[x+1.4,146.8]]});for(const x of[108.5,135.5])o('lanza',x,119.5,{w:3,h:1,v:23});},{mo:'cole'}),
+FG('2collection3','fg','c',({o})=>o('gira',122.5,142.4,{w:7,h:.8,m:10}),{mo:'cole'}),
+FG('2dragster1','fg','p',({o,L,X,Y})=>{o('colg',134.5,122,{w:2.6,h:2.6,m:6,an:[[134.5,133]]});for(const x of[146.5,150.5])for(let i=0;i<5;i++)o('caja',x,123.4+i*2,{w:1.9,h:1.9,m:2});[168.5,173.5,178.5,183.5].forEach((x,i)=>o('plat',x,118.5,{w:3,h:5,dy:5,t:4.4,f:i*.25}));L.me=[190-X,122-Y,193-X,130-Y];},{mo:'carr'}),
+FG('2dragster2','fg','k',({o,L,X,Y})=>{for(const y of[0,6]){o('boton',138.5,125.02+y,{id:'p'+y,fija:1});o('puerta',145.5,122.5+y,{w:1,h:3,id:'p'+y,dy:-1});}L.me=[190-X,120-Y,194-X,134-Y];},{mo:'carr'}),
+()=>NV('Carrera',150,26,'c',({p,c,o,a,l,L,m})=>{L.mo='carr';L.in=[[5,8],[5,8]];L.ini=[5,8];L.me=[141,4,146,16];
+  c(2,6,146,13);for(let x=6;x<148;x+=9)l(x,16.6,1,x%4===0?1:0);p(18,6,3,2);p(21,6,3,4);p(24,6,2,2);p(32,9,2,10);c(38,3,14,3);a(38,3,14,3,2);o('plat',45,7,{w:3,dx:0,t:4});o('colg',41.4,7.4,{w:2.6,t:19});o('colg',48.6,7.4,{w:2.6,t:19});
+  p(58,7,3,12);p(66,6,1,5);p(70,10,1,9);p(74,6,1,6);o('trampa',80,6);p(84,6,4,5);p(88,6,3,3);for(let i=0;i<2;i++)o('pison',96+i*6,16.5,{w:2.4,h:5,dy:7.9,t:2.6,f:i*.5});
+  p(108,8,1,11);p(108,6,1,2,2);p(114,6,10,1,4);o('gira',119,9,{w:8,m:9});p(128,6,1,4);p(131,6,1,6);p(134,6,1,4);m(100,7,3);
 })];
+export const RI=(te)=>NV('rio',40,22,te,({p,c,a,l,L})=>{L.cielo=1;L.ini=[4.2,13];c(0,0,40,22);p(0,0,40,2);p(0,0,9,12);p(0,14,7,8);p(9,0,2,4);p(0,12,2,2);a(9,2,31,5);l(20,17,2.6,3);l(32,17,2.6,3);l(9,17,1.6,3);});
+export const TN=['El inodoro','Las canerias','La cloaca','La planta','El colector','La sopapa','Caida libre','El tobogan','Puertas locas','La trituradora','El viaje de tu vida','Las tres pelusas','Los sifones','Las cadenas','Los engranajes','El carro','La bola de pelos','Reloj de maiz','La piramide','El silo','El primer nivel','Puente de tablas','Balancines','Los pinchos','Vidrio fino','Potrero','Estadio','Lluvia de maiz','Los tubos','El templo','La noria','Obstaculos','Dos carriles','La corrida'];
+export const VA={sumo:[21,22],duelo:[23,24],fut:[25,26],codi:[27],cole:[28,29,30],carr:[31,32,33]};
+export const MU=[['🚽 Mundo 1: La cloaca',0,6],['🛢️ Mundo 2: Mapas de FreeGish',6,13],['⛓️ Mundo 3: Las maquinas',13,17],['⏱️ Contrarreloj',17,20],['🌟 Secreto',20,21]],SE=20,VS=21;
+export const HI=['Te tiraron por el inodoro. Hay que salir de aca','Pegate, resbala y no toques la lavandina','Ratas, moscas y agua sucia. Aguanta','La planta tritura todo lo que entra','Esta subiendo! Trepa sin parar','La Sopapa no deja salir a nadie','Resbala por los agujeros y segui bajando','Busca las palancas en las paredes y el techo','Nada, esquiva pinchos y encontra los botones','Cuando se abra, pasa rapido','Abri las compuertas y dejate caer','Aplasta las tres pelusas para abrir la puerta','Resbala por los canos, el vapor te sube','No mires abajo','Pegate a las aspas','Subite al carro y no te bajes en los pinchos','Come pelo hace anos y tiene hambre','Junta todo el maiz antes de que termine el tiempo','Rompe la piramide y junta todo el maiz','Junta todo el maiz antes de que termine el tiempo','El primer nivel que hizo FreeGish'];

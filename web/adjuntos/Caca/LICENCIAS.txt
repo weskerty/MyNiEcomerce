@@ -1,6 +1,15 @@
 Caca - cheagana.com
 
-Todo lo de terceros es de dominio publico (CC0), no exige credito. Se nombra igual, gracias.
+MAPAS (CC BY-SA 3.0)
+Los mapas del mundo 2, los de contrarreloj, el nivel secreto y las arenas del versus son adaptaciones de los mapas de FreeGish
+https://github.com/freegish/freegish
+Autores: Megagun, MrChuse, Sebastian Morr, alvinx, FrozenCow, Asmageddon, Lubos Novak
+Licencia: Creative Commons Atribucion-CompartirIgual 3.0, https://creativecommons.org/licenses/by-sa/3.0/
+Cambios: pasados a otra grilla, con otros objetos, enemigos, textos y ajustes para esta fisica. Las versiones adaptadas (en Niveles.js) quedan bajo la misma licencia.
+De FreeGish no se usa codigo, imagenes, sonidos ni musica.
+
+MODELOS Y TEXTURAS (CC0)
+Son de dominio publico, no exigen credito. Se nombran igual, gracias.
 https://creativecommons.org/publicdomain/zero/1.0/
 Cambios: menos poligonos y texturas mas chicas.
 
@@ -14,4 +23,4 @@ ambientCG, https://ambientcg.com/a/Lava004
 
 Three.js, licencia MIT, https://github.com/mrdoob/three.js/blob/dev/LICENSE
 
-Codigo, niveles, personajes, cucaracha, mosca, sonidos y musica: propios de cheagana.com
+Codigo, los demas niveles, personajes, cucaracha, mosca, sonidos y musica: propios de cheagana.com
