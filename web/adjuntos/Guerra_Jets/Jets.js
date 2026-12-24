@@ -9,7 +9,7 @@ import{MN1}from'/web/js/lib/Mando.js';
 import{CZ1}from'/web/js/lib/Atras.js';
 import{Quaternion,Vector3}from'/web/js/lib/Three/three.module.min.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,random:RN}=Math;
-const RC=/^[A-Z0-9]{4,8}$/,MB=4,DT=1/60,RM=5400,AF=2800;
+const RC=/^[A-Z0-9]{4,8}$/,DT=1/60,RM=5400,AF=2800;
 const HA=s=>{let h=2166136261;for(const c of String(s))h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0;};
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;},ds=(a,b)=>hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]),mk=d=>d<1000?Math.round(d/10)*10+' m':(d/1000).toFixed(1).replace('.',',')+' km';
 
@@ -62,7 +62,7 @@ export async function JT1(J){
   };
   let jf='yo';
   const bots=()=>{
-    jf=jefe();const n=modo==='menu'?3:CL(MB-1-vivos().length,0,3);
+    jf=jefe();const n=modo==='menu'||!vivos().length?3:0;
     for(let i=1;i<=3;i++){
       const k='b'+i;let b=B.get(k);
       if(i>n){if(b&&(jf==='yo'||b.mio||performance.now()-b.vi>2500))saca(k);continue;}
