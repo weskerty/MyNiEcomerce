@@ -8,7 +8,7 @@ import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js
 import{MN1}from'../../js/lib/Mando.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,random:RN}=Math;
-const RC=/^[A-Z0-9]{4,8}$/,LG='https://patch.gg/rehan/sierra-water',MB=4,DT=1/60,DH=1200;
+const RC=/^[A-Z0-9]{4,8}$/,LG='https://patch.gg/rehan/sierra-water',DT=1/60,DH=1200;
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const NT={despejado:'☀️ Despejado',viento:'💨 Viento',atardecer:'🌅 Atardecer',lluvia:'🌧️ Lluvia',tormenta:'⛈️ Tormenta',nublado:'☁️ Nublado',noche:'🌙 Noche',temporal:'🌩️ Temporal, agua revuelta'};
 
@@ -59,7 +59,7 @@ export async function LN1(J){
   };
   let jf='yo';
   const bots=()=>{
-    jf=jefe();const n=modo==='menu'?3:CL(MB-1-vivos().length,0,3);
+    jf=jefe();const n=modo==='menu'||!vivos().length?3:0;
     for(let i=1;i<=3;i++){
       const k='b'+i;let b=B.get(k);
       if(i>n){if(b&&(jf==='yo'||b.mio||performance.now()-b.vi>2500))saca(k);continue;}
