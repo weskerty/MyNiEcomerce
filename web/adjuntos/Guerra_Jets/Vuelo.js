@@ -5,10 +5,10 @@ export const inv=q=>[-q[0],-q[1],-q[2],q[3]];
 export const aire=h=>Math.exp(-Math.max(0,h)/3300);
 export const nuevo=(x,y,z,g,v=230)=>({p:[x,y,z],q:[0,Math.sin(g/2),0,Math.cos(g/2)],v:[Math.sin(g)*v,0,Math.cos(g)*v],w:[0,0,0],al:[1,1],a:0,n:1,V:v,pe:0,mo:.7,pos:0,st:0,at:0,s:[0,0,0]});
 export function sigue(o,D,m){
-  const d=rota(inv(o.q),...D),e=Math.acos(CL(d[2],-1,1)),u=rota(o.q,0,1,0),r=rota(o.q,-1,0,0),f=CL((e-.09)/.25,0,1),b=Math.atan2(-d[0],d[1]),ni=Math.atan2(r[1],u[1]);
-  let ro=f*CL(b*1.3,-1,1)+(1-f)*CL((ni+CL(-d[0]*6,-.9,.9))*.9,-1,1);
+  const d=rota(inv(o.q),...D),e=Math.acos(CL(d[2],-1,1)),u=rota(o.q,0,1,0),r=rota(o.q,-1,0,0),de=Math.hypot(d[0],d[1])||1,ab=CL((-d[1]/de-.45)/.3,0,1)*CL((1.4-e)/.2,0,1)*CL(u[1]*3,0,1),f=CL((e-.05)/.16,0,1)*(1-ab),b=Math.atan2(-d[0],d[1]),ni=Math.atan2(r[1],u[1]);
+  const ro=f*CL(b*2.6,-1,1)+(1-f)*CL((ni+CL(-d[0]*6,-1,1))*1.3,-1,1);
   m.x=CL(ro-o.w[2]*.2,-1,1);
-  m.y=CL((e>.12?Math.cos(b)*Math.min(1,e*3.2):d[1]*14),-.6,1);
+  m.y=CL(f*Math.cos(b)*Math.min(1,e*4.2)+(1-f)*(d[1]*11+o.w[0]*.25),-1,1);
   m.z=CL(-d[0]*7,-1,1)*(1-f*.8);
 }
 export function paso(o,m,dt){

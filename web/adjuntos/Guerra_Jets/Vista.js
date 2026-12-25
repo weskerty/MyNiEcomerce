@@ -2,6 +2,7 @@ import*as T from'/web/js/lib/Three/three.module.min.js';
 import{atmosphere}from'/web/js/lib/Cielo.js';
 import{CI1}from'./Ciudad.js';
 import{CL,rota}from'./Vuelo.js';
+import{CM1}from'./Clima.js';
 const B='/web/adjuntos/Guerra_Jets/',RN=Math.random;
 export const CO=['#e8483c','#3c8ce8','#4cc060','#f0b429','#b45ce0','#36c5c0','#f07ab0','#f08030'];
 export async function VI1(cv,context,nivel){
@@ -53,23 +54,30 @@ export async function VI1(cv,context,nivel){
 #include <colorspace_fragment>
 }`}));llu.frustumCulled=false;llu.renderOrder=99;ES.add(llu);
   const K1=new T.Color(),cu=ci.material.uniforms,tn=(c,a,w,s,k,W,S,K)=>c.setRGB(...a).lerp(K1.setRGB(...W),w).lerp(K1.setRGB(...S),s).lerp(K1.setRGB(...K),k);
-  X.clima=([s,l,w,k],y,t)=>{
+  const cm=CM1(ES,u,nivel);
+  X.clima=(cl,y,t)=>{
+    const[s,l,w,k]=cl;cm.pon(t,cl,y,CA.aspect,R.domElement.height*.8,X.nivel);
     sol.set(.55,.62-.42*w,.42).normalize();ds.position.copy(sol).multiplyScalar(10);
     tn(u.uC.value,[2.15,1.98,1.7],w,s,k,[2.5,1.3,.65],[.4,.43,.47],[.09,.13,.24]);tn(u.uH.value,[.62,.78,1],w,s,k,[.8,.58,.56],[.27,.33,.39],[.03,.05,.105]).addScalar(y*.9);tn(u.uG.value,[.34,.33,.28],w,s,k,[.32,.25,.22],[.2,.21,.21],[.03,.03,.035]);tn(u.uN.value,[.6,.72,.88],w,s,k,[.82,.56,.5],[.27,.33,.385],[.012,.02,.042]);
-    u.uV.value=2.4e-5+2.4e-5*l;u.uK.value=k;u.uL.value=l;ds.color.copy(u.uC.value).multiplyScalar(.5);ds.intensity=4.2-1.2*k;hm.intensity=(3.4-1.3*s)*(1-.66*k)+y*4;pm.uniforms.b.value=(1-.45*s)*(1-.86*k);
+    u.uV.value=2.4e-5+6.5e-5*l;u.uK.value=k;u.uL.value=l;ds.color.copy(u.uC.value).multiplyScalar(.5);ds.intensity=4.2-1.2*k;hm.intensity=(3.4-1.3*s)*(1-.66*k)+y*4;pm.uniforms.b.value=(1-.45*s)*(1-.86*k);
     cu.clock.value=t%7200;cu.warm.value=Math.round(w*50)/50;cu.storm.value=Math.round(s*50)/50;cu.night.value=k;R.toneMappingExposure=1+y*.6;llu.visible=l>.02;
   };
-  X.dibuja=(Q,MS,dt,cam)=>{
+  X.rayo=h=>cm.rayo(h,CA.position.toArray());
+  X.dibuja=(Q,MS,dt,cam,re)=>{
     u.uT.value=(u.uT.value+dt)%3600;CA.position.set(...cam.p);if(X.sa>0){X.sa=Math.max(0,X.sa-dt*1.6);CA.position.add(v1.set(RN()-.5,RN()-.5,RN()-.5).multiplyScalar(X.sa*X.sa*1.6));}
     CA.up.set(...cam.u);CA.lookAt(v1.set(...cam.a));if(Math.abs(CA.fov-cam.fov)>.01){CA.fov=cam.fov;CA.updateProjectionMatrix();}CA.updateMatrixWorld();ci.position.copy(CA.position);u.uP.value.copy(CA.position);u.uW.value.set(...cam.v||[0,0,0]);
     let n=0;for(const q of Q)if(n<260)pone(bm,n++,q.p,q.v,.16,9);bm.count=n;bm.instanceMatrix.needsUpdate=true;n=0;for(const m of MS)if(n<40)pone(mm,n++,m.p,m.v,1,1);mm.count=n;mm.instanceMatrix.needsUpdate=true;
     for(let i=TZ.length-1;i>=0;i--){const r=TZ[i];r.t-=dt;r.v[1]-=9.8*dt;const p=r.m.position;for(const[k,a]of['x','y','z'].entries()){r.v[k]*=1-dt*.35;p[a]+=r.v[k]*dt;}r.m.rotateZ(r.s*4*dt);r.m.rotateX(2.6*dt);if((r.h-=dt)<0){r.h=.06;X.humo(p.toArray(),[0,3,0],1.4,4,[.1,.09,.09],.5,5);}if(r.t<0||p.y<C.alto(p.x,p.z)){ES.remove(r.m);TZ.splice(i,1);}}
     for(let i=0;i<N;i++){const q=PA[i];if(!q)continue;q.t-=dt;if(q.t<=0){PA[i]=null;pp[i*3]=pp[i*3+1]=pp[i*3+2]=1e9;continue;}const f=Math.exp(-q.fr*dt);q.s+=q.cr*dt;for(let k=0;k<3;k++){q.v[k]*=f;q.p[k]+=q.v[k]*dt;pp[i*3+k]=q.p[k];pc[i*4+k]=q.c[k];}pc[i*4+3]=q.a*Math.min(1,q.t/q.T*1.5);ps[i]=q.s;}
     for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;X.vis=C.ver(CA.position,X.escala<.7?.8:1);R.render(ES,CA);
+    if(re){
+      C2.position.set(...re.p);C2.up.set(...re.u);C2.lookAt(v1.set(...re.a));C2.fov=re.f;C2.aspect=re.w/re.h;C2.updateProjectionMatrix();C2.updateMatrixWorld();ci.position.copy(C2.position);const l=llu.visible,h=pm.uniforms.h.value;llu.visible=false;cm.limpio(false);pm.uniforms.h.value=re.h*R.getPixelRatio()*.8;
+      C.ver(C2.position,.45);R.setScissorTest(true);R.setScissor(re.x,H-re.y-re.h,re.w,re.h);R.setViewport(re.x,H-re.y-re.h,re.w,re.h);R.render(ES,C2);R.setScissorTest(false);R.setViewport(0,0,W,H);llu.visible=l;pm.uniforms.h.value=h;
+    }
   };
   X.pantalla=(p,s)=>{v1.set(...p).project(CA);v2.set(...p).sub(CA.position);s.a=v2.dot(CA.getWorldDirection(v3))>0;s.x=(v1.x*.5+.5)*W;s.y=(.5-v1.y*.5)*H;s.v=s.a&&Math.abs(v1.x)<.97&&Math.abs(v1.y)<.95;if(!s.v){v1.set(...p).applyMatrix4(CA.matrixWorldInverse);const n=Math.hypot(v1.x,v1.y)||1;s.dx=v1.x/n;s.dy=-v1.y/n;}return s;};
   X.sacude=k=>{X.sa=Math.min(1.2,Math.max(X.sa||0,k));};
-  let W=1,H=1;X.medida=(w=W,h=H)=>{W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio,[1,1.25,1.75][X.nivel])*X.escala);R.setSize(w,h,false);CA.aspect=w/h;CA.updateProjectionMatrix();pm.uniforms.h.value=R.domElement.height*.8;};
+  const C2=new T.PerspectiveCamera(50,1.7,1,20000);let W=1,H=1;X.medida=(w=W,h=H)=>{W=w;H=h;R.setPixelRatio(Math.min(devicePixelRatio,[1,1.25,1.75][X.nivel])*X.escala);R.setSize(w,h,false);CA.aspect=w/h;CA.updateProjectionMatrix();pm.uniforms.h.value=R.domElement.height*.8;};
   X.nivelar=n=>{X.nivel=n;C.nivelar(n);X.medida();};X.escalar=e=>{X.escala=CL(e,.5,1);X.medida();};
-  X.fin=()=>{R.dispose();};X.mapa=C.s.image;return X;
+  X.fin=()=>{cm.fin();R.dispose();};X.mapa=C.s.image;return X;
 }
