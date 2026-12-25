@@ -40,8 +40,6 @@ css.textContent=`
 .NB1,.NB_HD{position:fixed;z-index:9999;display:flex;align-items:center;box-sizing:border-box;font-family:var(--font);color:var(--RD_F);text-shadow:var(--RD_TS);border:1px solid var(--RD_L);background:var(--RD_NB);backdrop-filter:var(--RD_GF);box-shadow:var(--RD_SH);transition:opacity .3s ease-out,transform .4s cubic-bezier(.4,0,.2,1),visibility .4s}
 .NB_HD{top:0;left:0;right:0;height:64px;padding:0 var(--RD_W);border-width:0 0 1px}
 .NB_HD .NB_CX{margin-left:auto;padding:0}
-body.NB_V{padding-top:64px}
-body.NB_V #content .NB_TT{display:none}
 .NB1>*{order:2;flex-shrink:0}
 .NB_I{display:flex;align-items:center;justify-content:center;box-sizing:border-box;border:1px solid #0000;color:inherit;text-decoration:none;cursor:pointer;transition:background .2s}
 .NB_E{line-height:1}
@@ -74,7 +72,6 @@ body.NB_V #content .NB_TT{display:none}
 @media(orientation:portrait){
 .NB1{bottom:8px;left:50%;transform:translateX(-50%);height:56px;padding:0 6px;gap:2px;border-radius:28px;box-shadow:0 8px 28px rgba(0,0,0,.28)}
 .NB1.NB_H{transform:translateX(calc(50vw - 34px - 50%)) scale(.14)}
-body.NB_V{padding-bottom:76px}
 .NB_I{flex-direction:column;gap:3px;min-width:62px;height:48px;padding:0 6px;border-radius:24px}
 .NB_E{font-size:24px}
 .NB_L{font-size:11px}

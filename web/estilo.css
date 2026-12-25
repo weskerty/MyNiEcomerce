@@ -188,6 +188,10 @@ body.VD1 .content{background:none;border-color:rgba(255,255,255,.1);box-shadow:0
 body.VD1 .content::before{content:'';position:absolute;inset:0;z-index:-1;border-radius:inherit;background:var(--RD_PN);backdrop-filter:var(--BF_CT);pointer-events:none}
 body.NB_GL .content{max-width:1120px;margin:0 auto;padding:0 var(--RD_W) 24px;border:0;border-radius:0;background:none;box-shadow:none}
 body.NB_GL .content::before{display:none}
+body.NB_V{padding-top:64px}
+body.NB_V #content{min-height:100vh}
+body.NB_V #content .NB_TT{display:none}
+@media(orientation:portrait){body.NB_V{padding-bottom:76px}}
 body.NB_GL .content:has(>._nb){padding-top:72px}
 #disqus-container{max-width:800px;margin:24px auto;padding:20px;border-radius:var(--r-xl);background:var(--RD_PN)}
 body.VD1 #disqus-container{backdrop-filter:var(--BF_DQ)}

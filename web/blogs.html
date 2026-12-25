@@ -123,21 +123,20 @@ function BN_OK1(x){
   return !!x.name&&isNaN(Date.parse(x.name));
 }
 
-async function BN_FR(){
-  if(!RSS.length)return[];
-  const all=Promise.all(RSS.map(p=>
+function BN_FR(){
+  return Promise.all(RSS.map(p=>
     fetch(RU(p))
       .then(r=>r.ok?r.text():'')
       .then(t=>t?BN_P1(t):[])
       .catch(()=>[])
   )).then(a=>a.flat());
-  return Promise.race([all,new Promise(r=>setTimeout(r,2000,[]))]);
 }
 
-async function BP_1(gr){
-  if(!window.GridFit)await new Promise(r=>{const s=document.createElement('script');s.src='web/js/lib/GridFit.js';s.onload=r;s.onerror=r;document.head.appendChild(s)});
-  return window.GridFit?window.GridFit.itemsPerPage(gr,320,300,16,120):PAGE;
+function BN_GF(){
+  return window.GridFit||new Promise(r=>{const s=document.createElement('script');s.src='web/js/lib/GridFit.js';s.onload=r;s.onerror=r;document.head.appendChild(s)});
 }
+
+function BP_1(gr){return window.GridFit?GridFit.itemsPerPage(gr,320,300,16,120):PAGE}
 
 function BN_CF(){
   const gr=document.getElementById('bl-gr');
@@ -242,28 +241,52 @@ function GS1(card){GS2(card.parentElement,[card])}
 
 function GS_ALL(gr){GS2(gr,[...gr.querySelectorAll('.bl-card')])}
 
+function AC1(el,l){
+  const cs=l.map(it=>{
+    const c=mkCard(it);
+    el.appendChild(c);
+    const bg=c.querySelector('[data-bg]');
+    if(bg)LB1(bg);
+    return c;
+  });
+  if(!el.querySelector('.bl-ld'))el.querySelector('.bl-ar:not(.bl-ni)')?.classList.add('bl-ld');
+  return cs;
+}
+
+function BN_NV(gr){
+  const box=document.getElementById('bl-nav');
+  box.innerHTML='';
+  if(!window.GridFit||curList.length<=PAGE)return;
+  const nav=document.createElement('nav');
+  GridFit.PN1(nav,curPg,Math.ceil(curList.length/PAGE),i=>{const d=i>curPg?1:-1;curPg=i;renderPage(gr,curList,curPg,true,d);BS1(gr);BH1()});
+  box.appendChild(nav);
+}
+
+const SO1=(a,b)=>b.ts-a.ts;
+
+function BN_NW(gr,nw){
+  if(!nw.length||!gr.isConnected)return;
+  const cs=[...gr.querySelectorAll('.bl-card')];
+  const v=Math.max(0,...cs.map((c,i)=>c.getBoundingClientRect().top<innerHeight?i+1:0));
+  const k=_cat?0:curPg*PAGE+v;
+  _lst=[..._lst.slice(0,k),...[..._lst.slice(k),...nw].sort(SO1)];
+  if(_cat)return;
+  curList=_lst;
+  cs.slice(v).forEach(c=>c.remove());
+  gr.querySelector('.bl-empty')?.remove();
+  GS2(gr,AC1(gr,curList.slice(k,(curPg+1)*PAGE)));
+  BN_NV(gr);
+  if(SW)SW.pre();
+}
+
 function renderPage(gr,list,p,animate,dir,sw){
   gr.innerHTML='';
-  const navBox=document.getElementById('bl-nav');
-  if(navBox)navBox.innerHTML='';
+  BN_NV(gr);
   if(!list.length){
     gr.innerHTML='<div class="bl-empty"><span>📭</span>Sin articulos por ahora</div>';
     return;
   }
-  const maxPg=Math.ceil(list.length/PAGE)-1;
-  const s=p*PAGE,slice=list.slice(s,s+PAGE);
-  slice.forEach(item=>{
-    const card=mkCard(item);
-    gr.appendChild(card);
-    const bg=card.querySelector('[data-bg]');
-    if(bg)LB1(bg);
-  });
-  gr.querySelector('.bl-ar:not(.bl-ni)')?.classList.add('bl-ld');
-  if(list.length>PAGE){
-    const nav=document.createElement('nav');
-    if(window.GridFit)GridFit.PN1(nav,p,maxPg+1,i=>{const d=i>curPg?1:-1;curPg=i;renderPage(gr,curList,curPg,true,d);BS1(gr);BH1()});
-    (navBox||gr).appendChild(nav);
-  }
+  AC1(gr,list.slice(p*PAGE,p*PAGE+PAGE));
   if(SW&&!sw)SW.pre();
   if(animate){gr.style.setProperty('--d',dir?(dir>0?'24px':'-24px'):'0px');gr.classList.remove('AN1');void gr.offsetWidth;gr.classList.add('AN1')}
   requestAnimationFrame(()=>GS_ALL(gr));
@@ -273,7 +296,7 @@ let GS_RT=null,GS_W=0;
 function GS_RS(gr){
   clearTimeout(GS_RT);
   GS_RT=setTimeout(()=>{
-    const n=window.GridFit?GridFit.itemsPerPage(gr,320,300,16,120):PAGE;
+    const n=BP_1(gr);
     if(n===PAGE)return GS_ALL(gr);
     curPg=Math.floor(curPg*PAGE/n);PAGE=n;renderPage(gr,curList,curPg,false);
   },150);
@@ -285,18 +308,21 @@ async function init(){
   if(!gr)return;
   document.getElementById('BN_LS')?.addEventListener('click',()=>requestAnimationFrame(()=>{GS_ALL(gr);SW&&SW.pre()}));
   gr.innerHTML='';
-  const[galleries,nw,T]=await Promise.all([fetchData(),BN_FR(),BN_FT1()]);
+  const rs=BN_FR(),rt=new Promise(r=>setTimeout(r,150));
+  const[galleries,T]=await Promise.all([fetchData(),BN_FT1(),BN_GF()]);
+  const nw=await Promise.race([rs,rt]);
   if(ld)ld.style.display='none';
   gr.style.display='';
-  PAGE=await BP_1(gr);
-  const items=[...(galleries?parseBlogs(galleries,T):[]),...nw].sort((a,b)=>b.ts-a.ts);
+  PAGE=BP_1(gr);
+  const items=[...(galleries?parseBlogs(galleries,T):[]),...(nw||[])].sort(SO1);
   const cs=[...new Set(items.filter(x=>x.t==='b').map(x=>x.cat))];
   _lst=items;_cat=cs.length>1&&cs.includes(HB?.[0])?HB[0]:null;curList=BN_FL();
   curPg=Math.min(Math.max(0,Math.ceil(curList.length/PAGE)-1),Math.floor((HB?.[1]||0)/PAGE));
   BN_CB1(cs);
   if(window.GridFit)SW=GridFit.SW1(gr,{n:()=>Math.ceil(curList.length/PAGE),p:()=>curPg,go:i=>{curPg=i;renderPage(gr,curList,curPg,false,0,1);BH1()},
-    fill:(el,i)=>{curList.slice(i*PAGE,i*PAGE+PAGE).forEach(it=>{const c=mkCard(it);el.appendChild(c);const bg=c.querySelector('[data-bg]');if(bg)LB1(bg)});el.querySelector('.bl-ar:not(.bl-ni)')?.classList.add('bl-ld');requestAnimationFrame(()=>GS_ALL(el))}});
+    fill:(el,i)=>{AC1(el,curList.slice(i*PAGE,i*PAGE+PAGE));requestAnimationFrame(()=>GS_ALL(el))}});
   renderPage(gr,curList,curPg,false);
+  if(!nw)rs.then(n=>BN_NW(gr,n));
   new ResizeObserver(e=>{const w=Math.round(e[0].contentRect.width);if(!w||w===GS_W)return;if(GS_W)GS_RS(gr);GS_W=w}).observe(gr);
 }
 
