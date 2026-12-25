@@ -32,18 +32,20 @@ export function SL_R1(o){
       });
       w.onmessage=e=>{
         r.k=0;let m;try{m=JSON.parse(e.data);}catch(x){return;}
-        if(m[0]==='EVENT'){const s=SU.get(m[1]);if(s&&m[2]&&Array.isArray(m[2].tags))s.c(m[2]);}
+        if(m[0]==='EVENT'){const s=SU.get(m[1]);if(s&&m[2]&&Array.isArray(m[2].tags))s.c(m[2],u);}
+        else if(m[0]==='EOSE'||m[0]==='CLOSED'){const s=SU.get(m[1]);if(s&&s.e)s.e(u,m[0]==='CLOSED');}
         else if(m[0]==='OK'){const f=EO.get(m[1]);if(f)f(m[2]);}
       };
       w.onclose=r.c=()=>{
         if(r.w!==w)return;
         r.w=null;r.o=false;if(o.cl)o.cl(u);
+        for(const s of SU.values())if(s.e&&s.u.includes(u))s.e(u,1);
         if(!FI&&RN(u))r.t=setTimeout(()=>P.c(u),Math.min(60000,1000*2**r.n++)+Math.random()*500);
       };
       return r;
     },
-    s(i,u,f,c){
-      P.x(i);SU.set(i,{u,f,c});
+    s(i,u,f,c,e){
+      P.x(i);SU.set(i,{u,f,c,e});
       u.forEach(x=>{const r=P.c(x);if(r.o)r.w.send(JSON.stringify(['REQ',i,...f()]));});
     },
     x(i){
@@ -183,4 +185,31 @@ export async function SL_Q1(b,c,s){
   b.replaceChildren(q,k);
   try{(await import('https://cdn.jsdelivr.net/npm/qr-creator@1.0.0/+esm')).default.render({text:u,radius:.4,ecLevel:'M',size:s||150,quiet:2,fill:'#000',background:'#fff'},q);}
   catch(e){q.replaceWith('QR no disponible');}
+}
+
+const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',MD='cheagana:muro',IH=/^[0-9a-f]{64}$/,UH=h=>Uint8Array.from(h.match(/../g),x=>parseInt(x,16)),LJ=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d;}catch(e){return d;}},LW=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}};
+const ML=new Set();
+let MT=0,BR='',BS=new Set();
+export const SL_KE=()=>{let k=localStorage.getItem('cw_k');if(!IH.test(k||'')){k=Array.from(crypto.getRandomValues(new Uint8Array(32)),x=>x.toString(16).padStart(2,'0')).join('');localStorage.setItem('cw_k',k);}return k;};
+export function SL_BL(){
+  const r=['mu_h','mu_b','cw_bl'].map(k=>localStorage.getItem(k)).join('|')+(NW()/3600|0);
+  if(r!==BR){const n=NW();BR=r;BS=new Set([...LJ('mu_h',[]),...LJ('mu_b',[]),...Object.entries(LJ('cw_bl',{})).filter(([,b])=>b[0]>n).map(([p])=>p)]);}
+  return BS;
+}
+export const SL_BA=(p,d)=>{const l=LJ('mu_b',[]).filter(x=>x!==p);if(!d)l.push(p);LW('mu_b',l.slice(-500));};
+export const SL_MK=()=>localStorage.getItem('mu_d')||'';
+export function SL_MO(N,k){let y='';try{y=N.getPublicKey(UH(k));}catch(e){}if(y!==MO)return false;localStorage.setItem('mu_d',k);return true;}
+const MH=l=>{LW('mu_h',l);ML.forEach(f=>f());};
+export function SL_MW(P,N,f){
+  ML.add(f);
+  if(!P.h('sl-m'))P.s('sl-m',SL_PV,()=>[{kinds:[30078],authors:[MO],'#d':[MD],limit:1}],v=>{
+    if(v.pubkey!==MO||v.created_at<=MT||!N.verifyEvent(v))return;
+    try{const l=JSON.parse(v.content).filter(x=>IH.test(x));MT=v.created_at;MH(l);}catch(e){}
+  });
+  return()=>ML.delete(f);
+}
+export function SL_MP(P,N,x,f){
+  const l=[...new Set([...LJ('mu_h',[]),...x])].slice(-900);MH(l);
+  const v=N.finalizeEvent({kind:30078,created_at:Math.max(NW(),MT+1),tags:[['d',MD]],content:JSON.stringify(l)},UH(SL_MK()));MT=v.created_at;
+  P.p(v,SL_PV,f);
 }

@@ -1,8 +1,8 @@
-import{SL_N1,SL_R1,SL_PV,SL_NW,SL_AV}from'./Salas.js';
+import{SL_N1,SL_R1,SL_PV,SL_NW,SL_AV,SL_BL,SL_MK,SL_MO,SL_MW,SL_MP}from'./Salas.js';
 import*as Z from'./Zonas.js';
 import{CZ1}from'./Atras.js';
 
-const MO='f42bced21a63633e987791aee8b1d36080f8c9647882f6e12c3bdf4c39980060',TA='cheagana',PG=10,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
+const TA='cheagana',PG=10,ZQ=/^[0-9b-hjkmnp-z]{1,12}$/,IH=/^[0-9a-f]{64}$/;
 const Z0=Object.keys(Z.ZP)[0],LK=Object.keys(Z.ZP).filter(k=>k.length>2);
 const EM=['👍','❤️','😂','😮','😢','🔥'],DU=[['Siempre',0],['7 dias',604800],['24 horas',86400],['6 horas',21600],['1 hora',3600]];
 const COL=['#e8a0a0','#e8c4a0','#a8d8a0','#a0c4e8','#c4a8e8','#e8a8d0','#a8dede','#e8e0a0'];
@@ -38,7 +38,7 @@ dialog.MU .MU_N.r{margin-left:18px;background:rgba(var(--W1),.04)}
 div.MU{overflow-x:clip}`;
 
 export function MU1(B,o){
-  let N=o.N,P=o.P,G=o.g||'',FI=0,TD=0,T0=0,pg=0,HM=new Set(L1('mu_h',[])),MT=0,GP=o.l||'',MK=localStorage.getItem('mu_d')||'',FM=null,HD=null,CY='',GE=0,UZ=0,TN=0,LC=[],NP=0,SW=null,SG=0,YK='',YC=null,LV=+localStorage.getItem('mu_v')||SL_NW()-604800;
+  let N=o.N,P=o.P,G=o.g||'',FI=0,TD=0,T0=0,pg=0,UW=null,GP=o.l||'',FM=null,HD=null,CY='',GE=0,UZ=0,TN=0,LC=[],NP=0,SW=null,SG=0,YK='',YC=null,LV=+localStorage.getItem('mu_v')||SL_NW()-604800;
   const AC=new AbortController(),PP=()=>window.GridFit?window.GridFit.itemsPerPage(GR,270,145,14,120):PG;
   const C0=L1('mu_c',[]);let GG=typeof C0[0]==='string'&&ZQ.test(C0[0])?C0[0]:Z0;
   const OP=!o.P,BL=new Set(L1('mu_b',[])),SN=new Set(),NT=new Map(),RA=new Map(),RX=new Map(),DL=new Map(),KC=new Map(),MI=L1('mu_m',{}),SF=L1('mu_f',{}),CC=new Map(),CN=new Set();
@@ -53,7 +53,7 @@ export function MU1(B,o){
   W.append(ST,R1,R2,R3,MS,FO,NV,GR,PN);B.replaceChildren(W);
   LB('GridFit.js','GridFit').then(()=>{if(FI)return;SW=window.GridFit.SW1(GR,{sig:AC.signal,n:()=>NP,p:()=>pg,ok:()=>!FI,go:i=>{pg=i;clearTimeout(TD);TD=0;D1(1);},fill:(e,i)=>{const k=PP();e.replaceChildren(...LC.slice(i*k,i*k+k).map(n=>(n.c||(n.c=CA(n))).cloneNode(true)));}});DR(1);},()=>{});
   let TS=0;const SY=(x,k)=>{[MS,HD&&HD.s].forEach(e=>{if(e)e.textContent=x;});clearTimeout(TS);if(!k)TS=setTimeout(()=>SY('',1),5000);};
-  const HI=n=>HM.has(n.i)||HM.has(n.p)||BL.has(n.i)||BL.has(n.p)||n.e&&n.e<=NW();
+  const HI=n=>{const b=SL_BL();return b.has(n.i)||b.has(n.p)||BL.has(n.i)||BL.has(n.p)||n.e&&n.e<=NW();};
   const NM=n=>n.n||'Anonimo',ZT=g=>'📍 '+Z.ZN1(g);
 
   const QI=(i,p)=>{
@@ -172,11 +172,7 @@ export function MU1(B,o){
     SY('Borrando...',1);
     const s=await(await EN(g,5,[['e',n.i],...(n.r?[]:[['t',TA]])],'',K)).k;SY(s===1?'Borrada':'Error al borrar');
   }
-  const MP=async l=>{
-    HM=new Set(l.slice(-900));L2('mu_h',[...HM]);DR(1);
-    const v=N.finalizeEvent({kind:30078,created_at:Math.max(NW(),MT+1),tags:[['d','cheagana:muro']],content:JSON.stringify([...HM])},UH(MK));MT=v.created_at;
-    P.p(v,SL_PV,s=>SY(s===1?'Oculta para todos':'Error al ocultar'));
-  };
+  const MP=x=>SL_MP(P,N,[x],s=>SY(s===1?'Oculta para todos':'Error al ocultar'));
 
   function CP(n,h,ok){
     const w=mk('div'),t=mk('textarea'),r=mk('div','MU_R'),s=mk('select'),fi=mk('input'),fl=mk('span','MU_S'),lb=mk('label','',''),pb=BN(n?'Enviar':'Publicar',go);
@@ -189,7 +185,7 @@ export function MU1(B,o){
     r.append(BN('📷 Foto',()=>fi.click()),fi,ai,...n?[]:[s],pb,fl);w.append(t,r);
     async function go(){
       const x=t.value.trim();
-      if(/^mod:/.test(x)){let y='';try{y=N.getPublicKey(UH(x.slice(4)));}catch(e){}if(y===MO){MK=x.slice(4);localStorage.setItem('mu_d',MK);SY('Modo dueno activado');}else SY('Clave incorrecta');t.value='';return;}
+      if(/^mod:/.test(x)){SY(SL_MO(N,x.slice(4))?'Modo dueno activado':'Clave incorrecta');t.value='';return;}
       if(!x&&!F.length)return;
       const u=L1('mu_t',[]).filter(a=>a>NW()-600);
       if(u.length>=6)return SY('Espera unos minutos para publicar de nuevo');
@@ -231,7 +227,7 @@ export function MU1(B,o){
     if(!MY(n)){A(SF[n.p]?'Dejar de seguir a '+NM(n):'👤 Seguir a '+NM(n)+' #'+n.p.slice(-4),()=>SQ(n.p,NM(n),n.g));if(!o.g)A('✉️ Mensaje privado',()=>PV(n.p));}
     if(MY(n))A('🗑️ Borrar',()=>BR(n));
     else{A('Ocultar esta nota',()=>S(n.i));A('Ocultar todo de #'+n.p.slice(-4),()=>S(n.p));}
-    if(MK){A('🛡️ Ocultar para todos',()=>MP([...HM,n.i]));A('🛡️ Ocultar al autor para todos',()=>MP([...HM,n.p]));}
+    if(SL_MK()){A('🛡️ Ocultar para todos',()=>MP(n.i));A('🛡️ Ocultar al autor para todos',()=>MP(n.p));}
     A('Cerrar',()=>{});d.showModal();
   }
   async function PV(p){try{const h=/data-r="([^"]+)"/.exec(await(await fetch('/A/Secret_Chat')).text());if(!h)throw 0;const a=mk('a');a.href='#'+h[1]+'#'+N.npub(p);document.body.append(a);a.click();a.remove();}catch(e){SY('Error Secret Chat');}}
@@ -241,7 +237,7 @@ export function MU1(B,o){
     if(FI||!v||CN.has(v.id)||v.kind!==1||!IH.test(v.pubkey)||!N.verifyEvent(v))return;CN.add(v.id);
     const E=v.tags.filter(t=>t[0]==='e'&&IH.test(t[1]||'')&&t[3]!=='mention'),r=(E.find(t=>t[3]==='root')||E[0]||[])[1],g=TG(v,'g')||'',e=+TG(v,'expiration')||0;
     const K=MK1();
-    if(!r||v.created_at<=LV||e&&e<=NW()||K.includes(v.pubkey)||!v.tags.some(t=>t[0]==='p'&&K.includes(t[1]))||BL.has(v.pubkey)||HM.has(v.pubkey)||o.g&&g!==o.g||HD&&HD.i===r)return;
+    if(!r||v.created_at<=LV||e&&e<=NW()||K.includes(v.pubkey)||!v.tags.some(t=>t[0]==='p'&&K.includes(t[1]))||BL.has(v.pubkey)||SL_BL().has(v.pubkey)||o.g&&g!==o.g||HD&&HD.i===r)return;
     CC.set(v.id,{v,r,g});CH();
   };
   const CS1=()=>{if(FI||!P)return;P.x('mu-c');if(MK1().length)P.s('mu-c',SL_PV,()=>[{kinds:[1],'#p':MK1(),since:LV,limit:100}],AV);};
@@ -298,10 +294,7 @@ export function MU1(B,o){
     if(FI)return;
     if(!P)P=SL_R1({});
     MS.textContent='';
-    P.s('mu-m',SL_PV,()=>[{kinds:[30078],authors:[MO],'#d':['cheagana:muro'],limit:1}],v=>{
-      if(v.pubkey!==MO||v.created_at<=MT||!N.verifyEvent(v))return;
-      try{const l=JSON.parse(v.content).filter(x=>IH.test(x));MT=v.created_at;HM=new Set(l);L2('mu_h',l);DR();if(HD)HD.u();}catch(e){}
-    });
+    UW=SL_MW(P,N,()=>{if(FI)return;DR(1);if(HD)HD.u();});
     const a=/^([0-9b-hjkmnp-z]{1,12})(?:\.([0-9a-f]{64}))?$/.exec(String(o.a||'').trim());
     const az=a&&a[1]!=='0'?a[1]:'';UZ=az?1:0;GO(o.g||az||GG);
     if(!o.g){Promise.resolve(window.__PL).then(()=>window.__ENV&&window.__ENV.cf).then(c=>{if(!FI){CY=c&&c.loc||'';AJ();}},()=>{});UB();}
@@ -313,10 +306,10 @@ export function MU1(B,o){
   return{fin(){
     if(FI)return;
     if(!o.g&&G===GG&&N&&NT.size)L2('mu_c',[G,LS().slice(0,60).map(n=>n.v)]);
-    FI=1;clearTimeout(TD);clearTimeout(TS);AC.abort();
+    FI=1;clearTimeout(TD);clearTimeout(TS);AC.abort();if(UW)UW();
     document.querySelectorAll('dialog.MU').forEach(d=>d.close());
     document.removeEventListener('visibilitychange',VI);window.removeEventListener('online',VI);
-    if(P)OP?P.fin():['mu-l','mu-h','mu-m','mu-a','mu-c'].forEach(P.x);
+    if(P)OP?P.fin():['mu-l','mu-h','mu-a','mu-c'].forEach(P.x);
     B.replaceChildren();
   }};
 }
