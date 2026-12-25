@@ -9,7 +9,7 @@ import{AM_T as LI,AM_Y,AM_G,AM_F,AM_V,AM_S,AM_C,AM_P}from'../../js/lib/Amigos.js
 import{MN1}from'../../js/lib/Mando.js';
 import{CZ1}from'../../js/lib/Atras.js';
 const{sin,cos,PI,abs,min,max,hypot,atan2,exp,floor,random:RN}=Math,NF=Number.isFinite;
-const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie5',DV=14,EN=['pu','tr','va','it','co','cp'];
+const RC=/^[A-Z0-9]{4,8}$/,JN='Nadie Sale',JV='nadie6',DV=14,EN=['pu','tr','va','it','co','cp'];
 const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e;};
 const SK='https://sketchfab.com/3d-models/';
 const CR=[['Calle','PolyNeast','abandoned-horror-city-night-street-for-game-d5531eaf5759476db548fd44daa1022a'],['Departamentos','SrMonteiro','apartments-6b81c0e9b2b34f9f892670a673f254db'],['Backrooms','carlcapu9','backrooms-vr-d9b98eca8d064d0eafcd7f5484bb61ed'],['Casona','Renend Studio','modular-vintage-living-room-game-ready-pbr-d83c3f837bae4c9aa52fafc476500386'],['Guardia','Willy Decarpentrie','biped-robot-801d2a245e4a4405a0c2152b35b5e486'],['Custodio','ILUSHANDRO','combat-robot-55fe65bbb4074979ac0cb44850df4ddc'],['Luison','Pigcraft','skinless-hound-exposed-muscle-beast-571d10257011423fa4c4d450e36b350c'],['Risa','Bento','smily-horror-monster-3d3fc31eddaa409a8f2df564823154e1'],['La Dama','PurplePoint','terrifying-hooded-horror-woman-f59d17be392f4494a5b85d927df48ffd'],['KP Saurio','Marcel Schanz','tyrant-king-tyrannosaurus-6465a297fa784598adc49f6e0042d449'],['Uzi','creationwasteland','uzi-fde60adc8aff4c61b6a8bea1f9e0743f']];
@@ -23,7 +23,7 @@ export async function NS1(J){
   J.replaceChildren();
   const cv=el('canvas','NS_C'),hu=el('div','NS_H'),me=el('div','NS_M'),cg=el('div','NS_K'),gc=el('span','NS_G','Cargando');
   cg.append(el('b','','🔦 '+JN),gc);
-  const cre=()=>{const p=el('p','NS_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Modelos de Sketchfab, simplificados y con cambios: ');CR.forEach(([n,q,u],i)=>p.append(i?', ':'',n+' de ',a(q,SK+u)));p.append('. Todos ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Muebles y objetos de ',a('Poly Haven','https://polyhaven.com/'),' (CC0). Sonidos: Horror Sound Effects Library de ',a('Little Robot Sound Factory','https://opengameart.org/content/horror-sound-effects-library'),' (CC BY 3.0) y rubberduck y TinyWorlds de OpenGameArt (CC0). ',a('Textos completos','/web/adjuntos/Nadie_Sale/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
+  const cre=()=>{const p=el('p','NS_CR'),a=(t,u)=>{const x=el('a','',t);x.href=u;x.target='_blank';x.rel='noopener';return x;};p.append('Modelos de Sketchfab, simplificados y con cambios: ');CR.forEach(([n,q,u],i)=>p.append(i?', ':'',n+' de ',a(q,SK+u)));p.append('. Todos ',a('CC BY 4.0','https://creativecommons.org/licenses/by/4.0/'),'. Muebles y objetos de ',a('Poly Haven','https://polyhaven.com/'),' (CC0). Personas: ',a('Microsoft Rocketbox','https://github.com/microsoft/Microsoft-Rocketbox'),' (MIT). Sonidos: Horror Sound Effects Library de ',a('Little Robot Sound Factory','https://opengameart.org/content/horror-sound-effects-library'),' (CC BY 3.0) y rubberduck y TinyWorlds de OpenGameArt (CC0). ',a('Textos completos','/web/adjuntos/Nadie_Sale/LICENCIAS.txt'),'. 3D con ',a('Three.js','https://threejs.org/'),'.');return p;};
   cg.append(cre());J.append(cv,hu,me,cg);
   const vd=document.getElementById('bg-video');vd?.pause();
   const FIN=()=>{
@@ -38,7 +38,7 @@ export async function NS1(J){
   if(!g2){cg.replaceChildren(el('b','','Activa WebGL en tu navegador para jugar'));return FIN;}
   const D=await CA1(v=>{gc.textContent='Cargando '+Math.round(v*100)+'%';});if(fin)return FIN;
   M=MP1(D.c.gr,new Uint8Array(D.a,D.o+D.c.gr.o,D.c.gr.n));const AR=D.c.ar.map(([x,z,d])=>{const s=[[0,1],[1,0],[0,-1],[-1,0]][d];return{x,z,fx:x+s[0]*.75,fz:z+s[1]*.75,a:atan2(s[0],s[1])};});
-  V=VI1(cv,g2,n0,D);D.a=D.b=null;
+  V=VI1(cv,g2,n0,D);D.a=D.P=null;
   const med=()=>V.medida(J.clientWidth||innerWidth,J.clientHeight||innerHeight);LO(window,'resize',med);med();
   Promise.all([import('../Guerra_Lanchas/Modelos.js'),import('../Guerra_Lanchas/Tirano.js')]).then(async([a,b])=>{const m=await a.MD2();if(!fin)V.kp(m,b.TN1(m));}).catch(()=>{});
 
@@ -74,7 +74,7 @@ export async function NS1(J){
     const q=(v,a,b)=>NF(v)?CL(v,a,b):null,s=(v,n)=>String(v??'').slice(0,n),e={f:['espera','juego','fin'].includes(d?.f)?d.f:null,mo:['auto','no','yo'].includes(d?.mo)?d.mo:'auto',du:s(d?.du,80),as:s(d?.as,80)};
     for(const[k,a,b]of[['na',0,1e11],['n',0,1e9],['mi',1,60],['t0',0,1e11],['tf',0,1e11],['luz',0,1],['lu2',0,1e11],['bov',0,1],['sal',0,1],['ki',0,1],['g',0,2]])e[k]=q(d?.[k],a,b);
     for(const k of EN){const l=k==='va'?2:k==='it'?IT:k==='co'||k==='cp'?4:PU.length;e[k]=Array.isArray(d?.[k])&&d[k].length===l?d[k].map(v=>k==='pu'||k==='it'||k==='co'||k==='cp'?Number.isInteger(v)?q(v,0,{pu:2,it:1,co:9,cp:2}[k]):null:q(v,0,1e11)):[null];}
-    const f=d?.fu||{};e.fu={e:q(f.e,0,2),p:s(f.p,80),x:q(f.x,-90,30),z:q(f.z,-95,60)};
+    const f=d?.fu||{};e.fu={e:q(f.e,0,2),p:s(f.p,80),x:q(f.x,-90,45),z:q(f.z,-95,60)};
     return Object.values(e).includes(null)||EN.some(k=>e[k].includes(null))||Object.values(e.fu).includes(null)?null:e;
   };
 
@@ -135,7 +135,7 @@ export async function NS1(J){
 
   const empieza=()=>{
     const tar=!llego&&T()-ES.t0>12;caj='';lj=0;me.replaceChildren();me.classList.remove('on');
-    const L=(CS=cosas(M,floor(ES.t0*10)%1e9|0),LT=CS.la.map(([x,z])=>({x,z,y:M.alt(x,z)??0,vx:0,vz:0,ro:0,tu:0,s:0})),V.objetos(CS,ES,D.c.co),zn='',[yoI(),...gente().map(b=>b.id)].sort()),p=PO.ini[L.indexOf(yoI())%PO.ini.length],q=M.cerca(p[0],p[1],2);
+    const L=(CS=cosas(M,floor(ES.t0*10)%1e9|0),LT=CS.la.map(([x,z])=>({x,z,y:M.alt(x,z)??0,vx:0,vz:0,ro:0,tu:0,s:0})),V.objetos(CS,ES,D.c.co),zn='',[yoI(),...gente().map(b=>b.id)].sort()),p=(L.forEach((k,i)=>{const b=B.get(k);if(b){b.pj=i+floor(ES.t0);V.saca(k);}}),PO.ini[L.indexOf(yoI())%PO.ini.length]),q=M.cerca(p[0],p[1],2);
     yo=Object.assign(quieto(),{id:'yo',j:1,hp:100,bat:100,est:100,bo:0,me:0,vi:0,cg:{},x:q[0],z:q[1],luz:true});yo.y=M.alt(yo.x,yo.z)??.05;if(tar){yo.muerto=yo.mira=true;yo.luz=false;}
     mir=null;TA.ag=TA.co=0;pone();cd={mat:T()+30,pie:T()+8,tr:T()+15};for(const b of B.values()){b.muerto=b.esc=false;b.bf.length=0;}if(jf!=='yo')O.nace();
     J.classList.add('NS_JU');J.classList.toggle('NS_AS',soyA());agarra();llego=1;
@@ -185,7 +185,7 @@ export async function NS1(J){
     return L.sort((a,b)=>a.d-b.d)[0]||null;
   };
   const junta=(i,k)=>{if(ES.it[i])return;if(jf!=='yo')ES.it[i]=1;accion('yo','ob',i);if(k==='b'){yo.hp=min(100,yo.hp+60);SO.papel();aviso('🩹 Mejor',1500);}else{yo.bo++;SO.vaso();aviso(J.classList.contains('NS_TO')?'🍾 Tirala para distraerlos':'🍾 G para tirarla y distraerlos',2500);}};
-  const teclado=()=>{SU();let s='';const v=el('div','NS_TV'),g=el('div','NS_TG'),er=el('p','',Object.keys(yo.cg).length<4?'Los 4 numeros estan pintados en las paredes: Casona, Hospital, Departamentos y Backrooms':'Ya tenes los 4'),pi=()=>{v.textContent=(s+'____').slice(0,4).split('').join(' ');},no=el('p','NS_CR','Tus notas: '+[0,1,2,3].map(i=>yo.cg[i]??'?').join(' '));
+  const teclado=()=>{SU();let s='';const v=el('div','NS_TV'),g=el('div','NS_TG'),er=el('p','',Object.keys(yo.cg).length<4?'Los 4 numeros estan pintados en las paredes: Casona, Hospital, Carcel y Backrooms':'Ya tenes los 4'),pi=()=>{v.textContent=(s+'____').slice(0,4).split('').join(' ');},no=el('p','NS_CR','Tus notas: '+[0,1,2,3].map(i=>yo.cg[i]??'?').join(' '));
     for(const n of[1,2,3,4,5,6,7,8,9,'⌫',0,'OK'])g.append(BT(String(n),()=>{SO.tecla();if(n==='⌫')s=s.slice(0,-1);else if(n!=='OK'){if(s.length<4)s+=n;}else if(s.length===4){if(+s===+ES.co.join('')){accion('yo','cod',+s);return cierra();}accion('yo','cod',+s);SO.mal();vb(120);er.textContent='Codigo incorrecto, eso hizo mucho ruido';s='';}pi();}));
     pi();caja('teclado',el('h2','','🔢 Porton'),er,no,v,g,BT('Volver',cierra));};
   const usa=()=>{const u=us;if(!u?.f)return;if(!u.m){u.f();SO.clic();}else usT=max(usT,.001);};
@@ -296,7 +296,7 @@ export async function NS1(J){
   const opciones=()=>{
     SU();const ju=modo!=='menu',m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
     caja('opc',el('h2','',ju?(solo?'Sin conexion':'Sala '+sala):'Opciones'),BT(ju?'Seguir':'Volver',()=>ju?cierra():menu(),'RD_B1 NS_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),elige('Calidad',[['a','Automatica'],['0','Baja'],['1','Media'],['2','Alta']],LS('NS_Q')??'a',v=>{const a=v==='a';LS('NS_Q',a?null:v);mz={n:0,s:0,t:0,f:0};if(!a){V.escalar(1);V.nivelar(+v);}}),m,...(ju?[BT('Salir de la sala',()=>{vuelve();menu();})]:[]),
-      el('p','NS_CR','Misiones: conectar los cables en el Departamento 2, girar las 2 valvulas de los Backrooms casi a la vez, sacar el fusible de la Boveda, llevarlo al generador del hall, juntar los 4 numeros pintados en las paredes (Casona, Hospital, Departamentos y Backrooms), escribirlos en el porton y abrirlo. Despues corran a la iglesia. Agachado y con la linterna apagada los monstruos no te ven, salvo que estes muy cerca; a Luison no lo enganas, te huele. Los robots ven igual con o sin luz, pero solo hacia adelante. Si cierras una puerta y te quedas al lado, el monstruo golpea y al rato se va. Si escuchas que te dicen mirame, no mires: es La Dama y solo ataca si la miras. El Paciente del Hospital es ciego pero escucha todo: pasos, voces y latas. Una botella tirada lejos lo distrae a el y a los demas. Los robots solo cuidan su lugar: si un monstruo te sigue, llevalo hasta ellos: le disparan y huye un rato. Nadie muere, solo cae: acercate a quien cayo y mantene usar 4 segundos para levantarlo. Si caen todos a la vez, pierden.'),
+      el('p','NS_CR','Misiones: conectar los cables en el Departamento 2, girar las 2 valvulas de los Backrooms casi a la vez, sacar el fusible de la Boveda, llevarlo al generador del hall, juntar los 4 numeros pintados en las paredes (Casona, Hospital, Carcel y Backrooms), escribirlos en el porton y abrirlo. Despues corran a la iglesia. Agachado y con la linterna apagada los monstruos no te ven, salvo que estes muy cerca; a Luison no lo enganas, te huele. Los robots ven igual con o sin luz, pero solo hacia adelante. Si cierras una puerta y te quedas al lado, el monstruo golpea y al rato se va. Si escuchas que te dicen mirame, no mires: es La Dama y solo ataca si la miras. El Paciente del Hospital es ciego pero escucha todo: pasos, voces y latas. Los Maniquies de la Carcel solo se mueven cuando nadie los mira: no les saques la vista de encima y sali caminando hacia atras. Una botella tirada lejos lo distrae a el y a los demas. Los robots solo cuidan su lugar: si un monstruo te sigue, llevalo hasta ellos: le disparan y huye un rato. Nadie muere, solo cae: acercate a quien cayo y mantene usar 4 segundos para levantarlo. Si caen todos a la vez, pierden.'),
       el('p','NS_CR','WASD: mover · Raton: mirar · E o clic: usar (mantener en valvulas y generador) · F o clic derecho: linterna · Shift: correr · C: agacharse o pararse (apaga la linterna y la vuelve a prender), haces menos ruido · G: tirar botella · Enter: chat · M: microfono · Esc: soltar el raton. Asesino: Q derribar · G piedra · T trabar puerta · R cortar la luz'),
       el('p','NS_CR','🎮 Mando: palancas mover y mirar · X usar · Cuadrado linterna · L2 o L3 correr · O agacharse · L1 tirar botella · Triangulo microfono · Asesino: R1 derribar, L1 piedra, cruceta arriba trabar, cruceta abajo cortar la luz'),cre());
   };
@@ -371,7 +371,7 @@ export async function NS1(J){
       else for(const m of O.L){m.at=max(0,m.at-dt);const r=m.re;if(!r)continue;const f=min(.35,(performance.now()-r.t)/1e3),x=r.x+sin(r.a)*r.v*f,z=r.z+cos(r.a)*r.v*f,k=1-exp(-10*dt);m.x+=(x-m.x)*k;m.z+=(z-m.z)*k;m.yaw=AN(m.yaw+AN(r.a-m.yaw)*k);m.v+=(r.v-m.v)*k;}
       tiros(dt);
     }
-    let c=0;for(const m of O.L){m.y=LP(m.y??0,M.alt(m.x,m.z)??m.y??0,min(1,dt*9));if(ES?.f!=='juego'||m.st>2)continue;const f=m.pf||0,s=m.t==='jefe'||m.t==='kp'?1.1:m.t==='dama'?99:.8;m.pf=f+abs(m.v)*dt;if(floor(m.pf/s)!==floor(f/s))SO.paso(m,m.t==='kp'?.9:m.t==='jefe'?.8:m.t==='guardia'?.5:.35,m.t==='kp'||m.t==='jefe'?1:0);if(!m.T.ro){const d=hypot(m.x-cam.x,m.z-cam.z);c=max(c,CL(1-(d-3)/13,0,1)*(m.obv||m.ob?1:.6));if(d<20&&m.st<2&&RN()<dt*.05)SO.voz(m.t,m);}}
+    let c=0;for(const m of O.L){m.y=LP(m.y??0,M.alt(m.x,m.z)??m.y??0,min(1,dt*9));if(ES?.f!=='juego'||m.st>2)continue;const f=m.pf||0,s=m.t==='jefe'||m.t==='kp'?1.1:m.t==='dama'?99:m.T.ma?.55:.8;m.pf=f+abs(m.v)*dt;if(floor(m.pf/s)!==floor(f/s))SO.paso(m,m.t==='kp'?.9:m.t==='jefe'?.8:m.t==='guardia'?.5:.35,m.t==='kp'||m.t==='jefe'?1:0);if(!m.T.ro){const d=hypot(m.x-cam.x,m.z-cam.z);c=max(c,CL(1-(d-3)/13,0,1)*(m.obv||m.ob?1:.6));if(d<20&&m.st<2&&RN()<dt*.05)SO.voz(m.t,m);}}
     pcab=LP(pcab,c,min(1,dt*2));
   };
 

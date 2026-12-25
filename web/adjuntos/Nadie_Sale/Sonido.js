@@ -24,7 +24,7 @@ export function SN1(){
     guardia(v,p){nota(v*.25,.16,880,880,'square',p);nota(v*.25,.3,660,660,'square',p,.2);},
     jefe(v,p){nota(v*.4,.4,220,210,'square',p);nota(v*.4,.6,165,150,'square',p,.45);}
   };
-  for(const[k,m,r]of[['luison','lu',.95],['kp','kp',.7],['risa','ri',.9]])VO[k]=vo(m,VO[k],r);VO.ciego=vo('zo',VO.luison,.85);
+  for(const[k,m,r]of[['luison','lu',.95],['kp','kp',.7],['risa','ri',.9]])VO[k]=vo(m,VO[k],r);VO.ciego=vo('zo',VO.luison,.85);VO.mani=(v,p)=>{for(let i=0;i<5;i++)setTimeout(()=>soplo(v*.45,.05,2600-i*300,900,'bandpass',p),i*70+Math.random()*30);};
   const FO=[[.09,290,1100,.35],[.2,300,2300,1],[.05,420,1500,.25],[.24,780,1300,1],[.09,290,1100,.35],[.34,470,1950,.9]];
   let vz=null,vb=0;const busca=()=>{try{vz=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>(b.localService-a.localService)||(/es-(MX|US|AR)/i.test(b.lang)-/es-(MX|US|AR)/i.test(a.lang)))[0]||null;}catch(e){}};
   const formas=(v,p,k)=>{

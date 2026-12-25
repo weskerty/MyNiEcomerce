@@ -6,14 +6,15 @@ export const TI={
   luison:{n:'Luison',vp:1.9,vc:4.5,ve:10,oi:1.7,da:32,al:1.5,ag:55,q:2,gi:5.2,zo:[-50,24,22,58],ca:[-40,33]},
   ciego:{n:'El Paciente',mo:'risa',ci:1,vp:1.1,vc:4.1,ve:2,oi:2.1,da:30,al:1.3,ag:50,q:2,gi:5,zo:[-29,-10,39.5,55.5],ca:[-19,51]},
   kp:{n:'KP Saurio',vp:1.2,vc:2.7,ve:18,oi:1,da:45,al:2.4,ag:130,q:4,gi:2.4,zo:[-68,-36,18.5,37],ca:[-60,30],ti:[3.4,.13,1.5,2.2]},
+  mani:{n:'El Maniqui',ma:1,vp:1.6,vc:4.9,ve:13,oi:1.2,da:28,al:1.2,ag:50,q:2,gi:9,zo:[10.5,39.5,42.5,56.5],ca:[21,47]},
   guardia:{n:'Guardia',ro:1,vp:1.1,vc:1.9,ve:14,oi:1,da:0,al:0,vi:300,q:2,gi:2.6,ti:[7,.15,1.7,.45]},
   jefe:{n:'Custodio',ro:1,vp:.8,vc:1.3,ve:16,oi:1,da:0,al:0,vi:950,q:4,gi:1.6,ti:[6,.1,2.2,.6]}};
-export const LM=[['luison'],['dama'],['risa'],['kp'],['guardia',[-17.5,37.4,PI/2]],['guardia',[23.2,34,PI]],['jefe',[-77,24.5,PI/2]],['ciego']];
-const FI=[[0,-46],[8,20.8],[-3,-26],[2,-60],[-5,-12],[4.9,-37],[0,-70],[-4,-34]];
+export const LM=[['luison'],['dama'],['risa'],['kp'],['guardia',[-17.5,37.4,PI/2]],['guardia',[23.2,34,PI]],['jefe',[-77,24.5,PI/2]],['ciego'],['mani',null,[14,47]],['mani',null,[36,54]],['guardia',[37.6,40.6,-PI/2]],['guardia',[33.4,47,PI/2]]];
+const FI=[[0,-46],[8,20.8],[-3,-26],[2,-60],[-5,-12],[4.9,-37],[0,-70],[-4,-34],[3,-20],[-3,-52],[4,-62],[-2,8]];
 
 export function MO1(M,{golpe,suena,abre}){
-  const L=LM.map(([t,p],i)=>({i,t,T:TI[t],x:0,z:0,yaw:0,v:0,st:0,te:0,da:0,hp:TI[t].vi||0,at:0,cd:0,fi:0,ob:null,vo:0,go:null,ru:null,rt:0,ab:0,es:t==='kp'?.26:1,p:p||null,ay:0,ap:0,ap1:0,at0:0}));
-  const casa=m=>{const c=m.p||m.T.ca,q=M.cerca(c[0],c[1],m.T.q);m.x=q[0];m.z=q[1];m.yaw=m.p?m.p[2]:0;};
+  const L=LM.map(([t,p,ca],i)=>({i,t,T:TI[t],cs:ca||TI[t].ca,x:0,z:0,yaw:0,v:0,st:0,te:0,da:0,hp:TI[t].vi||0,at:0,cd:0,fi:0,ob:null,vo:0,go:null,ru:null,rt:0,ab:0,es:t==='kp'?.26:1,p:p||null,ay:0,ap:0,ap1:0,at0:0}));
+  const casa=m=>{const c=m.p||m.cs,q=M.cerca(c[0],c[1],m.T.q);m.x=q[0];m.z=q[1];m.yaw=m.p?m.p[2]:0;};
   let te=0,fin=0;
   const O={L,
     nace(){fin=0;for(const m of L){casa(m);Object.assign(m,{v:0,st:0,te:0,da:0,hp:m.T.vi||0,en:0,mv:0,se:null,pa:22,at:0,cd:2,fi:0,ob:null,vo:0,go:null,ru:null,ab:0,es:m.t==='kp'?.26:1,at0:0,ap1:0});}},
@@ -27,6 +28,7 @@ export function MO1(M,{golpe,suena,abre}){
         if(m.st===4)continue;
         if(m.st===3){m.te-=dt;if(m.te<=0){if(V.some(j=>hypot(j.x-m.x,j.z-m.z)<9)&&!fin){m.te=4;continue;}if(!fin)casa(m);m.st=0;m.da=0;}continue;}
         if(m.st===2){m.te-=dt;if(camina(m,T.vc*1.15,dt)||m.te<30&&!V.some(j=>M.ve(j.x,j.z,m.x,m.z))||m.te<22){m.st=3;m.v=0;m.te=fin?14:34;}continue;}
+        if(T.ma){const q=V.some(j=>{const x=m.x-j.x,z=m.z-j.z,d=hypot(x,z);return!j.oculto&&d<(j.luz?15:luz||fin?18:4.5)&&(x*sin(j.yaw)+z*cos(j.yaw))/max(d,.01)>.74&&abs(j.pitch)<1.1&&M.ve(j.x,j.z,m.x,m.z);});if(q){m.v=0;m.cd=max(m.cd,.45);m.vo=max(m.vo,1.5);m.at=0;continue;}}
         if(m.t==='dama'){if(!dama(m,V,luz,dt))continue;}else mira(m,V,luz,dt);
         const o=m.ob;
         if(o&&m.vo>0){
@@ -79,7 +81,7 @@ export function MO1(M,{golpe,suena,abre}){
   const mira=(m,V,luz,dt)=>{
     m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;let b=null,n=1e9;const T=m.T,f=(o,R,at,to)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||!to&&(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
     for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:T.ci?(j.agacha?1.1:j.v>.5||j.hab?3.4:1.8):m.t!=='luison'&&escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
-    if(T.ro)for(const o of L)if(!o.T.ro&&o.st<2)f(o,T.ve,.2,1);
+    if(T.ro)for(const o of L)if(!o.T.ro&&o.st<2&&(!o.T.ma||o.ob&&o.v>.5))f(o,T.ve,.2,1);
     if(b){const nu=m.ob!==b||m.vo<=0;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
     else if(m.ob&&m.vo<=0){m.go=[m.ob.x,m.ob.z,2];m.ru=null;m.ob=null;}
     if(m.ob&&(m.ob.muerto||m.ob.esc||m.ob.st>1)){m.ob=null;m.vo=0;}
