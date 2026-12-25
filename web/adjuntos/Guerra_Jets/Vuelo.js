@@ -30,8 +30,8 @@ export function paso(o,m,dt){
   }
   const[a,b,g]=o.w,h=dt/2,[x,y,z,w]=o.q;
   const n=[x+h*(a*w+g*y-b*z),y+h*(b*w+a*z-g*x),z+h*(g*w+b*x-a*y),w-h*(a*x+b*y+g*z)],N=Math.hypot(...n);o.q=n.map(i=>i/N);
-  o.pos+=((o.st?0:+m.t)-o.pos)*Math.min(1,dt*2.5);o.mo+=((m.t?1:fr?.1:.62)-o.mo)*Math.min(1,dt*2);
-  const T=(fr?2:11+o.pos*15)*Math.pow(r,1.4)*(sa<1?.6:1)*(o.st?.35:1)*(1-SU*CL(o.v[1]/Math.max(V,1),0,1)**2),dr=r*V*V*(3e-4+4.4e-4*c*c+(fr?5e-4:0)+(1-sa)*4e-4),f=rota(o.q,0,0,1),s=rota(o.q,1,0,0),i=V>1?1/V:0;
+  o.pos+=((o.st||m.a?0:+m.t)-o.pos)*Math.min(1,dt*2.5);o.mo+=((m.a?0:m.t?1:fr?.1:.62)-o.mo)*Math.min(1,dt*2);
+  const T=(fr?2:11+o.pos*15)*Math.pow(r,1.4)*(sa<1?.6:1)*(m.a?.06:o.st?.35:1)*(1-SU*CL(o.v[1]/Math.max(V,1),0,1)**2),dr=r*V*V*(3e-4+4.4e-4*c*c+(fr?5e-4:0)+(1-sa)*4e-4),f=rota(o.q,0,0,1),s=rota(o.q,1,0,0),i=V>1?1/V:0;
   const d=o.v.map(q=>q*i),un=u[0]*d[0]+u[1]*d[1]+u[2]*d[2],up=u.map((q,j)=>q-d[j]*un),ul=Math.hypot(...up)||1,si=-CL(be*A*3,-6,6)*G;
   for(let j=0;j<3;j++){o.v[j]+=(f[j]*T-d[j]*dr+up[j]/ul*L*G+s[j]*si-(j===1?G*(1+SG*CL(o.v[1]/Math.max(V,1),0,1)):0))*dt;o.p[j]+=o.v[j]*dt;}
   o.a=al;o.n=L;o.V=V;o.pe+=((A<1.15||Math.abs(al)>AM*1.25?1:0)-o.pe)*Math.min(1,dt*4);

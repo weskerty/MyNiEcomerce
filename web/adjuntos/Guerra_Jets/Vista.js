@@ -22,19 +22,19 @@ export async function VI1(cv,context,nivel){
 
   X.avion=b=>{
     const A=new T.Group(),c=new T.Group(),Q={},[cc,cl]=color(b.col);
-    for(const k in GE){const m=new T.Mesh(GE[k],k==='vidrio'?vi:k==='piloto'?pi:k==='timon'?cc:mt),h=new T.Group(),e=EJ[k]||[0,0,0];m.scale.setScalar(K.r);m.position.set(-e[0],-e[1],-e[2]);h.position.set(...e);h.add(m);c.add(h);Q[k]=h;m.renderOrder=-2;}
+    for(const k in GE){const m=new T.Mesh(GE[k],k==='vidrio'?vi:k==='piloto'?pi:k==='timon'?cc:mt),h=new T.Group(),e=EJ[k]||[0,0,0];m.scale.setScalar(K.r);m.position.set(-e[0],-e[1],-e[2]);h.position.set(...e);h.add(m);c.add(h);Q[k]=h;m.renderOrder=-2;if(GM[k]){const r=m.clone();r.geometry=GM[k];r.visible=false;h.add(r);}}
     const l=new T.Mesh(todo,cl);l.scale.setScalar(K.r);l.renderOrder=-2;
     const f=new T.Mesh(gf,new T.ShaderMaterial({uniforms:{f:{value:0},t:u.uT},transparent:true,depthWrite:false,blending:T.AdditiveBlending,side:T.DoubleSide,vertexShader:'varying float z;void main(){z=-position.z/7.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float f,t;varying float z;void main(){float d=.75+.25*sin(z*34.-t*60.);gl_FragColor=vec4(mix(vec3(.5,.6,1.),vec3(1.,.45,.12),z)*d*pow(1.-clamp(z,0.,1.),1.6)*f*1.6,1.);}'}));f.renderOrder=99;f.position.z=-9.8;
     A.add(c,l,f);ES.add(A);b.vs={A,c,l,f,Q};
   };
   X.quitar=b=>{if(!b.vs)return;ES.remove(b.vs.A);b.vs.f.material.dispose();b.vs=null;};
-  const AL=[['ala1','ai','fi'],['ala_1','ad','fd']];
+  const AL=[['ala1','ai','fi'],['ala_1','ad','fd']],GM={};for(const k of AL.flat()){const g=GE[k],x=g.index.array,n=[];for(let i=0;i<x.length;i+=3){const c=Math.abs((P[x[i]*3]+P[x[i+1]*3]+P[x[i+2]*3])/98301*K.r);if(c<3.1+.35*((i/3*7|0)%3))n.push(x[i],x[i+1],x[i+2]);}GM[k]=g.clone();GM[k].setIndex(n);GM[k].boundingSphere=g.boundingSphere;}
   X.pintar=(b,ve)=>{
     const s=b.vs,o=b.o,Q=s.Q;s.A.visible=ve;if(!ve)return;s.A.position.set(...o.p);s.A.quaternion.set(...o.q);
     const d=s.A.position.distanceTo(CA.position),ce=d<700;s.c.visible=ce;s.l.visible=!ce;s.A.scale.setScalar(CL(d/900,1,2.2));s.f.material.uniforms.f.value=.12+o.pos*.6;s.f.scale.z=.45+o.pos*.4;
-    if(ce){Q.ad.rotation.x=o.s[0]*.35;Q.ai.rotation.x=-o.s[0]*.35;Q.pd.rotation.x=o.s[1]*.3+o.s[0]*.12;Q.pi.rotation.x=o.s[1]*.3-o.s[0]*.12;Q.timon.rotation.y=o.s[2]*.3;Q.fd.rotation.x=Q.fi.rotation.x=CL(o.a,0,.4)*.5;AL.forEach((l,i)=>l.forEach(k=>Q[k].visible=!!o.al[i]));}
+    if(ce){Q.ad.rotation.x=o.s[0]*.35;Q.ai.rotation.x=-o.s[0]*.35;Q.pd.rotation.x=o.s[1]*.3+o.s[0]*.12;Q.pi.rotation.x=o.s[1]*.3-o.s[0]*.12;Q.timon.rotation.y=o.s[2]*.3;Q.fd.rotation.x=Q.fi.rotation.x=CL(o.a,0,.4)*.5;AL.forEach((l,i)=>{const r=b.hp<=30&&b.lr===i;l.forEach(k=>{Q[k].visible=!!o.al[i];Q[k].children[0].visible=!r;Q[k].children[1].visible=r;});});}
   };
-  const TZ=[];X.trozo=(b,i)=>{if(!b.vs)return;const g=new T.Group();for(const k of i<2?AL[i]:['cuerpo','motor']){const m=b.vs.Q[k].clone();m.visible=true;g.add(m);}g.position.set(...b.o.p);g.quaternion.set(...b.o.q);ES.add(g);TZ.push({m:g,v:b.o.v.map(v=>v*(.55+RN()*.3)+RN()*24-12),s:i?-1:1,t:9,h:1});};
+  const TZ=[];X.trozo=(b,i)=>{if(!b.vs)return;const g=new T.Group();for(const k of i<2?AL[i]:i>2?[AL[i-3][1]]:['cuerpo','motor']){const m=b.vs.Q[k].clone();m.visible=true;g.add(m);}g.position.set(...b.o.p);g.quaternion.set(...b.o.q);ES.add(g);TZ.push({m:g,v:b.o.v.map(v=>v*(.55+RN()*.3)+RN()*24-12),s:i%3?-1:1,t:9,h:1});};
 
   const N=700,pp=new Float32Array(N*3).fill(1e9),pc=new Float32Array(N*4),ps=new Float32Array(N),PA=Array.from({length:N},()=>null),pg=new T.BufferGeometry();let pn=0;
   pg.setAttribute('position',new T.BufferAttribute(pp,3));pg.setAttribute('c',new T.BufferAttribute(pc,4));pg.setAttribute('s',new T.BufferAttribute(ps,1));
@@ -72,7 +72,7 @@ export async function VI1(cv,context,nivel){
     for(const k in pg.attributes)pg.attributes[k].needsUpdate=true;X.vis=C.ver(CA.position,X.escala<.7?.8:1);R.render(ES,CA);
     if(re){
       C2.position.set(...re.p);C2.up.set(...re.u);C2.lookAt(v1.set(...re.a));C2.fov=re.f;C2.aspect=re.w/re.h;C2.updateProjectionMatrix();C2.updateMatrixWorld();ci.position.copy(C2.position);const l=llu.visible,h=pm.uniforms.h.value;llu.visible=false;cm.limpio(false);pm.uniforms.h.value=re.h*R.getPixelRatio()*.8;
-      C.ver(C2.position,.45);R.setScissorTest(true);R.setScissor(re.x,H-re.y-re.h,re.w,re.h);R.setViewport(re.x,H-re.y-re.h,re.w,re.h);R.render(ES,C2);R.setScissorTest(false);R.setViewport(0,0,W,H);llu.visible=l;pm.uniforms.h.value=h;
+      C.ver({x:re.a[0],y:re.a[1],z:re.a[2]},.6);R.setScissorTest(true);R.setScissor(re.x,H-re.y-re.h,re.w,re.h);R.setViewport(re.x,H-re.y-re.h,re.w,re.h);R.render(ES,C2);R.setScissorTest(false);R.setViewport(0,0,W,H);llu.visible=l;pm.uniforms.h.value=h;
     }
   };
   X.pantalla=(p,s)=>{v1.set(...p).project(CA);v2.set(...p).sub(CA.position);s.a=v2.dot(CA.getWorldDirection(v3))>0;s.x=(v1.x*.5+.5)*W;s.y=(.5-v1.y*.5)*H;s.v=s.a&&Math.abs(v1.x)<.97&&Math.abs(v1.y)<.95;if(!s.v){v1.set(...p).applyMatrix4(CA.matrixWorldInverse);const n=Math.hypot(v1.x,v1.y)||1;s.dx=v1.x/n;s.dy=-v1.y/n;}return s;};
