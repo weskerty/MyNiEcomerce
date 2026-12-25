@@ -37,11 +37,13 @@ export function paso(o,m,dt){
   o.a=al;o.n=L;o.V=V;o.pe+=((A<1.15||Math.abs(al)>AM*1.25?1:0)-o.pe)*Math.min(1,dt*4);
 }
 
+export const SU1=.45;
 export function guia(m,o,dt){
-  const V=Math.hypot(...m.v);let d=m.v.map(a=>a/V),v=m.t<7?Math.min(450,V+260*dt):Math.max(170,V-26*dt);m.t+=dt;
+  if(m.t<SU1){m.t+=dt;m.v[1]-=9.8*dt;for(let i=0;i<3;i++)m.p[i]+=m.v[i]*dt;return;}
+  const V=Math.hypot(...m.v);let d=m.v.map(a=>a/V),v=m.t<7?Math.min(450,V+380*dt):Math.max(170,V-26*dt);m.t+=dt;
   if(o){
-    const r=o.p.map((a,i)=>a-m.p[i]),L=Math.hypot(...r)||1,t=Math.min(3,L/Math.max(120,V)),a=r.map((q,i)=>q+o.v[i]*t*.85),A=Math.hypot(...a)||1,q=a.map(x=>x/A),c=CL(d[0]*q[0]+d[1]*q[1]+d[2]*q[2],-1,1),an=Math.acos(c),g=Math.min(an,(m.t<.35?.2:.24)*CL(V/300,.4,1)*dt);
-    m.L=L;if(d[0]*r[0]+d[1]*r[1]+d[2]*r[2]<L*.3&&m.t>.5)m.o=null;
+    const r=o.p.map((a,i)=>a-m.p[i]),L=Math.hypot(...r)||1,t=Math.min(3,L/Math.max(120,V)),a=r.map((q,i)=>q+o.v[i]*t*.85),A=Math.hypot(...a)||1,q=a.map(x=>x/A),c=CL(d[0]*q[0]+d[1]*q[1]+d[2]*q[2],-1,1),an=Math.acos(c),g=Math.min(an,(.24*Math.min(1,(m.t-SU1)/.3+.2))*CL(V/300,.4,1)*dt);
+    m.L=L;if(d[0]*r[0]+d[1]*r[1]+d[2]*r[2]<L*.3&&m.t>1)m.o=null;
     if(an>1e-4){const s=Math.sin(an),x=Math.sin(an-g)/s,y=Math.sin(g)/s;d=d.map((e,i)=>e*x+q[i]*y);}
   }
   for(let i=0;i<3;i++){m.v[i]=d[i]*v;m.p[i]+=m.v[i]*dt;}
