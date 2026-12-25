@@ -54,7 +54,7 @@ export async function JT1(J){
   ap='p'+RN();
   const nace=b=>{
     let m=null,n=-1;for(let i=0;i<8;i++){const a=RN()*PI*2,x=200+sin(a)*3300,z=cos(a)*3000;let d=1e9;B.forEach(o=>{if(o!==b&&!o.muerto&&!o.fuera)d=min(d,hypot(o.o.p[0]-x,o.o.p[2]-z));});if(d>n){n=d;m=[x,z];}}
-    const o=nuevo(m[0],560+RN()*320,m[1],atan2(200-m[0],-m[1]),240);Object.assign(b,{o,hp:100,fu:100,mi:4,mr:0,inv:3,muerto:0,ul:null,go:0,cae:0,pt:0,md:0,ta:0,tb:4,ma:0,mb:5});b.lo={o:null,k:0,s:0,t:0};if(b===yo){torre(0);ts=0;}
+    const o=nuevo(m[0],560+RN()*320,m[1],atan2(200-m[0],-m[1]),240);Object.assign(b,{o,hp:100,fu:100,mi:4,mr:0,inv:3,muerto:0,ul:null,go:0,cae:0,pt:0,md:0,ta:0,tb:4,ma:0,mb:5});b.lo={o:null,k:0,s:0,t:0};if(b===yo){torre(0);CT.h=0;ts=0;}
   };
   const vivos=()=>[...GE.entries()].filter(([,g])=>performance.now()-g.vi<3500);
   const jefe=()=>{
@@ -189,18 +189,18 @@ export async function JT1(J){
   };
 
   const D=new Quaternion(),q1=new Quaternion(),q2=new Quaternion(),v1=new Vector3(),v2=new Vector3(),v3=new Vector3(),W=new Vector3(0,1,0),dir=()=>v3.set(0,0,1).applyQuaternion(D).toArray();
-  const TE=new Set(),RT={f:0,l:0},TA={x:0,y:0,f:0,l:0,t:0,s:0},CT={x:0,y:0,z:0};let PM=null;
+  const TE=new Set(),RT={f:0,l:0},TA={x:0,y:0,f:0,l:0,t:0,s:0},CT={x:0,y:0,z:0,h:0};let PM=null;
   const VC={y:0,p:0,t:0},cq=new Quaternion(),HD=[0,0,1];
   const cm=new Quaternion(),gira=(x,y,s)=>{s*=se;y*=iv;if(lb){VC.y-=x*s;if(abs(VC.y)>PI)VC.y-=2*PI*Math.sign(VC.y);VC.p=CL(VC.p+y*s,-1.3,1.3);VC.t=performance.now();return;}D.multiply(q1.setFromAxisAngle(v1.set(0,1,0),-x*s)).multiply(q1.setFromAxisAngle(v1.set(1,0,0),y*s)).normalize();if(!yo)return;q1.set(...yo.o.q);const a=D.angleTo(q1);v1.set(0,0,1).applyQuaternion(D);v2.set(0,0,1).applyQuaternion(q1);const e=v1.angleTo(v2);if(e>.8){q2.setFromUnitVectors(v1,v2);D.premultiply(q1.identity().slerp(q2,(e-.8)/e));}};
   const torre=v=>{lb=v;BO.o.classList.toggle('on',!!v);H.pu.classList.toggle('to',!!v);['KeyW','KeyS','Space'].forEach(k=>TE.delete(k));VC.y=VC.p=0;if(!yo)return;if(v){cq.copy(D);rota(yo.o.q,0,0,1).forEach((a,i)=>HD[i]=a);}else D.set(...yo.o.q);},
-  apunta=()=>{if(modo!=='juego'||!yo||yo.muerto)return;torre(lb?0:1);if(lb)aviso(PM?'🎯 Metralla: apunta con la palanca derecha · L3 vuelve':J.classList.contains('JT_TO')?'🎯 Desliza: metralla · Palanca: vuela':'🎯 Metralla: apunta con el raton · WASD vuela · Espacio acelera · Q freno · R vuelve',3500);else H.av.classList.remove('on');};
+  apunta=()=>{if(modo!=='juego'||!yo||yo.muerto)return;torre(lb?0:1);if(lb)aviso(J.classList.contains('JT_TO')?'🎯 Desliza: metralla · Palanca: vuela':'🎯 Metralla: apunta con el raton · WASD vuela · Espacio acelera · Q freno · R vuelve',3500);else H.av.classList.remove('on');};
   const nivela=(dt,k)=>{v1.set(0,0,1).applyQuaternion(D);v2.set(0,1,0).applyQuaternion(D);const c=1-v1.y*v1.y;if(c<.08)return;const x=new Vector3().crossVectors(W,v1).normalize(),u=new Vector3().crossVectors(v1,x),a=atan2(new Vector3().crossVectors(v2,u).dot(v1),v2.dot(u));D.multiply(q1.setFromAxisAngle(v2.set(0,0,1),a*min(1,dt*k*c))).normalize();};
   const PA=MN1({menu:()=>modo==='juego'&&!me.classList.contains('on')?null:me.firstElementChild,
-    pulsa:i=>{if(i===9)opciones();else if(i===8)jugadores();else if(i===3)voz();else if(i===10)apunta();},
-    conecta:o=>{if(modo==='juego')aviso(o?'🎮 Mando conectado: palanca izquierda dirige, derecha apunta, R2 acelera, O turbo, L2 freno, X metralla, R1 misil, L3 controlar la metralla, R3 mirar atras':'🎮 Mando desconectado',5000);else nota(o?'🎮 Mando conectado':'🎮 Mando desconectado');}});
+    pulsa:i=>{if(i===9)opciones();else if(i===8)jugadores();else if(i===3)voz();},
+    conecta:o=>{if(modo==='juego')aviso(o?'🎮 Mando conectado: palanca izquierda vuela, derecha apunta, R2 metralla, R1 misil, L2 apunta libre, X turbo, cuadrado freno, L3 mirar atras':'🎮 Mando desconectado',5000);else nota(o?'🎮 Mando conectado':'🎮 Mando desconectado');}});
   const ctl=()=>{
     const k=(...a)=>a.some(x=>TE.has(x))?1:0,P=i=>(PM?.b[i]||0)>.4?1:0,o=yo.o,c=CT;
-    c.f=k(lb?'KeyQ':'KeyS')||TA.s||P(6);c.t=k(lb?'Space':'KeyW')||PM?.b[7]||(J.classList.contains('JT_TO')&&!c.f?.45:0);c.u=k('ShiftLeft','ShiftRight')||TA.t||P(1);c.g=RT.f||(lb?0:k('Space'))||TA.f||P(0);const l=RT.l||k('KeyE')||TA.l||P(5);c.l=l&&!c.pl?1:0;c.pl=l;
+    if(P(6)!==c.h){c.h=P(6);torre(c.h);}c.f=k(lb?'KeyQ':'KeyS')||TA.s||P(2);c.t=k(lb?'Space':'KeyW')||((PM||J.classList.contains('JT_TO'))&&!c.f?.45:0);c.u=k('ShiftLeft','ShiftRight')||TA.t||P(0);c.g=RT.f||(lb?0:k('Space'))||TA.f||P(7);const l=RT.l||k('KeyE')||TA.l||P(5);c.l=l&&!c.pl?1:0;c.pl=l;
     if(lb)return libre(c,k);
     if(PM&&(PM.rx||PM.ry))gira(PM.rx,PM.ry,DT*1.3);
     const ro=PM?.b[4]>.5;let x=k('KeyD','ArrowRight')-k('KeyA','ArrowLeft')+(ro?PM.x:0),y=k('ArrowUp')-k('ArrowDown')-(ro?PM.y*iv:0),ex=TA.x+(PM&&!ro?PM.x:0),ey=-(TA.y+(PM&&!ro?PM.y:0))*iv;if(hypot(ex,ey)<.03)ex=ey=0;
@@ -433,12 +433,12 @@ export async function JT1(J){
     const m=BT(SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido',()=>{SO.mudo=!SO.mudo;m.textContent=SO.mudo?'🔇 Sonido apagado':'🔊 Sonido prendido';});
     caja(el('h2','',ju?'Sala '+(solo?'sin conexion':sala):'Opciones'),BT(ju?'Seguir':'Volver',c,'RD_B1 JT_GR'),...(ju&&!solo?[BT('📨 Invitar',invita)]:[]),l,...aj,m,...(ju?[BT('Salir de la partida',()=>{vuelve();menu();})]:[]),
 tx,el('p','JT_CR','Para fijar un misil centra al enemigo hasta que el cuadro quede rojo. Para escapar de uno gira fuerte cuando este cerca. El puntito amarillo marca donde tirar.'),
-      el('p','JT_CR','🎮 Mando: palanca izquierda dirige · con L1 rola · derecha apunta · L3: controlar la metralla · R3: mirar atras · X (A en Xbox): metralla · R1: misil · R2: acelerar · O (B en Xbox): turbo · L2: freno · Triangulo: microfono · Start: menu · Select: jugadores'),cre());
+      el('p','JT_CR','🎮 Mando: palanca izquierda vuela · con L1 rola · derecha apunta · R2: metralla · R1: misil · L2 (mantener): apuntar libre la metralla · X (A en Xbox): turbo · Cuadrado (X en Xbox): freno · acelera solo · L3 o R3: mirar atras · Triangulo: microfono · Start: menu · Select: jugadores'),cre());
   };
 
   const camara=dt=>{
     if(modo==='menu'||!yo){cir+=dt*.15;const b=B.get('b1')||[...B.values()][0];if(!b)return;const p=b.o.p;cam.p=[p[0]+sin(cir)*34,p[1]+9+sin(cir*.7)*5,p[2]+cos(cir)*34];cam.a=p;cam.u=[0,1,0];cam.fov=58;return;}
-    const re=innerHeight>innerWidth;atr=!yo.muerto&&(TE.has('KeyC')||!!TA.v||PM?.b[11]>.5);
+    const re=innerHeight>innerWidth;atr=!yo.muerto&&(TE.has('KeyC')||!!TA.v||PM?.b[10]>.5||PM?.b[11]>.5);
     if(atr){const f=rota(yo.o.q,0,0,1),k=zo*(re?1.35:1);cam.p=yo.o.p.map((a,i)=>a+f[i]*24*k+(i===1?6.5*k:0));const s=C.alto(cam.p[0],cam.p[2])+2;if(cam.p[1]<s)cam.p[1]=s;cam.a=cam.p.map((a,i)=>a-f[i]*100);const u=rota(yo.o.q,0,1,0);cam.u=[u[0]*.4,.6+u[1]*.4,u[2]*.4];cam.fov=fv+6;return;}
     if(lb||yo.muerto||cm.angleTo(D)>2.2)cm.copy(D);else cm.slerp(D,1-exp(-dt*6.5));
     const f=v1.set(0,0,1).applyQuaternion(cm),u=v2.set(0,1,0).applyQuaternion(cm);
