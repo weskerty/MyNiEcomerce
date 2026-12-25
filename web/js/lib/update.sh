@@ -37,3 +37,9 @@ echo "$B1" | while IFS='|' read -r C1 C2; do
 	[ "$(id -u)" = 0 ] && chown --reference="$A1" "$(dirname "$D1")" "$D1"
 	if grep -qF "lib/$C1'" "$S1"; then echo "ACTUALIZADO  $C1 -> subir PERM_C en sw.js"; else echo "ACTUALIZADO  $C1 -> subir V en sw.js"; fi
 done
+
+V1="$(sed -n 's/^nostr-tools \([0-9.]*\)$/\1/p' "$A1/Noble/LICENSE")"
+V2="$(curl -fsSL https://registry.npmjs.org/nostr-tools/latest | grep -o '"version":"[^"]*"' | head -1 | cut -d'"' -f4)"
+if [ -z "$V2" ]; then echo "ERROR        Noble/noble.mjs (sin respuesta de npm)"
+elif [ "$V1" = "$V2" ]; then echo "igual        Noble/noble.mjs (nostr-tools $V1)"
+else echo "AVISO        Noble/noble.mjs: nostr-tools $V1 -> $V2. Rearmar con compilar.sh de la receta noble y subir V en sw.js"; fi
