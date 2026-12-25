@@ -1,11 +1,11 @@
 import{CL,AN,PU}from'./Mapa.js';
 const{sin,cos,atan2,hypot,min,max,abs,PI,exp}=Math;
 export const TI={
-  risa:{n:'Risa',vp:1.3,vc:3.5,ve:10,oi:.8,da:26,al:1.3,ag:110,q:2,gi:4.6,zo:[8,24,20,39],ca:[13.5,24.9]},
-  dama:{n:'La Dama',vp:1.2,vc:4.3,ve:15,oi:0,da:40,al:1.3,ag:130,q:2,gi:5,zo:[-5,7,38,57],ca:[2.5,53]},
-  luison:{n:'Luison',vp:1.9,vc:4.5,ve:10,oi:1.7,da:32,al:1.5,ag:170,q:2,gi:5.2,zo:[-50,24,22,58],ca:[-40,33]},
-  ciego:{n:'El Paciente',mo:'risa',ci:1,vp:1.1,vc:4.1,ve:2,oi:2.1,da:30,al:1.3,ag:130,q:2,gi:5,zo:[-29,-10,39.5,55.5],ca:[-19,51]},
-  kp:{n:'KP Saurio',vp:1.2,vc:2.7,ve:18,oi:1,da:45,al:2.4,ag:420,q:4,gi:2.4,zo:[-68,-36,18.5,37],ca:[-60,30],ti:[3.4,.13,1.5,2.2]},
+  risa:{n:'Risa',vp:1.3,vc:3.5,ve:10,oi:.8,da:26,al:1.3,ag:45,q:2,gi:4.6,zo:[8,24,20,39],ca:[13.5,24.9]},
+  dama:{n:'La Dama',vp:1.2,vc:4.3,ve:15,oi:0,da:40,al:1.3,ag:50,q:2,gi:5,zo:[-5,7,38,57],ca:[2.5,53]},
+  luison:{n:'Luison',vp:1.9,vc:4.5,ve:10,oi:1.7,da:32,al:1.5,ag:55,q:2,gi:5.2,zo:[-50,24,22,58],ca:[-40,33]},
+  ciego:{n:'El Paciente',mo:'risa',ci:1,vp:1.1,vc:4.1,ve:2,oi:2.1,da:30,al:1.3,ag:50,q:2,gi:5,zo:[-29,-10,39.5,55.5],ca:[-19,51]},
+  kp:{n:'KP Saurio',vp:1.2,vc:2.7,ve:18,oi:1,da:45,al:2.4,ag:130,q:4,gi:2.4,zo:[-68,-36,18.5,37],ca:[-60,30],ti:[3.4,.13,1.5,2.2]},
   guardia:{n:'Guardia',ro:1,vp:1.1,vc:1.9,ve:14,oi:1,da:0,al:0,vi:300,q:2,gi:2.6,ti:[7,.15,1.7,.45]},
   jefe:{n:'Custodio',ro:1,vp:.8,vc:1.3,ve:16,oi:1,da:0,al:0,vi:950,q:4,gi:1.6,ti:[6,.1,2.2,.6]}};
 export const LM=[['luison'],['dama'],['risa'],['kp'],['guardia',[-17.5,37.4,PI/2]],['guardia',[23.2,34,PI]],['jefe',[-77,24.5,PI/2]],['ciego']];
@@ -19,9 +19,9 @@ export function MO1(M,{golpe,suena,abre}){
     nace(){fin=0;for(const m of L){casa(m);Object.assign(m,{v:0,st:0,te:0,da:0,hp:m.T.vi||0,en:0,mv:0,se:null,pa:22,at:0,cd:2,fi:0,ob:null,vo:0,go:null,ru:null,ab:0,es:m.t==='kp'?.26:1,at0:0,ap1:0});}},
     final(){fin=1;L.forEach((m,i)=>{const q=M.cerca(FI[i][0],FI[i][1],m.T.q);Object.assign(m,{x:q[0],z:q[1],yaw:0,st:0,te:0,da:0,hp:m.T.vi||0,ob:null,en:0,se:null,pa:6,go:null,ru:null,cd:2.5,es:m.t==='kp'?.42:1,p:m.T.ro?[q[0],q[1],0]:null});});},
     ruido(x,z,r,y){for(const m of L){if(m.st>1||m.ob&&m.vo>0)continue;if(m.so>te||m.T.ro&&r<20)continue;const d=hypot(m.x-x,m.z-z);if(d<r*m.T.oi&&(!m.go||m.go[2]<2)){m.go=[x+(Math.random()-.5)*min(3,d*.2),z+(Math.random()-.5)*min(3,d*.2),2];m.ru=null;m.es2=9;}}},
-    dana(m,d,de){if(m.st>1)return;if(m.T.ro){m.hp-=d;if(m.hp<=0){m.hp=0;m.st=4;m.te=0;m.fi=0;m.v=0;suena('roto',m);return;}}else{m.da+=d;if(m.da>=m.T.ag){m.da=0;m.st=2;m.te=38;m.ob=null;m.fi=0;m.go=null;suena('huye',m);const f=lejos(m,de);m.go=[f[0],f[1],3];m.ru=null;return;}}if(de&&m.t!=='dama'&&!(m.ob&&m.ob===de)&&(!m.ob||m.T.ro||Math.random()<.35)){m.ob=de;m.vo=3;}},
+    dana(m,d,de){if(m.st>1)return;if(m.T.ro){m.hp-=d;if(m.hp<=0){m.hp=0;m.st=4;m.te=0;m.fi=0;m.v=0;suena('roto',m);return;}}else{m.da+=d;if(m.da>=m.T.ag){m.da=0;m.st=2;m.te=38;m.ob=null;m.fi=0;m.go=null;suena('huye',m);const f=lejos(m,de);m.go=[f[0],f[1],3];m.ru=null;return;}}if(de&&m.t!=='dama'&&!(m.ob&&m.ob===de)&&m.T.ro){m.ob=de;m.vo=3;}},
     paso(dt,JU,luz){
-      te+=dt;O.JU=JU;const V=JU.filter(j=>!j.muerto&&!j.esc);
+      te+=dt;O.JU=JU;for(const j of JU){if(!j.muerto){j.ca=0;continue;}if(!j.ca)j.ca=te+1.8;else if(j.ca>0&&te>j.ca){j.ca=-1;for(const m of L)if(!m.T.ro&&m.st<2&&hypot(m.x-j.x,m.z-j.z)<7){const f=lejos(m,j);Object.assign(m,{ob:null,vo:0,en:0,se:null,pa:20,so:te+12,ru:null,go:[f[0],f[1],2]});}}}const V=JU.filter(j=>!j.muerto&&!j.esc);
       for(const m of L){
         const T=m.T;m.at=max(0,m.at-dt);m.cd-=dt;m.fi=0;m.gl=0;
         if(m.st===4)continue;
@@ -34,7 +34,7 @@ export function MO1(M,{golpe,suena,abre}){
           if(o.oculto){if(d<1.9){if(m.cd<=0){m.cd=1.6;m.at=.6;golpe(o,T.da||12,m,1);}}else camina(m,T.vc,dt,o.x,o.z);continue;}
           if(T.ti&&ve&&d<T.ve*1.25&&(T.ro||d>T.al*m.es/.26*.8||m.cd>0)){
             const g=AN(a-m.yaw);m.yaw=AN(m.yaw+CL(g,-T.gi*dt,T.gi*dt));m.ay=0;m.ap=atan2(-.3,d);m.ap1+=abs(g)<.3?dt:-dt;m.ap1=CL(m.ap1,0,T.ti[2]+T.ti[3]);
-            if(m.ap1>T.ti[3]){m.fi=1;m.at0-=dt;if(m.at0<=0){m.at0=T.ti[1];suena('tiro',m);const q=CL(1.12-d/(T.ve*1.7)-(o.v>3?.28:0)-(o.agacha?.12:0),.12,.9);if(Math.random()<q)golpe(o,T.ti[0]*(m.es>.3?1.25:1),m);}}if(m.ap1>=T.ti[2]+T.ti[3])m.ap1=.2;
+            if(m.ap1>T.ti[3]){m.fi=1;m.at0-=dt;if(m.at0<=0){m.at0=T.ti[1];suena('tiro',m);const q=CL(1.12-d/(T.ve*1.7)-(o.j&&o.v>3?.28:0)-(o.agacha?.12:0),.12,.9);if(Math.random()<q)golpe(o,T.ti[0]*(m.es>.3?1.25:1),m);}}if(m.ap1>=T.ti[2]+T.ti[3])m.ap1=.2;
             if(d>(T.ro?7:5)&&!m.fi)camina(m,T.vp,dt,o.x,o.z);else m.v*=.8;if(T.ro&&m.p&&!fin&&hypot(m.x-m.p[0],m.z-m.p[1])>7){m.ob=null;m.vo=0;}continue;
           }
           m.ap1=max(0,m.ap1-dt);
@@ -77,9 +77,9 @@ export function MO1(M,{golpe,suena,abre}){
     return true;
   };
   const mira=(m,V,luz,dt)=>{
-    m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;let b=null,n=1e9;const T=m.T,f=(o,R,at)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
+    m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;let b=null,n=1e9;const T=m.T,f=(o,R,at,to)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||!to&&(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
     for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:T.ci?(j.agacha?1.1:j.v>.5||j.hab?3.4:1.8):m.t!=='luison'&&escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
-    if(T.ro)for(const o of L)if(!o.T.ro&&o.st<2)f(o,T.ve,.8);
+    if(T.ro)for(const o of L)if(!o.T.ro&&o.st<2)f(o,T.ve,.2,1);
     if(b){const nu=m.ob!==b||m.vo<=0;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
     else if(m.ob&&m.vo<=0){m.go=[m.ob.x,m.ob.z,2];m.ru=null;m.ob=null;}
     if(m.ob&&(m.ob.muerto||m.ob.esc||m.ob.st>1)){m.ob=null;m.vo=0;}
