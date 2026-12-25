@@ -1,10 +1,10 @@
 (()=>{
   const C=window.__APP?JSON.parse(window.__APP.cfg()):null,U=navigator.userAgent,P=navigator.platform||'',IO=+((U.match(/OS (\d+)_\d/)||[])[1])||0,IS=/iPhone|iPad|iPod/.test(U),AN=/Android/.test(U);
-  const N=!C?'':C.os==='ios'?(C.vs?'vs':''):(C.ox||C.pc&&C.rt)?'py':'';
+  const VN=v=>String(v||'0').split('.').reduce((a,x)=>a*1000+(+x||0),0),N=!C?'':C.os==='ios'?(C.vs?'vs':''):(C.ox||C.pc&&C.rt)?'py':'';
   let A='';
   if(!N){
     if(!C)A=(IS?IO>=17:AN?!/armv7|armv8l/.test(P):/Windows/.test(U)||/x86_64/.test(P)&&/Linux/.test(U)&&!/CrOS/.test(U))?'i':'';
-    else if(C.os==='ios'?IO>=17:!C.pc&&/aarch64|arm64/.test(P))A='a';
+    else if((C.os==='ios'?IO>=17:!C.pc&&/aarch64|arm64/.test(P))&&VN(window.__CFG?.apk?.v)>VN(C.v))A='a';
   }
   window.IA0={n:N,a:A,pc:!!C?.pc,w:!!C?.pc&&!C.lx,av(e){
     e.hidden=!A;
