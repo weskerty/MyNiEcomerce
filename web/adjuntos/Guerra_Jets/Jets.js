@@ -279,7 +279,7 @@ export async function JT1(J){
     const n=performance.now(),o=yo.o,al=o.p[1]-C.alto(o.p[0],o.p[2]);let t='',ap=0,mm=null,md=1e9;
     for(const m of MS)if(m.o&&m.b==='yo'){const d=ds(m.p,o.p);if(d<md){md=d;mm=m;}}
     AM.forEach((a,k)=>{if(a.o==='yo'&&a.s&&n-a.t<1700&&B.has(k)&&!B.get(k).muerto)ap=max(ap,a.s);});
-    const mi=mm||MS.findLast(m=>m.a==='yo'&&m.o);if(mi)inc={p:[...mi.p],q:[...mi.o.p],d:ds(mi.p,mi.o.p),t:n,m:!mm};else if(inc&&n-inc.t>1100)inc=null;
+    if(mm)inc={m:mm,p:[...mm.p],v:[...mm.v],n:nom(mm.a),d:md,t:n};else if(inc&&n-inc.t>1100)inc=null;
     ad-=dt;sb=al<(sb?125:100);const ob=[.5,1,1.5,2].some(t=>C.choca(o.p[0]+o.v[0]*t,o.p[1]+o.v[1]*t,o.p[2]+o.v[2]*t)),su=sb||ob||o.v[1]<-8&&al/-o.v[1]<3.2;
     SO.suelo(su&&!mm&&!document.hidden,ob||al<60||o.v[1]<0&&al/-o.v[1]<1.7);
     if(mm){const k=CL(1-md/1800,0,1);t='🚀 MISIL '+mk(md)+(md<650?' · GIRA YA':'');if(ad<=0){ad=.62-.55*k;SO.misil(k);PA.vibra(.25+.6*k,60);}}
@@ -443,8 +443,9 @@ tx,el('p','JT_CR','Para fijar un misil centra al enemigo hasta que el cuadro que
   };
   const retro=()=>{
     const v=inc&&yo&&!yo.muerto&&modo==='juego'&&!me.classList.contains('on');H.re.classList.toggle('on',!!v);J.classList.toggle('JT_CM',!!v);if(!v)return null;
-    const r=inc.q.map((a,i)=>a-inc.p[i]),L=hypot(...r)||1,k=performance.now()-inc.t>60||L<30?-45:7,p=inc.p.map((a,i)=>a+r[i]/L*k),b=H.re.getBoundingClientRect(),j=J.getBoundingClientRect(),t=(inc.m?'🎯 ':'🚀 ')+mk(inc.d);if(H.rd.textContent!==t)H.rd.textContent=t;H.re.classList.toggle('mi',inc.m);H.re.classList.toggle('ya',!inc.m&&inc.d<700);
-    return{p,a:inc.q,u:abs(r[1]/L)>.95?[0,0,1]:[0,1,0],f:CL(atan2(34,max(30,L))*115,3.4,60),x:b.x-j.x,y:b.y-j.y,w:b.width,h:b.height};
+    const S=yo.o.p,r=S.map((a,i)=>a-inc.p[i]),L=hypot(...r)||1,b=H.re.getBoundingClientRect(),j=J.getBoundingClientRect(),t='🚀 '+inc.n+' · '+mk(inc.d),px=CL(560/Math.sqrt(L),16,70);
+    if(H.rd.textContent!==t)H.rd.textContent=t;H.re.classList.toggle('ya',inc.d<700);H.re.style.setProperty('--s',(px*1.5|0)+'px');
+    return{p:S.map((a,i)=>a+r[i]/L*24+(i===1?7:0)),a:inc.p,u:abs(r[1]/L)>.95?[0,0,1]:[0,1,0],f:46,m:MS.includes(inc.m)&&inc,s:max(1,px*L*.85/b.height/1.8),x:b.x-j.x,y:b.y-j.y,w:b.width,h:b.height};
   };
   const calidad=ms=>{
     if(LS('JT_Q')!=null||document.hidden||ms>400)return;mz.t+=ms;if(mz.t<1500)return;mz.s+=ms;mz.f++;
