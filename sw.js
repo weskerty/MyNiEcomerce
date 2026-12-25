@@ -1,10 +1,10 @@
-const V='v346';
+const V='v347';
 const N_ICON='web/recursos/iconos/ICON.png';
 const N_ICO='web/recursos/iconos/NOTIFY-MNCM-96x96.png';
 const N_BANNER='web/recursos/iconos/notif-banner.jpg';
 const FRASES_HTML='web/recursos/libros/cuentos.html';
 const PRE=[
-'index.html',
+'/',
 'web/js/core.js',
 'web/es.html',
 'web/estilo.css',
@@ -53,22 +53,15 @@ N_BANNER
 ];
 
 const TEMP_ROUTES=[{match:'/api/',ttl:1800000,off:86400000}];
-const EXT_CACHE=[
-  {origin:'esm.unpkg.com',ttl:0},
-  {origin:'unpkg.com',ttl:0}
-];
 const MIRRORS=['https://weskerty.github.io/MyNiEcomerce','https://kore-js-a0481c.gitlab.io','https://lawiskapy.codeberg.page/kore.js','https://cheagana.netlify.app','https://mc.cheagana.com'];
 const MIRROR_TIMEOUT=2000;
 let serverIsDown=false;
-const EXT_C='ext-fonts';
 const DJ=/\/(data|time)\.json(\?|$)/;
 const TEMP_C=V+'-tmp';
 const SHARE_C='share-pending';
 const SHARE_KEY='__share_data';
 const APPS_URL='web/paginas/shareSW.html';
 const OPFS_DIR='notify';
-const DLA_C='dla-fetch';
-const DLA_TTL=600000;
 const SHARE_TTL=3600000;
 
 async function fetchT(input,init){
@@ -95,13 +88,19 @@ async function fetchWithMirrors(input,init){
   if(!serverIsDown){
     try{
       const r=await fetchT(input,init);
-      if(r.ok)return r;
+      if(r.ok||r.type==='opaqueredirect')return r;
     }catch{}
   }
   const mirrored=await tryMirrors(pathname,init);
   if(mirrored)return mirrored;
-  const r=await fetchT(input,init);
-  if(r?.ok)serverIsDown=false;
+  const r=await fetch(input,init);
+  if(r.ok)serverIsDown=false;
+  return r;
+}
+
+function GC1(e,n,k,r){
+  const x=r.clone();
+  e.waitUntil(caches.open(n).then(c=>c.put(k,x)).catch(()=>{}));
   return r;
 }
 
@@ -170,21 +169,10 @@ async function tmpGet(req,off=0){
 }
 async function tmpPut(req,res,ttl){
   const c=await caches.open(TEMP_C);
-  const buf=await res.clone().arrayBuffer();
+  const buf=await res.arrayBuffer();
   const h=new Headers(res.headers);
   h.set('X-Expires',String(Date.now()+ttl));
   await c.put(req,new Response(buf,{status:res.status,statusText:res.statusText,headers:h}));
-}
-
-async function cleanDLA(){
-  try{
-    const c=await caches.open(DLA_C);
-    const ks=await c.keys();
-    await Promise.all(ks.map(async req=>{
-      const r=await c.match(req);
-      if(r&&Date.now()>parseInt(r.headers.get('X-Expires')||0))await c.delete(req);
-    }));
-  }catch{}
 }
 
 const NT_1=(p,t,o)=>p?p.postMessage([t,o]):self.registration.showNotification(t,o);
@@ -251,7 +239,7 @@ async function cleanShare(){
 self.addEventListener('install',e=>{
   e.waitUntil(Promise.all([
     caches.open(V).then(c=>Promise.all(PRE.map(u=>
-      fetch(new Request(u,{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r);console.warn('PRE 404',u,r.status);}).catch(err=>console.warn('PRE fail',u,err))
+      fetch(new Request(u,{cache:'reload'})).then(r=>{if(r.ok)return c.put(u,r);throw new Error('PRE '+r.status+' '+u);})
     ))),
     caches.open(PERM_C).then(c=>Promise.all(PRE_PERM.map(async u=>{
       if(await c.match(u))return;
@@ -266,7 +254,7 @@ self.addEventListener('install',e=>{
 self.addEventListener('activate',e=>{
   e.waitUntil(
     caches.keys().then(ks=>Promise.all(
-      ks.filter(k=>k!==V&&k!==TEMP_C&&k!==SHARE_C&&k!==EXT_C&&k!==DLA_C&&k!==PERM_C&&k!=='transformers-cache').map(k=>caches.delete(k))
+      ks.filter(k=>k!==V&&k!==TEMP_C&&k!==SHARE_C&&k!==PERM_C&&k!=='transformers-cache').map(k=>caches.delete(k))
     )).then(()=>self.clients.claim())
   );
 });
@@ -293,53 +281,28 @@ self.addEventListener('fetch',e=>{
 
   if(e.request.headers.get('range'))return;
 
-  const extEntry=EXT_CACHE.find(x=>url.hostname===x.origin);
-  if(extEntry){
-    e.respondWith((async()=>{
-      const c=await caches.open(EXT_C);
-      const cached=await c.match(e.request);
-      if(cached)return cached;
-      try{
-        const r=await fetch(e.request);
-        if(r?.ok){
-          const rc=r.clone();
-          if(extEntry.ttl>0){
-            const buf=await rc.arrayBuffer();
-            const h=new Headers(r.headers);
-            h.set('X-Expires',String(Date.now()+extEntry.ttl));
-            await c.put(e.request,new Response(buf,{status:r.status,statusText:r.statusText,headers:h}));
-          }else{
-            await c.put(e.request,rc);
-          }
-        }
-        return r;
-      }catch{return cached||new Response('',{status:504});}
-    })());
-    return;
-  }
-
   if(url.origin!==self.location.origin||url.pathname.startsWith('/cdn-cgi/'))return;
 
-  if(url.pathname.endsWith('.md')||url.pathname.endsWith('.html')||DJ.test(url.pathname)||e.request.mode==='navigate'){
+  const nav=e.request.mode==='navigate';
+  if(nav||/\.(md|html)$/.test(url.pathname)||DJ.test(url.pathname)){
     e.respondWith((async()=>{
+      const k=nav?url.pathname:e.request;
       const c=await caches.open(V);
-      const cc=await c.match(e.request);
-      if(cc){
+      const cc=await c.match(k)||await caches.match(k);
+      if(cc&&!(nav&&cc.redirected)){
         e.waitUntil((async()=>{
           try{
             const etag=cc.headers.get('etag');
             const r=await fetch(e.request,{cache:'no-store',...(etag&&{headers:{'If-None-Match':etag}})});
-            if(r.status===304||!r?.ok)return;
-            await c.put(e.request,r);
+            if(r.ok)await c.put(k,r);
           }catch{}
         })());
         return cc;
       }
       try{
         const r=await fetchWithMirrors(e.request);
-        if(r?.ok)await c.put(e.request,r.clone());
-        return r;
-      }catch{return new Response('',{status:503});}
+        return r.ok?GC1(e,V,k,r):r;
+      }catch{return nav&&await c.match('/')||new Response('',{status:503});}
     })());
     return;
   }
@@ -351,27 +314,25 @@ self.addEventListener('fetch',e=>{
       if(cached?.v)return cached;
       try{
         const r=await fetch(e.request);
-        if(r?.ok&&!/no-store/i.test(r.headers.get('cache-control')||''))await tmpPut(e.request,r,tmpRoute.ttl);
+        if(r.ok&&!/no-store/i.test(r.headers.get('cache-control')||''))e.waitUntil(tmpPut(e.request,r.clone(),tmpRoute.ttl).catch(()=>{}));
         return r;
       }catch(er){if(cached)return cached;throw er;}
     })());
     return;
   }
 
-  e.respondWith(
-    caches.match(e.request).then(h=>{
-      if(h)return h;
-      return fetchWithMirrors(e.request,/\.(m?js|css)$/.test(url.pathname)?{cache:'no-cache'}:{}).then(r=>{
-        if(r?.status===200){const rc=r.clone();caches.open(V).then(c=>c.put(e.request,rc));}
-        return r;
-      }).catch(()=>caches.match('web/404.html'));
-    })
-  );
+  e.respondWith((async()=>{
+    const h=await caches.match(e.request);
+    if(h)return h;
+    try{
+      const r=await fetchWithMirrors(e.request,/\.(m?js|css)$/.test(url.pathname)?{cache:'no-cache'}:{});
+      return r.status===200?GC1(e,V,e.request,r):r;
+    }catch{return Response.error();}
+  })());
 });
 
 async function notifyCycle(p){
   const shown=await runOPFS(p);
-  await cleanDLA();
   await cleanShare();
   if(shown>0)return;
   await NT_1(p,'Che Agana',{
@@ -408,35 +369,6 @@ self.addEventListener('notificationclick',e=>{
       return clients.openWindow(target);
     })
   );
-});
-
-self.addEventListener('backgroundfetchsuccess',e=>{
-  e.waitUntil((async()=>{
-    const bgf=e.registration;
-    const recs=await bgf.matchAll();
-    const c=await caches.open(DLA_C);
-    for(const rec of recs){
-      const res=await rec.responseReady;
-      const buf=await res.arrayBuffer();
-      const h=new Headers(res.headers);
-      h.set('X-Expires',String(Date.now()+DLA_TTL));
-      await c.put(rec.request,new Response(buf,{status:res.status,statusText:res.statusText,headers:h}));
-    }
-    const cs=await self.clients.matchAll({type:'window'});
-    cs.forEach(cl=>cl.postMessage({type:'DLA_DONE',id:bgf.id}));
-    await bgf.updateUI({title:'Descarga completa'}).catch(()=>{});
-  })());
-});
-
-self.addEventListener('backgroundfetchfail',e=>{
-  e.waitUntil((async()=>{
-    const bgf=e.registration;
-    const recs=await bgf.matchAll();
-    const c=await caches.open(DLA_C);
-    await Promise.all(recs.map(rec=>c.delete(rec.request)));
-    const cs=await self.clients.matchAll({type:'window'});
-    cs.forEach(cl=>cl.postMessage({type:'DLA_FAIL',id:bgf.id}));
-  })());
 });
 
 self.addEventListener('message',e=>{
