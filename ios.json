@@ -15,11 +15,11 @@
    "category": "utilities",
    "versions": [
     {
-     "version": "2.26",
-     "buildVersion": "26",
-     "date": "2026-12-24",
-     "downloadURL": "https://github.com/weskerty/InfoWeb/releases/download/v2.26/CheAgana.ipa",
-     "size": 59111170,
+     "version": "2.27",
+     "buildVersion": "27",
+     "date": "2026-12-25",
+     "downloadURL": "https://github.com/weskerty/InfoWeb/releases/download/v2.27/CheAgana.ipa",
+     "size": 59112661,
      "minOSVersion": "16.0"
     }
    ],
