@@ -6,11 +6,12 @@
     if(!C)A=(IS?IO>=17:AN?!/armv7|armv8l/.test(P):/Windows/.test(U)||/x86_64/.test(P)&&/Linux/.test(U)&&!/CrOS/.test(U))?'i':'';
     else if((C.os==='ios'?IO>=17:!C.pc&&/aarch64|arm64/.test(P))&&VN(window.__CFG?.apk?.v)>VN(C.v))A='a';
   }
-  window.IA0={n:N,a:A,pc:!!C?.pc,w:!!C?.pc&&!C.lx,av(e){
-    e.hidden=!A;
-    if(!A)return;
+  window.IA0={n:N,a:A,pc:!!C?.pc,w:!!C?.pc&&!C.lx,av(e,o){
+    const B=o&&IS?'':A;
+    e.hidden=!B;
+    if(!B)return;
     const a=document.createElement('a');
-    if(A==='i'){a.href='#web/paginas/ID=app-NB=Install.html';a.textContent='Instalala';e.replaceChildren('⚡ Con la app funciona muchisimo mas rapido. ',a);return;}
+    if(B==='i'){a.href='#web/paginas/ID=app-NB=Install.html';a.textContent='Instalala';e.replaceChildren('⚡ Con la app funciona muchisimo mas rapido. ',a);return;}
     e.replaceChildren('⚡ Actualiza la app: funciona muchisimo mas rapido');
     const u=window.__CFG?.apk?.u;
     if(C.os!=='ios'&&u){a.href=u;a.target='_blank';a.rel='noopener';a.textContent='Actualizar';e.append(' ',a);}
