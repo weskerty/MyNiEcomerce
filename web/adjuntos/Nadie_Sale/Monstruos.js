@@ -25,7 +25,7 @@ export function MO1(M,{golpe,suena,abre,atrae}){
     ruido(x,z,r,y){for(const m of L){if(m.T.pe||m.st>1||m.ob&&m.vo>0)continue;if(m.so>te||m.T.ro&&r<20)continue;const d=hypot(m.x-x,m.z-z);if(d<r*m.T.oi&&(!m.go||m.go[2]<2)){m.go=[x+(Math.random()-.5)*min(3,d*.2),z+(Math.random()-.5)*min(3,d*.2),2];m.ru=null;m.es2=9;}}},
     dana(m,d,de){if(m.st>1)return;if(m.T.ro||m.T.pe){m.hp-=d;if(m.hp<=0){m.hp=0;m.ap1=0;m.ob=null;m.st=4;m.te=0;m.fi=0;m.v=0;suena('roto',m);return;}}else{m.da+=d;if(m.da>=m.T.ag){m.da=0;m.st=2;m.te=38;m.ob=null;m.fi=0;m.go=null;suena('huye',m);const f=lejos(m,de);m.go=[f[0],f[1],3];m.ru=null;return;}}if(de&&m.t!=='dama'&&!(m.ob&&m.ob===de)&&m.T.ro){m.ob=de;m.vo=3;}},
     paso(dt,JU,luz){
-      te+=dt;O.JU=JU;const kv=[.7,.7,.82,.92][JU.length]??1,kd=[.5,.5,.7,.9][JU.length]??1;for(const j of JU){if(!j.muerto){j.ca=0;continue;}if(!j.ca)j.ca=te+1.8;else if(j.ca>0&&te>j.ca){j.ca=-1;for(const m of L)if(!m.T.ro&&!m.T.pe&&m.st<2&&hypot(m.x-j.x,m.z-j.z)<7){const f=lejos(m,j);Object.assign(m,{ob:null,vo:0,en:0,se:null,pa:20,so:te+12,ru:null,go:[f[0],f[1],2]});}}}const V=JU.filter(j=>!j.muerto&&!j.esc);
+      te+=dt;O.JU=JU;const kv=[.84,.84,.9,.95][JU.length]??1,kd=[.8,.8,.9,1][JU.length]??1;for(const j of JU){if(!j.muerto){j.ca=0;continue;}if(!j.ca)j.ca=te+1.8;else if(j.ca>0&&te>j.ca){j.ca=-1;for(const m of L)if(!m.T.ro&&!m.T.pe&&m.st<2&&hypot(m.x-j.x,m.z-j.z)<7){const f=lejos(m,j);Object.assign(m,{ob:null,vo:0,en:0,se:null,pa:20,so:te+12,ru:null,go:[f[0],f[1],2]});}}}const V=JU.filter(j=>!j.muerto&&!j.esc);
       for(const m of L){
         const T=m.T;m.at=max(0,m.at-dt);m.pz=max(0,(m.pz||0)-dt);m.cd-=dt;m.fi=0;m.gl=0;
         if(m.st===4)continue;
@@ -37,18 +37,18 @@ export function MO1(M,{golpe,suena,abre,atrae}){
         if(T.ma){const q=V.some(j=>{const x=m.x-j.x,z=m.z-j.z,d=hypot(x,z);return!j.oculto&&d<(j.luz?15:luz||fin?18:4.5)&&(x*sin(j.yaw)+z*cos(j.yaw))/max(d,.01)>.74&&abs(j.pitch)<1.1&&M.ve(j.x,j.z,m.x,m.z);});if(q){m.v=0;m.cd=max(m.cd,.45);m.vo=max(m.vo,1.5);m.at=0;continue;}}
         if(m.dis>0);else if(m.t==='dama'){if(!dama(m,V,luz,dt))continue;}else mira(m,V,luz,dt);
         const o=m.ob;
-        m.tp=o&&o.j&&m.vo>0?(m.tp||0)+dt:0;if(m.tp>([9,9,13,20][V.length]||30)&&!T.ro&&!T.fl&&!fin){const q=lejos(m,o);Object.assign(m,{tp:0,ob:null,vo:0,nx:te+10,so:te+10,ru:null,go:[q[0],q[1],2]});continue;}
+        m.tp=o&&o.j&&m.vo>0?(m.tp||0)+dt:0;if(m.tp>([16,16,20,25][V.length]||30)&&!T.ro&&!T.fl&&!fin){const q=lejos(m,o);Object.assign(m,{tp:0,ob:null,vo:0,nx:te+10,so:te+10,ru:null,go:[q[0],q[1],2]});continue;}
         if(o&&m.vo>0){
           const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z),ve=!o.oculto&&M.ve(m.x,m.z,o.x,o.z),a=atan2(x,z);
           if(o.oculto){if(d<1.9){if(m.cd<=0){m.cd=1.6;m.at=.6;golpe(o,(T.da||12)*(o.j?kd:1),m,1);}}else camina(m,T.vc,dt,o.x,o.z);continue;}
           if(T.fl){visita(m,o,d,a,ve,dt);continue;}
           if(T.ti&&ve&&d<T.ve*1.25&&(T.ro||d>T.al*m.es/.26*.8||m.cd>0)){
             const g=AN(a-m.yaw);m.yaw=AN(m.yaw+CL(g,-T.gi*dt,T.gi*dt));m.ay=0;m.ap=atan2(-.3,d);m.cr=max(0,(m.cr||0)-dt);m.ap1+=abs(g)<.3&&!m.cr?dt:-dt;m.ap1=CL(m.ap1,0,T.ti[2]+T.ti[3]);
-            if(m.ap1>T.ti[3]){m.fi=1;m.at0-=dt;if(m.at0<=0){m.at0=T.ti[1];suena('tiro',m);const q=CL(1.12-d/(T.ve*1.7)-(o.j&&o.v>3?.28:0)-(o.agacha?.12:0),.12,.9);if(Math.random()<q)golpe(o,T.ti[0]*(m.es>.3?1.25:1)*(o.j?kd:1),m);}}if(m.ap1>=(o.j&&V.length<3?T.ti[2]*.45:T.ti[2])+T.ti[3]){m.ap1=.2;if(o.j&&V.length<3){m.ap1=0;m.cr=3.2;}}
+            if(m.ap1>T.ti[3]){m.fi=1;m.at0-=dt;if(m.at0<=0){m.at0=T.ti[1];suena('tiro',m);const q=CL(1.12-d/(T.ve*1.7)-(o.j&&o.v>3?.28:0)-(o.agacha?.12:0),.12,.9);if(Math.random()<q)golpe(o,T.ti[0]*(m.es>.3?1.25:1)*(o.j&&!T.ro?kd:1),m);}}if(m.ap1>=T.ti[2]+T.ti[3]){m.ap1=.2;if(o.j&&V.length<3){m.ap1=0;m.cr=.8;}}
             if(d>(T.ro?7:5)&&!m.fi)camina(m,T.vp,dt,o.x,o.z);else m.v*=.8;if(T.ro&&m.p&&!fin&&hypot(m.x-m.p[0],m.z-m.p[1])>7){m.ob=null;m.vo=0;}continue;
           }
           m.ap1=max(0,m.ap1-dt);
-          if(!T.ro){const al=T.al*(m.es>.3?1.6:1);if(d<al&&ve){mirar(m,a,dt);if(d>al*.6){m.v+=(min(T.vc,1.6)-m.v)*min(1,dt*6);M.mueve(m,sin(a)*m.v*dt,cos(a)*m.v*dt,.1);}else m.v=0;if(m.cd<=0){m.cd=1.35;m.at=.6;golpe(o,o.j?T.da*kd:T.da,m);if(o.j){m.pz=V.length<3?2.4:1.5;m.cd=m.pz+.4;}}}else if(m.at<=0&&!m.pz||m.ab>0){if(camina(m,T.vc*kv*(fin?.93:1),dt,o.x,o.z)&&!ve)m.vo=0;}else m.v*=.8;continue;}
+          if(!T.ro){const al=T.al*(m.es>.3?1.6:1);if(d<al&&ve){mirar(m,a,dt);if(d>al*.6){m.v+=(min(T.vc,1.6)-m.v)*min(1,dt*6);M.mueve(m,sin(a)*m.v*dt,cos(a)*m.v*dt,.1);}else m.v=0;if(m.cd<=0){m.cd=1.35;m.at=.6;golpe(o,o.j?T.da*kd:T.da,m);if(o.j){m.pz=V.length<3?1.6:1.3;m.cd=m.pz+.4;}}}else if(m.at<=0&&!m.pz||m.ab>0){if(camina(m,T.vc*kv*(fin?.93:1),dt,o.x,o.z)&&!ve)m.vo=0;}else m.v*=.8;continue;}
           if(ve||!m.p||hypot(o.x-m.p[0],o.z-m.p[1])<8){camina(m,T.vc*kv,dt,o.x,o.z);continue;}m.ob=null;
         }
         m.ap1=max(0,m.ap1-dt);
@@ -108,7 +108,7 @@ export function MO1(M,{golpe,suena,abre,atrae}){
     m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;if(m.nx>te)return;let b=null,n=1e9;const T=m.T,f=(o,R,at,to)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||!to&&(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:T.fl?.64:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
     for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:T.ci?(j.agacha?1.1:j.v>.5||j.hab?3.4:1.8):escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.lu?(luz||fin?8:j.luz?T.ve:3):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
     if(T.ro)for(const o of L)if(!o.T.ro&&!o.T.pe&&o.st<2&&(!o.T.ma||o.ob&&o.v>.5))f(o,T.ve,.2,1);
-    if(b){const nu=m.ob!==b||m.vo<=0;if(nu&&b.j&&!T.ro&&!T.fl&&!fin&&hypot(b.x-m.x,b.z-m.z)>2&&L.filter(q=>q!==m&&q.ob===b&&q.vo>0&&!q.T.ro&&!q.T.fl&&!q.T.pe&&q.st===0&&(!q.T.ma||q.v>.1)&&hypot(q.x-b.x,q.z-b.z)<12).length>=(V.length<3?1:2))return;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
+    if(b){const nu=m.ob!==b||m.vo<=0;if(nu&&b.j&&!T.ro&&!T.fl&&!fin&&hypot(b.x-m.x,b.z-m.z)>2&&L.filter(q=>q!==m&&q.ob===b&&q.vo>0&&!q.T.ro&&!q.T.fl&&!q.T.pe&&q.st===0&&(!q.T.ma||q.v>.1)&&hypot(q.x-b.x,q.z-b.z)<12).length>=2)return;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
     else if(m.ob&&m.vo<=0){m.go=[m.ob.x,m.ob.z,2];m.ru=null;m.ob=null;}
     if(m.ob&&(m.ob.muerto||m.ob.esc||m.ob.st>1)){m.ob=null;m.vo=0;}
   };
