@@ -298,18 +298,20 @@ body.low-perf :is(details::details-content,summary::after){transition:none}
 .GA1 [hidden]{display:none!important}
 .GA_H{margin:0 0 14px}
 .GA_L{display:grid;gap:12px;align-items:start}
-.GA1 .GA_NV{display:grid;gap:6px;padding:10px;border:1px solid var(--RD_L);border-radius:16px;box-shadow:var(--RD_SH)}
+.CJ1,.GA_NV,.GA_M,.GA_PR,.GA_FL,.GA_BK>:is(label,div){border:1px solid var(--RD_L);border-radius:14px}
+.CJ1{padding:14px;background:var(--RD_C2)}
+.GA1 .GA_NV{display:grid;gap:6px;padding:10px;box-shadow:var(--RD_SH)}
 .GA1 .GA_NV button{display:flex;align-items:center;justify-content:flex-start;gap:10px;width:100%;min-height:42px;padding:0 12px;border-radius:10px;font:500 .92rem var(--font);white-space:nowrap}
 .GA_NV b{font-weight:400;font-size:1.2rem;line-height:1}
 .GA1 button:disabled{opacity:.4;cursor:default}
-.GA_M{position:relative;min-width:0;min-height:340px;padding:16px;border:1px solid var(--RD_L);border-radius:16px;box-shadow:var(--RD_SH)}
+.GA_M{position:relative;min-width:0;min-height:340px;padding:16px;box-shadow:var(--RD_SH)}
 .GA1 .GA_ST{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:var(--RD_M);color:var(--RD_F2);font-size:.88rem;line-height:1.4;overflow-wrap:anywhere}
 .GA1 .GA_TX{margin:0 0 12px;color:var(--RD_MF);font-size:.9rem;line-height:1.5}
 .GA1 h3{margin:18px 0 10px;font-size:1.05rem}
 .GA1 section>h3:first-child{margin-top:0}
-.GA_TB{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}
-.GA_TB input{flex:1 1 160px;min-width:0}
-.GA_PR{margin:0 0 14px;padding:10px 12px;border:1px solid var(--RD_L);border-radius:12px}
+.GA1 .BS1{align-items:center}
+.GA1 .BS1 input{flex:1 1 160px;min-width:0}
+.GA_PR{margin:0 0 14px;padding:10px 12px}
 .GA1 .GA_PR p{margin:0;font-size:.85rem;line-height:1.4;color:var(--RD_F2);overflow-wrap:anywhere}
 .GA_PB{height:8px;margin:8px 0;border-radius:4px;background:var(--RD_M);overflow:hidden}
 .GA_PB>i{display:block;height:100%;width:0;background:var(--ok);transition:width .3s}
@@ -318,12 +320,20 @@ body.low-perf :is(details::details-content,summary::after){transition:none}
 .GA1 .GA_HE p{margin:0}
 .GA_AC{justify-content:center}
 .GA_BK{display:grid;gap:8px;margin:0 0 14px}
-.GA_BK>label,.GA_BK>div{display:flex;align-items:center;gap:12px;padding:10px 12px;border:1px solid var(--RD_L);border-radius:14px}
+.GA_BK>label,.GA_BK>div{display:flex;align-items:center;gap:12px;padding:10px 12px}
 .GA_BK>label{cursor:pointer}
 .GA_BK span{flex:1;min-width:0}
 .GA_BK b{display:block;font-weight:500}
 .GA_BK small{display:block;color:var(--RD_MF);font-size:.78rem;overflow-wrap:anywhere}
 .GA_LG{height:240px;margin:0 0 10px;padding:10px 12px;overflow-y:auto;border:1px solid var(--RD_L);border-radius:10px;background:var(--RD_PI,rgba(0,0,0,.35));font-size:.8em;white-space:pre-wrap;word-break:break-all}
+.GA_FL{overflow:hidden}
+.GA_FR{display:flex;align-items:center;gap:10px;min-height:48px;padding:6px 12px;border-bottom:1px solid var(--RD_L);cursor:pointer}
+.GA_FR:last-child{border-bottom:0}
+@media(hover:hover){.GA_FR:hover{background:var(--RD_M)}}
+.GA_FR.on{background:var(--RD_BS)}
+.GA_FI{flex:none;width:28px;text-align:center;font-size:1.25rem}
+.GA_FN{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.GA_FM{flex:none;color:var(--RD_MF);font-size:.76rem;text-align:right}
 .GA_SD{width:min(360px,calc(100vw - 32px))}
 .GA_RBL{display:grid;gap:8px}
 @media(orientation:landscape){.GA_L{grid-template-columns:168px minmax(0,1fr)}.GA1 .GA_NV{position:sticky;top:12px}}

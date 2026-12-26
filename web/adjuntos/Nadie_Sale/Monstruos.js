@@ -108,7 +108,7 @@ export function MO1(M,{golpe,suena,abre,atrae}){
     m.vo-=dt;m.mi=(m.mi||0)-dt;if(m.mi>0)return;m.mi=.12+Math.random()*.06;if(m.nx>te)return;let b=null,n=1e9;const T=m.T,f=(o,R,at,to)=>{const x=o.x-m.x,z=o.z-m.z,d=hypot(x,z);if(d>R||!to&&(x*sin(m.yaw)+z*cos(m.yaw))/max(d,.01)<(T.ro?.8:T.fl?.64:d<1.8?-1.1:-.05)||!M.ve(m.x,m.z,o.x,o.z))return;const e=d*(at||1);if(e<n){n=e;b=o;}};
     for(const j of V)if(!j.oculto)f(j,T.ro?T.ve:T.ci?(j.agacha?1.1:j.v>.5||j.hab?3.4:1.8):escon(j)?(m.ob===j&&m.vo>0?4.5:luz||fin?3.6:2.6):T.lu?(luz||fin?8:j.luz?T.ve:3):T.ve*(j.luz?1.25:.85)*(j.v>3?1.2:1)*(luz||fin?1.45:1));
     if(T.ro)for(const o of L)if(!o.T.ro&&!o.T.pe&&o.st<2&&(!o.T.ma||o.ob&&o.v>.5))f(o,T.ve,.2,1);
-    if(b){const nu=m.ob!==b||m.vo<=0;if(nu&&b.j&&!T.ro&&!T.fl&&!fin&&hypot(b.x-m.x,b.z-m.z)>2&&L.filter(q=>q!==m&&q.ob===b&&q.vo>0&&!q.T.ro&&!q.T.fl&&!q.T.pe&&q.st===0).length>=(V.length<3?1:2))return;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
+    if(b){const nu=m.ob!==b||m.vo<=0;if(nu&&b.j&&!T.ro&&!T.fl&&!fin&&hypot(b.x-m.x,b.z-m.z)>2&&L.filter(q=>q!==m&&q.ob===b&&q.vo>0&&!q.T.ro&&!q.T.fl&&!q.T.pe&&q.st===0&&(!q.T.ma||q.v>.1)&&hypot(q.x-b.x,q.z-b.z)<12).length>=(V.length<3?1:2))return;m.ob=b;m.vo=T.ro||T.ci?1.6:3.6;m.go=null;if(nu&&b.j)suena(T.ro?'alto':'vio',m,b);}
     else if(m.ob&&m.vo<=0){m.go=[m.ob.x,m.ob.z,2];m.ru=null;m.ob=null;}
     if(m.ob&&(m.ob.muerto||m.ob.esc||m.ob.st>1)){m.ob=null;m.vo=0;}
   };
