@@ -301,11 +301,6 @@
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://cheagana.com/A/Lector_de_Barras_y_QR</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
     <loc>https://cheagana.com/A/LimpiarParlante</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
@@ -317,6 +312,11 @@
   </url>
   <url>
     <loc>https://cheagana.com/A/Monitor_Recursos_del_Navegador</loc>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://cheagana.com/A/QR</loc>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
   </url>
