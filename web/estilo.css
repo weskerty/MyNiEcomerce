@@ -252,7 +252,8 @@ input[type=range]:not([class]):disabled{opacity:.4;cursor:not-allowed}
 
 #ad-slot{max-width:800px;min-height:0;margin:24px auto}
 #ad-slot:has(ins.adsbygoogle:not([data-ad-status=unfilled])){min-height:100px}
-#ad-slot:empty{display:none}
+#ad-slot:empty,#ad-slot:has(ins[data-ad-status=unfilled]){display:none}
+#ad-slot>.RD_K1{width:fit-content;margin:0 auto 8px;padding:2px 12px;border-radius:var(--r-md);background:var(--RD_PN)}
 ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 #content:focus,#content :is(h1,h2):focus{outline:none}

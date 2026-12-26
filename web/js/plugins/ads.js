@@ -17,11 +17,12 @@ function AD_S(){
   const r=window.__RUTA;
   AD_L().then(()=>{
     if(r!==window.__RUTA||S.firstChild)return;
-    const i=document.createElement('ins');
+    const i=document.createElement('ins'),t=document.createElement('p');
+    t.className='RD_K1';t.textContent='Anuncios';
     i.className='adsbygoogle';i.style.display='block';
     Object.assign(i.dataset,{adClient:A.c,adFormat:'auto',fullWidthResponsive:'true'});
     i.dataset.adSlot=A.s; // 803221090
-    S.append(i);(window.adsbygoogle=window.adsbygoogle||[]).push({});
+    S.append(t,i);(window.adsbygoogle=window.adsbygoogle||[]).push({});
   }).catch(()=>{});
 }
 function AD_R(){clearTimeout(T);S.replaceChildren();if(AD_P())T=setTimeout(AD_S,500)}
