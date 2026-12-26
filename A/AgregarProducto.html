@@ -38,7 +38,7 @@
 <label class="AG_F"><span>Compra minima</span><input id="ap-cm" inputmode="numeric" maxlength="4" placeholder="1" autocomplete="off"></label>
 <label class="AG_F"><span>Categoria</span><select id="ap-cat"></select></label>
 <label class="AG_F"><span>Subcategoria</span><select id="ap-sub"></select></label>
-<label class="AG_F AG_W"><span>Contacto</span><select id="ap-ch"><option value="WA.TG">WhatsApp y Telegram</option><option value="WA">Solo WhatsApp</option><option value="TG">Solo Telegram</option><option value="SM">Solo SMS</option><option value="WA.SM">WhatsApp y SMS</option><option value="WA.TG.SM">WhatsApp, Telegram y SMS</option></select></label>
+<label class="AG_F AG_W"><span>Contacto</span><select id="ap-ch"><option value="WA">Solo WhatsApp</option><option value="WA.TG">WhatsApp y Telegram</option><option value="TG">Solo Telegram</option><option value="SM">Solo SMS</option><option value="WA.SM">WhatsApp y SMS</option><option value="WA.TG.SM">WhatsApp, Telegram y SMS</option></select></label>
 <label class="AG_F AG_W"><span>Vence (opcional)</span><input id="ap-tm" type="datetime-local"></label>
 </div>
 <div class="AG_F ap-p"><span>Ubicacion (opcional)</span><button type="button" id="ap-gps">📍 Usar mi ubicacion</button><small class="AG_H" id="ap-gh"></small></div>
@@ -92,7 +92,7 @@ async function FILL(o,md){
   const t=TPE(o);AG1.K($('ap-tp'),KS,t,TP);TP(t,1);
   if(t==='Blogs')$('ap-bsec').value=o.sub;
   if(!t){$('ap-cat').value=o.categoria;SUB();const s=$('ap-sub');s.value=o.sub||'';if(s.selectedIndex<0)s.selectedIndex=0}
-  $('ap-ch').value=o.CH||'WA.TG';$('ap-id').value=o.ID;$('ap-nb').value=o.NB||'';
+  $('ap-ch').value=o.CH||'WA';$('ap-id').value=o.ID;$('ap-nb').value=o.NB||'';
   $('ap-pc').value=+o.PC?FP(+o.PC):'';$('ap-cm').value=+o.CM>1?o.CM:'';$('ap-tm').value=T2L(o.TM);
   ct=o.CT||null;$('ap-gh').className='AG_H';$('ap-gh').textContent=ct?'Se mantiene la ubicacion anterior, podes actualizarla':'';
   if(md!=null){if(mde)mde.value(md);else $('ap-md').value=md}
