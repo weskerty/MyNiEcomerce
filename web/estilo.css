@@ -250,7 +250,7 @@ input[type=range]:not([class]):disabled{opacity:.4;cursor:not-allowed}
 .DZ1{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px 16px;border:2px dashed var(--RD_BHB);border-radius:var(--r-md);background-color:var(--RD_BT);color:var(--RD_MF);text-align:center;cursor:pointer;transition:border-color .15s,background-color .15s}
 .DZ1:hover,.DZ1.on{border-color:var(--RD_BSB);background-color:var(--RD_BS)}
 
-#ad-slot{min-height:0}
+#ad-slot{max-width:800px;min-height:0;margin:24px auto}
 #ad-slot:has(ins.adsbygoogle:not([data-ad-status=unfilled])){min-height:100px}
 #ad-slot:empty{display:none}
 ins.adsbygoogle[data-ad-status=unfilled]{display:none!important}
