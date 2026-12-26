@@ -11,7 +11,7 @@ let p=r?encodeURI(r):location.pathname.slice(1);
 if(!/\.html$/i.test(p))p+='.html';
 const hs=history.state;
 if(hs&&hs.i!=null)history.replaceState(hs,'','/');
-else history.replaceState(null,'',(r||cs&&cs.dataset.a?location.pathname:'/')+'#'+p+location.hash);
+else history.replaceState(null,'',(r||cs&&cs.dataset.a?location.pathname:'/')+'#'+p+location.hash.replace(/^#web\/[^#]*/,''));
 const h=document.head;
 h.querySelectorAll('script,base,meta[name=viewport]').forEach(e=>e.remove());
 const hh=h.innerHTML;
