@@ -11,6 +11,7 @@ Relieve: Terrain Tiles de Mapzen (SRTM, ETOPO1 y otras fuentes), https://github.
 Cielo: Sierra Water by Rehan, https://patch.gg/rehan/sierra-water, codigo MIT. Cambio: separado del valle original.
 
 Aviso de suelo (pull.mp3): "Terrain, Terrain! Pull up! Pull up!", canal TheDeve, https://www.youtube.com/watch?v=z4e1U_qjNt4, sin licencia indicada.
+Sonido al caer (caida.mp3, recortado): "Boeing autopilot disconnect sound.", canal The flying Mylle, https://www.youtube.com/watch?v=BIXuFDndKko, sin licencia indicada.
 
 Three.js r180, MIT, texto en web/js/lib/Three/LICENSE
 

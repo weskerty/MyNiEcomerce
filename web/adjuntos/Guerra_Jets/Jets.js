@@ -279,14 +279,15 @@ export async function JT1(J){
 
   const mapa=el('canvas');mapa.width=mapa.height=256;{const S=V.mapa.width/23000,R2=6500;mapa.getContext('2d').drawImage(V.mapa,(11500-R2)*S,(11500-R2)*S,2*R2*S,2*R2*S,0,0,256,256);}
   const alarmas=(dt)=>{
-    if(modo!=='juego'||!yo||yo.muerto){alm='';inc=null;SO.suelo(0);H.fm.style.display=H.fe.style.display='none';return;}
+    if(modo!=='juego'||!yo||yo.muerto){alm='';inc=null;SO.suelo(0);SO.cae(0);H.fm.style.display=H.fe.style.display='none';return;}
     const n=performance.now(),o=yo.o,al=o.p[1]-C.alto(o.p[0],o.p[2]);let t='',ap=0,mm=null,md=1e9,ro=roto(yo);
     for(const m of MS)if(m.o&&m.b==='yo'){const d=ds(m.p,o.p);if(d<md){md=d;mm=m;}}
     AM.forEach((a,k)=>{if(a.o==='yo'&&a.s&&n-a.t<1700&&B.has(k)&&!B.get(k).muerto)ap=max(ap,a.s);});
     if(mm)inc={m:mm,p:[...mm.p],v:[...mm.v],n:nom(mm.a),d:md,t:n};else inc=null;
     ad-=dt;sb=al<(sb?125:100);const ob=[.5,1,1.5,2].some(t=>C.choca(o.p[0]+o.v[0]*t,o.p[1]+o.v[1]*t,o.p[2]+o.v[2]*t)),su=sb||ob||o.v[1]<-8&&al/-o.v[1]<3.2;
     SO.suelo(su&&(ro||!mm)&&!document.hidden,ob||al<60||o.v[1]<0&&al/-o.v[1]<1.7);
-    if(ro){t=su?'caida suelo':'caida';if(ad>.13)ad=0;if(ad<=0){ad=.13;SO.misil(.7);}}
+    SO.cae(ro&&!document.hidden);
+    if(ro)t=su?'caida suelo':'caida';
     else if(mm){const k=CL(1-md/1800,0,1);t='🚀 MISIL '+mk(md)+(md<650?' · GIRA YA':'');if(ad<=0){ad=.62-.55*k;SO.misil(k);PA.vibra(.25+.6*k,60);}}
     else if(su)t='suelo';
     else if(ap){t=ap>1?'🎯 Te fijaron':'👁️ Te estan apuntando';if(ad<=0){ad=ap>1?.22:.55;SO.mira();}}
