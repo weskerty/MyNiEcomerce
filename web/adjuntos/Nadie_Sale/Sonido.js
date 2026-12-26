@@ -24,7 +24,7 @@ export function SN1(){
     guardia(v,p){nota(v*.25,.16,880,880,'square',p);nota(v*.25,.3,660,660,'square',p,.2);},
     jefe(v,p){nota(v*.4,.4,220,210,'square',p);nota(v*.4,.6,165,150,'square',p,.45);}
   };
-  for(const[k,m,r]of[['luison','lu',.95],['kp','kp',.7],['risa','ri',.9]])VO[k]=vo(m,VO[k],r);VO.ciego=vo('zo',VO.luison,.85);VO.mani=(v,p)=>{for(let i=0;i<5;i++)setTimeout(()=>soplo(v*.45,.05,2600-i*300,900,'bandpass',p),i*70+Math.random()*30);};
+  for(const[k,m,r]of[['luison','lu',.95],['kp','kp',.7],['risa','ri',.9]])VO[k]=vo(m,VO[k],r);VO.ciego=vo('zo',VO.luison,.85);VO.quemado=vo('zo',VO.luison,.62);VO.alien=(v,p)=>{for(const[f,g,d]of[[310,520,0],[466,690,.25],[233,150,.6]])nota(v*.22,1.6,f,g,'sine',p,d);soplo(v*.2,1.8,900,2600,'bandpass',p);};VO.mani=(v,p)=>{for(let i=0;i<5;i++)setTimeout(()=>soplo(v*.45,.05,2600-i*300,900,'bandpass',p),i*70+Math.random()*30);};
   const FO=[[.09,290,1100,.35],[.2,300,2300,1],[.05,420,1500,.25],[.24,780,1300,1],[.09,290,1100,.35],[.34,470,1950,.9]];
   let vz=null,vb=0;const busca=()=>{try{vz=speechSynthesis.getVoices().filter(v=>/^es/i.test(v.lang)).sort((a,b)=>(b.localService-a.localService)||(/es-(MX|US|AR)/i.test(b.lang)-/es-(MX|US|AR)/i.test(a.lang)))[0]||null;}catch(e){}};
   const formas=(v,p,k)=>{
@@ -58,6 +58,10 @@ export function SN1(){
     roto(o){const[v,p]=lug(o,24);toca('met',v,p,.8);soplo(v,1.2,1500,50,'lowpass',p);nota(v*.4,1.6,520,40,'sawtooth',p);},
     golpe(){toca('cu',.7);soplo(.6,.22,800,110);nota(.4,.2,130,45,'triangle');},
     muere(o){const[v,p]=lug(o,24);if(toca('gr',v*.8,p)){toca('hu',v*.7,p,1,.25);return;}nota(v*.4,1.1,760,240,'sawtooth',p);soplo(v*.4,1,1900,500,'bandpass',p);},
+    ladra(o){const[v,p]=lug(o,18);for(const d of[0,.24,.5]){nota(v*.4,.12,430,170,'square',p,d);nota(v*.3,.1,880,300,'sawtooth',p,d);soplo(v*.4,.1,1900,500,'bandpass',p,d);}},
+    muerde(o){const[v,p]=lug(o,18);toca('met',v*.35,p,1.7);nota(v*.35,.14,360,120,'square',p);soplo(v*.5,.12,2600,600,'bandpass',p);},
+    atrae(o){const[v,p]=lug(o,18);for(const f of[70,105,211])nota(v*.4,2,f,f*2.4,'sawtooth',p);soplo(v*.4,2,300,3200,'bandpass',p);},
+    lanza(){soplo(.8,.9,4200,90);nota(.45,.8,900,40,'sine');nota(.3,1.2,220,55,'triangle',0,.05);toca('cu',.4,0,.7,.35);},
     puerta(o,g){const[v,p]=lug(o,g?26:9);if(toca(g?'por':RN()<.5?'pu':'pc',v*(g?1:.6),p))return;if(g){soplo(v*.6,1.5,260,70,'lowpass',p);nota(v*.3,1.6,58,46,'sawtooth',p);}else{nota(v*.12,.35,260,410,'sawtooth',p);soplo(v*.35,.12,520,120,'lowpass',p,.28);}},
     traba(o){const[v,p]=lug(o,12);nota(v*.3,.07,900,500,'square',p);nota(v*.3,.09,500,300,'square',p,.12);},
     valvula(o){const[v,p]=lug(o,10);nota(v*.14,.4,320+RN()*160,250,'sawtooth',p);},
